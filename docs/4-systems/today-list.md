@@ -10,11 +10,12 @@ Nothing needs setting up. **＋ Bring in from projects** is optional and adds an
 
 ## Status
 
-Step 1 (#291, data) and step 2 (#292, the tab) are built; step 3 (#293, the sheet) is in progress. Code: `app/js/today.js`,
+All three steps are built: #291 (data), #292 (the tab), #293 (the sheet). On a computer the sheet is centred on the main
+column, `--main-mid`, set in `updateTopbarHeightVar` (`app/js/app.js`). Code: `app/js/today.js`,
 `app/js/today-view.js`, the Today mutations in `app/js/mutations.js`. Check: `scripts/check-today-browser.mjs`;
 screenshots `docs/generated/today-list/`.
 
-## How it will work
+## How it works
 
 - **Data.** `state.today` is a list of records, `{ id, text, taskId, done, day, createdAt, updatedAt }`
   (`app/js/state.js`, default `[]`). `day` is the local date, `YYYY-MM-DD`. It is merged between

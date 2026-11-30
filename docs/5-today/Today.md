@@ -16,6 +16,10 @@ Build plan approved the same day ("Build plan approved: Today"). Step 1 (#291) i
 the Today mutations in `app/js/mutations.js`, merged like the inbox; 336 tests pass. Step 2 (#292) is built: the Today tab is first and the app opens on it (`app/js/today-view.js`);
 `scripts/check-today-browser.mjs` passed 49 of 49 at 390x844 and 1440x900 in light and dark. Step 3 (#293) is being built,
 with two touch-ups found in the screenshots: no view switch on Today, and a thicker strike on ticked rows.
+Step 3 is built (`bringable` in `app/js/today.js`). Eden asked for the sheet to be centred with the Today clipboard on a
+computer: done with `--main-mid` (`app/js/app.js` updateTopbarHeightVar) and a check that fails without it (860 vs 720).
+The full browser suite found 18 checks broken by the app opening on Today (all passed on 0e60423); they are being
+updated to click to their tab.
 
 # Today — 2026-11-15
 

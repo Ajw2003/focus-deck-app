@@ -4,13 +4,13 @@
 A Today tab: one plain numbered list of today's tasks, added by typing and finished by ticking a box, with an optional button to bring in tasks from projects.
 
 ## Where it stands
-Steps 1 (#291) and 2 (#292) are built and checked: 336 unit tests pass, and the Today browser check passed 49 of 49. Step 3 (#293) is in progress.
+All three steps (#291, #292, #293) are built: 337 unit tests pass and the Today browser check passes 81 of 81. The Bring in sheet is centred under the Today clipboard on a computer, as Eden asked. 18 older browser checks broke because the app now opens on Today; they are being updated to click to their tab.
 
 ## The next step
-Check step 3 and its screenshots, then build the QA page and swap the issue labels to `needs review`.
+Finish the 18 browser checks and re-run the whole suite, then build the QA page and swap the four issues' labels to `needs review`.
 
 ## What is unverified
-The "Bring in from projects" sheet is not built yet. The removal of a row on one device reaching the other device is not covered by a test.
+The full browser suite has not passed yet with the Today change. Removing a row on one device reaching another device is not covered by a test.
 
 ## The issue numbers
 Parent #290 (Today tab: one plain list of today's to-dos); steps #291 (data, ticking, midnight), #292 (the tab), #293 (bring in from projects).
