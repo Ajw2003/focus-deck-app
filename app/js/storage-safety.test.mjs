@@ -279,3 +279,24 @@ test('an issue link made on one device reaches the other through the Gist', asyn
   const otherDevice = { projects: [{ id: 'p1', name: 'P', updatedAt: 1, tasks: [{ id: 't1', title: 'T', source: 'manual', updatedAt: 1 }] }], inbox: [], categories: [] };
   assert.strictEqual(mergeStates(otherDevice, server.remote).projects.find((p) => p.id === 'p1').tasks[0].issueNumber, 9, 'and wins over the other device\'s unlinked copy');
 });
+
+test('a full browser storage gives up old backups before it gives up the live save', async () => {
+  store.clear();
+  const tab = await openTab();
+  tab.state.projects.push({ id: 'p1', name: 'Big', tasks: [{ id: 't1', title: 'x'.repeat(2000) }] });
+  tab.saveStateLocal(tab.state);
+  for (let i = 0; i < 5; i++) tab.backupRaw('{"projects":[],"pad":"' + i + 'y'.repeat(2000) + '"}', 'filler');
+  const limit = [...store.values()].reduce((n, v) => n + v.length, 0); // storage is now exactly full
+  const realSet = globalThis.localStorage.setItem;
+  globalThis.localStorage.setItem = (k, v) => {
+    const used = [...store].reduce((n, [key, val]) => n + (key === k ? 0 : val.length), 0);
+    if (used + String(v).length > limit) { const e = new Error('full'); e.name = 'QuotaExceededError'; throw e; }
+    store.set(k, String(v));
+  };
+  try {
+    tab.state.today.push({ id: 'd1', title: 'talk to sean about return tomorrow' });
+    assert.strictEqual(tab.saveStateLocal(tab.state), true, 'the save must land once backups are trimmed');
+    assert.strictEqual(saved().today.at(-1).id, 'd1', 'the newest change is what is stored');
+    assert.ok(tab.readBackups().length < 5, 'old backups were dropped to make room');
+  } finally { globalThis.localStorage.setItem = realSet; }
+});
