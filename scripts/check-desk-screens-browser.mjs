@@ -74,7 +74,7 @@ async function open(size, scheme, path = '', view = 'all') {
   }, [seed(), STATE_KEY, view]);
   await page.goto(BASE + path);
   const want = await page.evaluate(() => localStorage.getItem('focusdeck-screen')); // the app opens on Today; go to the seeded tab
-  if (want) { await page.waitForSelector('.rail'); await page.click('.rail-item[data-screen="' + want + '"]'); }
+  if (want && path.startsWith('index')) { await page.waitForSelector('.rail'); await page.click('.rail-item[data-screen="' + want + '"]'); }
   await page.waitForTimeout(500);
   return { ctx, page };
 }

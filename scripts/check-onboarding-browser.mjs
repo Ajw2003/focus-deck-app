@@ -136,6 +136,7 @@ for (const scheme of ['dark', 'light']) {
   await page.screenshot({ path: OUT + 'dark-7-skipped-empty.png' });
   await page.reload();
   await page.waitForTimeout(300);
+  await page.click('.rail [data-screen="roadmap"]'); // the app opens on Today
   await page.click('#new-panel-toggle');
   await page.waitForTimeout(300);
   check('skip: + New project opens New project, name field focused', !!(await page.$('.pj-flow')) && (await page.evaluate(() => document.activeElement && document.activeElement.hasAttribute('data-np-name'))));

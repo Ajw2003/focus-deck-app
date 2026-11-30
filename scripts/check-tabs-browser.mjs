@@ -1,8 +1,7 @@
 // scripts/check-tabs-browser.mjs -- the seven tabs (#259, then #262) in real Chromium at
 // 360x780, 390x844 and 1440x900: Sort, Organize (Tidy up | Triage), Projects, Roadmap, Focus, Review, in order, no numbers;
 // the header (+ Jot, sync light with its drawer, settings dial);
-// badges only on Sort and Review; the jot box at the top of every tab; J focuses it on desktop (not while typing); a saved
-// 'board' / 'projects' screen opens Projects; every row of the "Where every feature goes" table reachable, one
+// badges only on Sort and Review; the jot box at the top of every tab; J focuses it on desktop (not while typing); the app opens on Today whatever screen was saved; every row of the "Where every feature goes" table reachable, one
 // check per row; Task details from each tab; no page errors; no sideways scroll.
 // Usage: CHROMIUM=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome node scripts/check-tabs-browser.mjs
 // Serves the repo root itself on 127.0.0.1:8140. Screenshots: docs/generated/build-checks/step11/.
@@ -220,7 +219,7 @@ for (const [tag, w, h] of sizes) {
     await seed(p2, saved, { mode: 'all' });
     await p2.goto(BASE + 'index.html'); await p2.waitForSelector('.rail');
     const on = await p2.$eval('.rail-item.is-on .rail-label', (e) => e.textContent.replace(/\s+/g, ' ').trim());
-    check(`[${tag}] a saved '${saved}' screen opens ${label}`, on === want, on);
+    check(`[${tag}] a saved '${saved}' screen is ignored: the app opens on Today (was ${label})`, on === 'Today', on);
     await c2.close();
   }
 }
