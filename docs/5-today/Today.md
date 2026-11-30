@@ -702,3 +702,5 @@ Eden's phone showed "Couldn't save to this browser's storage (QuotaExceededError
 share the ~5 MB browser storage with the live save (`app/js/state.js:104`), so the live save is what fails (`state.js:264`).
 A regression test in `app/js/storage-safety.test.mjs` fails on the current code (19 of 20 pass). The fix (drop old backups
 oldest-first until the live save fits) is written but blocked by the QA-stage edit lock until Eden types "skip design".
+Eden typed "skip design"; the fix is applied (`writeLiveSave`, `app/js/state.js`). 20 of 20 storage tests and 339 of 339 unit tests pass.
+It reaches the phone once it is on main (deploy.yml publishes main; the service worker is network-first).
