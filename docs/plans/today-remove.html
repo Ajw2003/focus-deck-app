@@ -26,6 +26,7 @@
   .chip { font-size:.75rem; color:var(--proj); border:1px solid var(--proj); border-radius:99px; padding:0 7px; white-space:nowrap; }
   .x { flex:none; width:44px; height:44px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--del); font-size:20px; cursor:pointer; }
   .toast { position:absolute; left:14px; right:14px; bottom:12px; display:flex; justify-content:space-between; align-items:center; background:var(--ink); color:var(--bg); border-radius:10px; padding:8px 12px; font-size:.9rem; }
+  .toast[hidden] { display:none; }
   .toast button { background:none; border:1px solid currentColor; color:inherit; border-radius:6px; padding:4px 10px; font:inherit; cursor:pointer; min-height:36px; }
   .choice { border-left:4px solid var(--you); background:var(--you-bg); }
   .opt { display:block; padding:6px 0; } .opt b { margin-right:6px; }
@@ -36,7 +37,7 @@
   table { width:100%; border-collapse:collapse; font-size:.9rem; } td { padding:6px; border-top:1px solid var(--line); vertical-align:top; }
   td:first-child { font-weight:600; width:30%; }
   .tag { font-size:.75rem; padding:1px 7px; border-radius:99px; border:1px solid currentColor; white-space:nowrap; }
-  .reuse { color:var(--ok); } .newt { color:var(--ok); }
+  .reuse { color:var(--ok); } .newt { color:var(--you); }
   .next { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:2px solid var(--you); padding:10px 16px; }
   .next div { max-width:720px; margin:0 auto; } .next code { background:var(--you-bg); padding:1px 5px; border-radius:4px; }
 </style>
@@ -45,23 +46,23 @@
 <main>
   <p class="eyebrow">Design for approval · a change to the Today list · nothing built yet</p>
   <h1>Remove a task from Today</h1>
-  <p data-basic="summary">Each row on Today gets a red × button. Pressing it takes the task off today's list, and an Undo note shows for 5 seconds in case it was a mistake.</p>
-  <div class="key"><span><span class="sw" style="background:var(--you)"></span>You decide</span><span><span class="sw" style="background:var(--del)"></span>The remove button</span><span><span class="sw" style="background:var(--proj)"></span>Came from a project</span></div>
+  <p data-basic="summary">Each row on Today gets a red × button. Pressing it takes the task off today's list, and an Undo note shows for 5 seconds in case it was a mistake (my suggestion; see choice 3).</p>
+  <div class="key"><span><span class="sw" style="background:var(--you)"></span>You decide, or new in this change</span><span><span class="sw" style="background:var(--ok)"></span>Already in the app</span><span><span class="sw" style="background:var(--del)"></span>The remove button</span><span><span class="sw" style="background:var(--proj)"></span>Came from a project</span></div>
 
   <h2>Try it</h2>
   <p>This is a working mock with my suggestions. Press × on a row, then press Undo.</p>
   <div class="phone" aria-label="Mock of the Today tab with remove buttons">
     <h3>Today</h3>
     <ul class="today" id="list"></ul>
-    <div class="toast" id="toast" hidden><span id="tmsg"></span><button type="button" id="undo">Undo</button></div>
+    <div class="toast" id="toast" hidden><span id="tmsg"></span><span><button type="button" id="undo">Undo</button> <button type="button" id="tclose" aria-label="Close">×</button></span></div>
   </div>
 
   <h2>What already exists, and what this touches</h2>
   <div class="card" data-basic="exists">
     <table>
-      <tr><td>Undo note</td><td><span class="tag reuse">reused</span> The app's pop-up note with a button (<code>renderToast</code>, <code>app/js/render.js:108</code>) shows "Removed" with Undo.</td></tr>
-      <tr><td>Sync</td><td><span class="tag reuse">reused</span> A removed row stays removed on your other devices, through the same rule the Sort inbox uses.</td></tr>
-      <tr><td>The × button</td><td><span class="tag newt">new</span> One button per row, 44 pixels square, so it is easy to hit and hard to hit by mistake next to the tick box.</td></tr>
+      <tr><td>Undo note</td><td><span class="tag reuse">reused</span> The app's pop-up note with a button and its own × close (<code>renderToast</code>, <code>app/js/render.js:108</code>). <span class="tag newt">new</span> a 5-second timer, since today's notes stay until closed. A sync error arriving in those 5 seconds replaces the note, and Undo goes with it.</td></tr>
+      <tr><td>Sync</td><td><span class="tag reuse">reused</span> A removed row stays removed on your other devices, through the same rule the Sort inbox uses (<code>app/js/merge.js</code>). <span class="tag newt">new</span> Undo gives the row a fresh time stamp and clears its deletion record; without that, the next sync would remove it again.</td></tr>
+      <tr><td>The × button</td><td><span class="tag newt">new</span> One button per row, 44 pixels square so it is easy to hit, at the far end of the row, away from the tick box.</td></tr>
     </table>
   </div>
 
@@ -75,29 +76,36 @@
       <text class="m" x="190" y="48">× appears after a swipe</text>
     </svg>
     <span class="opt"><b>A</b>A × on every row, always visible<span class="sug">my suggestion</span>. One tap, nothing to discover, and it works the same with a mouse.</span>
-    <span class="opt"><b>B</b>Swipe a row left to reveal ×. The list looks cleaner, but the button is hidden until you know to swipe.</span>
+    <span class="opt"><b>B</b>Swipe a row left to reveal ×; on a computer, × shows when the mouse is over the row. The list looks cleaner, but the button is hidden until you know it is there.</span>
   </div>
   <div class="card choice">
     <h3>2. Removing a task you brought in from a project</h3>
     <svg viewBox="0 0 340 50" role="img" aria-label="Removing from Today can leave the project task or delete it too">
-      <rect class="hi" x="0" y="10" width="100" height="28" rx="6"/><text x="10" y="29">× on Today</text><text x="108" y="29">→</text>
+      <rect class="box" x="0" y="10" width="100" height="28" rx="6"/><text x="10" y="29">× on Today</text><text x="108" y="29">→</text>
       <rect class="box" x="124" y="10" width="100" height="28" rx="6"/><text x="130" y="29">A: kept in project</text>
       <rect class="box" x="232" y="10" width="106" height="28" rx="6"/><text x="240" y="29">B: deleted too</text>
     </svg>
     <span class="opt"><b>A</b>It comes off Today only; the task stays in its project, untouched<span class="sug">my suggestion</span>. Not today is not never.</span>
-    <span class="opt"><b>B</b>It is deleted from its project as well, and you are asked to confirm first.</span>
+    <span class="opt"><b>B</b>It is deleted from its project as well. The app's existing "This can't be undone" question shows first, so Undo does not apply, and a linked GitHub issue is left open.</span>
   </div>
   <div class="card choice">
     <h3>3. Undo</h3>
-    <span class="opt"><b>A</b>A "Removed · Undo" note for 5 seconds<span class="sug">my suggestion</span>. A mis-tap costs nothing.</span>
+    <svg viewBox="0 0 340 64" role="img" aria-label="Option A shows a Removed note with an Undo button; option B shows nothing">
+      <text x="0" y="20">A</text><rect class="box" x="16" y="6" width="150" height="22" rx="4"/><text x="24" y="21">☐ Reply to Sam</text>
+      <rect x="16" y="34" width="150" height="24" rx="5" style="fill:var(--ink)"/><text x="24" y="50" style="fill:var(--bg)">Removed · Undo</text>
+      <text x="176" y="20">B</text><rect class="box" x="190" y="6" width="150" height="22" rx="4"/><text x="198" y="21">☐ Reply to Sam</text>
+      <text class="m" x="190" y="50">gone, no note</text>
+    </svg>
+    <span class="opt"><b>A</b>A "Removed · Undo" note for 5 seconds<span class="sug">my suggestion</span>. A mis-tap costs nothing. Undo brings back the last removal only.</span>
     <span class="opt"><b>B</b>No undo: it is gone straight away.</span>
   </div>
 
   <h2>What happens after you approve</h2>
   <ol data-basic="steps">
-    <li>I add the × button, the remove action and its tests.</li>
+    <li>I add the × button.</li>
+    <li>I add the remove action and its tests, including one that removes, undoes and syncs.</li>
     <li>I add the Undo note and extend the Today browser check.</li>
-    <li>I update the test copy and the checking page so you can try it there.</li>
+    <li>I update the checking page so you can try it.</li>
   </ol>
   <div class="card" data-basic="checklist">
     <b>Your part</b>
@@ -106,7 +114,7 @@
     <label class="opt"><input type="checkbox"> Type your approval in the chat.</label>
   </div>
 </main>
-<div class="next" data-basic="next"><div><b>Next:</b> type <code>Remove approved 1A 2A 3A</code> (swap any letter), or say what to change.</div></div>
+<div class="next" data-basic="next"><div><b>Next:</b> type <code>Design approved: Remove 1A 2A 3A</code> (swap any letter), or say what to change.</div></div>
 <script>
 {
   const items = [{ t:'Reply to Sam', done:false }, { t:'Learn lines, scene 3', done:false, p:'Audition' }, { t:'Buy milk', done:true }];
@@ -118,6 +126,7 @@
   }
   list.onchange = (e) => { const i = e.target.dataset.i; if (i != null) { items[i].done = e.target.checked; draw(); } };
   list.onclick = (e) => { const b = e.target.closest('[data-x]'); if (!b) return; const i = +b.dataset.x; last = { i, it: items.splice(i, 1)[0] }; document.getElementById('tmsg').textContent = 'Removed "' + last.it.t + '"'; toast.hidden = false; clearTimeout(timer); timer = setTimeout(() => { toast.hidden = true; last = null; }, 5000); draw(); };
+  document.getElementById('tclose').onclick = () => { toast.hidden = true; last = null; };
   document.getElementById('undo').onclick = () => { if (last) { items.splice(last.i, 0, last.it); last = null; } toast.hidden = true; draw(); };
   draw();
 }
