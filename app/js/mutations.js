@@ -8,6 +8,7 @@ import { syncIssueCompletion, pushCategoriesToIssue, pushTiesToIssue, pushPriori
 // used to have its own copy that saved locally but never pushed, so most edits never reached the
 // Gist. See doc-ref 2425 docs/4-systems/gist-sync.md
 import { persist } from './sync.js';
+import { rolledToday } from './today.js';
 import { UNSORTED_ID, LEVELS } from './areas.js';
 import { ensureSortOrder } from './project-filter.js';
 import { ensureTaskSortOrder } from './task-move.js';
@@ -593,4 +594,42 @@ export function setTaskMilestone(taskId, milestoneId) {
   if (milestoneId) f.task.milestoneId = milestoneId; else delete f.task.milestoneId;
   f.task.updatedAt = Date.now();
   persist();
+}
+
+// Today list (#291): typed rows and brought-in project tasks. See docs/4-systems/today-list.md
+export function addToday(text) {
+  text = (text || '').trim();
+  if (!text) return;
+  const now = Date.now();
+  state.today.push({ id: uid('td'), text, taskId: null, done: false, day: dueDates().today, createdAt: now, updatedAt: now });
+  persist();
+}
+
+export function addTodayTask(taskId) {
+  const f = findTaskWithProject(taskId);
+  if (!f || f.task.status === 'done' || state.today.some((r) => r.taskId === taskId)) return;
+  const now = Date.now();
+  state.today.push({ id: uid('td'), text: '', taskId, done: false, day: dueDates().today, createdAt: now, updatedAt: now });
+  persist();
+}
+
+export function toggleToday(rowId) {
+  const row = state.today.find((r) => r.id === rowId);
+  if (!row) return;
+  if (row.taskId) {
+    const f = findTaskWithProject(row.taskId);
+    if (f) { if (f.task.status === 'done') undoDone(row.taskId); else setTaskStatus(row.taskId, 'done'); }
+    return;
+  }
+  row.done = !row.done;
+  row.updatedAt = Date.now();
+  persist();
+}
+
+export function rollToday(todayStr) {
+  const next = rolledToday(state, todayStr);
+  if (!next) return false;
+  state.today = next;
+  persist();
+  return true;
 }

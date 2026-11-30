@@ -31,6 +31,7 @@ function defaultState() {
   return {
     projects: [],
     inbox: [],
+    today: [],
     focus: null,
     completedLog: [],
     excludedRepos: [],
@@ -133,6 +134,7 @@ function withDefaults(parsed) {
     projectCategories: parsed.projectCategories || d.projectCategories,
     deletedTaskIds: parsed.deletedTaskIds || d.deletedTaskIds,
     inbox: Array.isArray(parsed.inbox) ? parsed.inbox : d.inbox,
+    today: Array.isArray(parsed.today) ? parsed.today : d.today,
     completedLog: Array.isArray(parsed.completedLog) ? parsed.completedLog : d.completedLog,
     excludedRepos: Array.isArray(parsed.excludedRepos) ? parsed.excludedRepos : d.excludedRepos,
     pinnedRepos: Array.isArray(parsed.pinnedRepos) ? parsed.pinnedRepos : d.pinnedRepos,
