@@ -1,3 +1,13 @@
+# Today — 2026-11-30
+
+## Today to-do list (design only, nothing built)
+
+Eden asked for a plain list of today's to-dos: type a task, tick a box, and optionally bring in tasks from projects, never forced.
+No list like it exists yet; the app has six tabs and the only "today" logic is the due-today rule in `app/js/pick-order.js:23`.
+Proposal page: `docs/plans/today-list.html` (a working phone mock, checked in Chromium at 375px in light and dark).
+Waiting on Eden's four answers: where the tab sits, whether ticking an imported task finishes it in its project,
+what happens to unticked tasks at midnight, and where a ticked task goes. No app code has changed.
+
 # Today — 2026-11-15
 
 ## Design audit of phone and computer (design only, nothing built)
