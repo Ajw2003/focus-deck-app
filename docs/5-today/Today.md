@@ -704,3 +704,7 @@ A regression test in `app/js/storage-safety.test.mjs` fails on the current code 
 oldest-first until the live save fits) is written but blocked by the QA-stage edit lock until Eden types "skip design".
 Eden typed "skip design"; the fix is applied (`writeLiveSave`, `app/js/state.js`). 20 of 20 storage tests and 339 of 339 unit tests pass.
 It reaches the phone once it is on main (deploy.yml publishes main; the service worker is network-first).
+Eden asked for the data itself to be smaller too, and chose both options. The live save is now lz-string
+compressed (2,420 characters instead of 14,288 for 150 tasks in `scripts/check-storage-browser.mjs`), and the backups
+moved to IndexedDB, with the old localStorage backups moved across on first open. 339 of 339 unit tests and every
+check-*.mjs browser check pass. The eight shoot-*.mjs screenshot scripts time out the same way on a clean main.
