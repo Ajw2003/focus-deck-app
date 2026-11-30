@@ -80,3 +80,11 @@ test('bringable skips done and already-on-Today tasks, due today first', async (
     projects: [{ id: 'p', name: 'P', tasks: [t('none'), t('due', { deadline: TODAY }), t('on'), t('fin', { status: 'done' })] }] };
   assert.deepStrictEqual(bringable(st, TODAY).map((e) => e.t.id), ['due', 'none']);
 });
+
+test('bringable puts due today ahead of in-progress and review tasks', async () => {
+  const { bringable } = await import('./today.js');
+  const t = (id, extra) => Object.assign({ id, title: id, status: 'todo' }, extra);
+  const st = { categories: [], projectCategories: [], today: [],
+    projects: [{ id: 'p', name: 'P', tasks: [t('rev', { status: 'review' }), t('doing', { status: 'doing' }), t('due', { deadline: TODAY })] }] };
+  assert.deepStrictEqual(bringable(st, TODAY).map((e) => e.t.id), ['due', 'rev', 'doing']);
+});

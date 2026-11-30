@@ -31,5 +31,7 @@ export function rolledToday(st, todayStr) {
 export function bringable(st, todayStr) {
   const on = new Set((st.today || []).map((r) => r.taskId).filter(Boolean));
   const entries = st.projects.flatMap((p) => (p.tasks || []).filter((t) => t.status !== 'done' && !on.has(t.id)).map((t) => ({ t, p })));
-  return pickOrder(entries, st, todayStr);
+  // Due today or overdue first (the approved sheet), then pickOrder's own order; sort is stable.
+  const due = ({ t }) => (t.deadline && t.deadline <= todayStr ? 0 : 1);
+  return pickOrder(entries, st, todayStr).sort((a, b) => due(a) - due(b));
 }
