@@ -12,6 +12,9 @@ Approved the same day: "Design approved: Today 1A 2A 3A 4A". Issues #290 (parent
 `docs/4-systems/today-list.md` says what the build must do. The build plan page `docs/plans/today-list-build.html` is
 waiting on Eden's approval. No app code has changed.
 
+Build plan approved the same day ("Build plan approved: Today"). Step 1 (#291) is built: `state.today`, `app/js/today.js`,
+the Today mutations in `app/js/mutations.js`, merged like the inbox; 336 tests pass. Step 2 (#292), the tab, is being built.
+
 # Today — 2026-11-15
 
 ## Design audit of phone and computer (design only, nothing built)
