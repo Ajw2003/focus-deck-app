@@ -133,7 +133,7 @@ const kinds = ['kind:reminder', 'kind:build', 'kind:fix'];
   await page.$eval('#category-filter-section', (e) => e.scrollIntoView());
   await page.screenshot({ path: OUT + 'settings.png' });
   await page.uncheck('#category-filter-on');
-  const stored = await page.evaluate(() => window.focusDeckSaved()).categoryFilter;
+  const stored = (await page.evaluate(() => window.focusDeckSaved())).categoryFilter;
   check('Settings: turning it off is stored with a stamp', stored.on === false && stored.updatedAt > 0, JSON.stringify(stored));
   await page.goto(BASE);
   await page.click('[data-action="set-screen"][data-screen="sort"]');
