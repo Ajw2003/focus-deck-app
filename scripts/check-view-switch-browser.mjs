@@ -111,7 +111,7 @@ for (const [tag, w, h] of sizes) {
 
   // reload keeps it
   await page.reload();
-  await page.waitForSelector('.vs-row');
+  await screen(page, 'sort'); // reload opens on Today
   check(`[${tag}] reload: still Home on the Sort screen`, (await pickBtn(page)) === 'Home ▾');
   await screen(page, 'projects');
   check(`[${tag}] reload: Projects still only Home`, (await rmNames(page)).length === 2);
