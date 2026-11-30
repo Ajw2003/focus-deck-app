@@ -1,7 +1,10 @@
 // The Today tab (#292): a date heading, an add box, and the numbered list of today's rows with a big tick box each.
 // Rows come from todayRows (js/today.js); ticks and adds are handled in js/app.js. See docs/4-systems/today-list.md
 import { esc } from './state.js';
-import { todayRows } from './today.js';
+import { todayRows, bringable } from './today.js';
+import { reasonOf } from './pick-order.js';
+import { dueDates } from './pick-bits.js';
+// from './today.js';
 import { board } from './tidy-view.js';
 
 export function renderToday(st, ui, now = new Date()) {

@@ -1,4 +1,6 @@
 // The Today list's pure logic (#291): row resolution and the midnight rule. See docs/4-systems/today-list.md
+import { pickOrder } from './pick-order.js';
+
 function findTask(st, id) {
   for (const p of st.projects) { const t = p.tasks.find((t) => t.id === id); if (t) return { task: t, project: p }; }
   return null;
@@ -23,4 +25,11 @@ export function rolledToday(st, todayStr) {
   const live = new Set(todayRows(st).map((x) => x.row.id));
   return rows.filter((r) => live.has(r.id) && !(r.day < todayStr && doneIds.has(r.id)))
     .map((r) => (r.day < todayStr ? Object.assign({}, r, { day: todayStr, updatedAt: Date.now() }) : r));
+}
+
+// Open project tasks not yet on Today, due-today/overdue first (the sheet's list).
+export function bringable(st, todayStr) {
+  const on = new Set((st.today || []).map((r) => r.taskId).filter(Boolean));
+  const entries = st.projects.flatMap((p) => (p.tasks || []).filter((t) => t.status !== 'done' && !on.has(t.id)).map((t) => ({ t, p })));
+  return pickOrder(entries, st, todayStr);
 }
