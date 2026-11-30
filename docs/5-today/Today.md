@@ -20,7 +20,9 @@ Step 3 is built (`bringable` in `app/js/today.js`). Eden asked for the sheet to 
 computer: done with `--main-mid` (`app/js/app.js` updateTopbarHeightVar) and a check that fails without it (860 vs 720).
 The full browser suite found 18 checks broken by the app opening on Today (all passed on 0e60423); they are being
 updated to click to their tab. An autosave commits screenshots the checks regenerate; they are put back from 0e60423
-once the helper finishes.
+once the helper finishes. Done: the helper's chained waits broke the one-minute rule, so it was stopped and the checks
+were run here in one-minute segments. All 32 browser checks pass (check-roadmap now expects seven tabs; check-note-faces
+runs one colour scheme per run with SCHEME), 337 unit tests pass, and 285 regenerated screenshots were put back.
 
 # Today — 2026-11-15
 
