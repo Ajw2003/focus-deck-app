@@ -61,7 +61,7 @@ for (const [tag, w, h] of sizes) {
   page.on('pageerror', (e) => check(`[${tag}] no page error: ` + e.message, false));
   await page.addInitScript(([k, v]) => { if (localStorage.getItem(k) === null) localStorage.setItem(k, v); }, [STATE_KEY, JSON.stringify(data)]);
   await page.goto(BASE + 'index.html');
-  await page.waitForSelector('.vs-row');
+  await screen(page, 'focus'); // the app opens on Today, which has no view switch
   check(`[${tag}] Focus: one tape saying Everything, no All | Area | Project switch`, (await pickBtn(page)) === 'Everything ▾' && !(await page.$('.vs-seg, .vs-segs')));
   await page.click('.vs-tape');
   check(`[${tag}] Focus's drawer holds Everything and One area › (One project › is the Roadmap's)`, (await page.$$eval('.vs-pop .dk-choice', (b) => b.map((x) => x.textContent.trim()).join('|'))) === 'Everything|One area ›');
