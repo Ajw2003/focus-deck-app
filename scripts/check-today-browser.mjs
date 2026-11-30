@@ -79,6 +79,8 @@ for (const size of Object.keys(SIZES)) for (const scheme of ['light', 'dark']) {
   const offered = await p3.$$eval('.td-offer .vs-name', (els) => els.map((e) => e.textContent));
   check(`[${tag}] sheet: due-today first, done not listed`, offered[0] === 'due now' && offered.length === 3 && !offered.includes('finished one'), offered.join());
   check(`[${tag}] sheet: due-today note`, (await p3.$eval('.td-offer .td-due', (e) => e.textContent)) === 'due today');
+  const mids = await p3.evaluate(() => ['.org .dk-board', '.vs-pop.dk-sheet'].map((s) => { const b = document.querySelector(s).getBoundingClientRect(); return Math.round(b.left + b.width / 2); }));
+  check(`[${tag}] sheet centred under the Today clipboard`, Math.abs(mids[0] - mids[1]) <= 2, mids.join(' vs '));
   await p3.screenshot({ path: OUT + `built-bring-${size}-${scheme}.png` });
   await p3.click('.td-offer'); await p3.waitForTimeout(150);
   check(`[${tag}] picked task is on the list with its chip, no longer offered`, (await titles(p3)).join() === 'due now' && (await p3.$$eval('.td-row .td-chip', (e) => e.map((x) => x.textContent))).join() === 'Home'

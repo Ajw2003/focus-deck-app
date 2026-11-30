@@ -1923,3 +1923,5 @@ a.dk-choice{text-decoration:none;}
 .td-due{flex:none; font:700 12px var(--font-ui); text-transform:uppercase; color:var(--dk-red,#B3261E);}
 .td-chip{flex:none; max-width:40%; padding:2px 8px; border-left:4px solid var(--proj-color); font:600 13px var(--font-ui); color:var(--dk-ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .td-none{margin:12px 2px; font:700 20px var(--dk-hand); color:var(--dk-ink);}
+/* Today's Bring in sheet (#293): centred under the Today clipboard, not the whole window (--main-mid from js/app.js). */
+@media (min-width:1100px){ .screen-today .vs-pop.dk-sheet{left:var(--main-mid,50%);} }

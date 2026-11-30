@@ -1778,6 +1778,9 @@ function manualSyncGithub() {
 function updateTopbarHeightVar() {
   const header = document.querySelector('.topbar');
   if (header) document.documentElement.style.setProperty('--topbar-h', header.offsetHeight + 'px');
+  // The main column's centre, so the Today sheet lines up with the clipboard beside the rail (css/app.css .screen-today).
+  const main = document.getElementById('app');
+  if (main) { const r = main.getBoundingClientRect(); document.documentElement.style.setProperty('--main-mid', Math.round(r.left + r.width / 2) + 'px'); }
 }
 
 function init() {
