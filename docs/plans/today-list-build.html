@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="house-rules-page" content="build-plan">
+<title>Today list: build plan</title>
+<style>
+  :root { --bg:#f6f3ec; --card:#fffdf8; --ink:#2b2a27; --mute:#6d6a63; --line:#d8d2c5; --you:#c2410c; --you-bg:#fff1e8; --ok:#15803d; --proj:#2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1c1b19; --card:#262522; --ink:#ece9e2; --mute:#a3a098; --line:#45423c; --you:#fb923c; --you-bg:#3a2515; --ok:#4ade80; --proj:#60a5fa; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:16px 16px 140px; }
+  h1 { font-size:1.6rem; margin:.2em 0; } h2 { font-size:1.2rem; margin:1.6em 0 .4em; } h3 { margin:0 0 4px; font-size:1rem; }
+  .eyebrow { color:var(--mute); font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin:10px 0; }
+  .key { display:flex; gap:14px; flex-wrap:wrap; font-size:.85rem; color:var(--mute); }
+  .sw { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:4px; }
+  .step { border-left:4px solid var(--ok); }
+  .done { font-size:.9rem; color:var(--mute); margin:6px 0 0; } .done b { color:var(--ink); }
+  .you { border-left:4px solid var(--you); background:var(--you-bg); }
+  svg { width:100%; height:auto; display:block; margin:6px 0; }
+  svg text { fill:var(--ink); font:12px system-ui, sans-serif; } svg .m { fill:var(--mute); }
+  svg .box { fill:var(--card); stroke:var(--ok); stroke-width:2; } svg .ar { stroke:var(--mute); stroke-width:1.5; fill:none; }
+  .opt { display:block; padding:6px 0; }
+  code { font-size:.85em; }
+  .next { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:2px solid var(--you); padding:10px 16px; }
+  .next div { max-width:720px; margin:0 auto; } .next code { background:var(--you-bg); padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Build plan for approval · design already approved (1A 2A 3A 4A)</p>
+  <h1>Today list: how it gets built</h1>
+  <p data-basic="summary">I build the Today tab in three steps, each its own issue and each checked before the next starts. Two small decisions I made are shown in orange; say if either is wrong.</p>
+  <div class="key"><span><span class="sw" style="background:var(--ok)"></span>A build step</span><span><span class="sw" style="background:var(--you)"></span>A decision for you to check</span></div>
+
+  <h2>The three steps</h2>
+  <svg viewBox="0 0 340 70" role="img" aria-label="Step 1 data, then step 2 the tab, then step 3 bring in from projects">
+    <rect class="box" x="0" y="10" width="96" height="46" rx="8"/><text x="10" y="30">1 · Data</text><text class="m" x="10" y="47">#291</text>
+    <path class="ar" d="M98 33 h20 m-6 -5 l6 5 l-6 5"/>
+    <rect class="box" x="122" y="10" width="96" height="46" rx="8"/><text x="132" y="30">2 · The tab</text><text class="m" x="132" y="47">#292</text>
+    <path class="ar" d="M220 33 h20 m-6 -5 l6 5 l-6 5"/>
+    <rect class="box" x="244" y="10" width="96" height="46" rx="8"/><text x="254" y="30">3 · Bring in</text><text class="m" x="254" y="47">#293</text>
+  </svg>
+  <ol data-basic="steps">
+    <li class="card step"><h3>The list, ticking and midnight (issue #291)</h3>
+      A new <code>state.today</code> list in <code>app/js/state.js</code>, with add, tick and untick in <code>app/js/mutations.js</code>. Ticking a brought-in task reuses <code>setTaskStatus</code>, which already marks it done and closes its GitHub issue.
+      <p class="done" data-basic="done-when"><b>Done when:</b> new tests pass for adding, ticking, unticking, midnight, a deleted project task and two devices merging, and every existing test still passes.</p></li>
+    <li class="card step"><h3>The Today tab (issue #292)</h3>
+      Today goes first in the tab bar (<code>app/js/render.js:44</code>), drawn on the app's existing clipboard, and the app opens on it.
+      <p class="done"><b>Done when:</b> a real-browser check adds and ticks tasks on a phone and a computer, in light and dark, with nothing cut off, and the app opens on Today after a reload.</p></li>
+    <li class="card step"><h3>Bring in from projects (issue #293)</h3>
+      The dashed button opens a sheet of open project tasks, with tasks due today first, using the order in <code>app/js/pick-order.js</code>.
+      <p class="done"><b>Done when:</b> a browser check brings in a task due today, ticks it, and finds it done on the Review tab.</p></li>
+  </ol>
+
+  <h2>Two decisions I made</h2>
+  <div class="card you">
+    <h3>The app opens on Today every time you launch it</h3>
+    <p>I read 1A ("opens on it") as every launch, not only the first. Switching tabs during a visit works as now.</p>
+  </div>
+  <div class="card you">
+    <h3>The list syncs between your devices</h3>
+    <p>The proposal said "on this device". Every other list in the app syncs, so I sync this one the same way the Sort inbox does.</p>
+  </div>
+
+  <h2>After it is built</h2>
+  <p>You get a checking page with phone and computer screenshots and a list of things to try in the real app.</p>
+  <div class="card" data-basic="checklist">
+    <b>Your part</b>
+    <label class="opt"><input type="checkbox"> Read the three steps.</label>
+    <label class="opt"><input type="checkbox"> Check the two orange decisions.</label>
+    <label class="opt"><input type="checkbox"> Type your approval in the chat.</label>
+  </div>
+</main>
+<div class="next" data-basic="next"><div><b>Next:</b> type <code>Build plan approved: Today</code>, or say what to change.</div></div>
+</body>
+</html>
