@@ -19,7 +19,8 @@ with two touch-ups found in the screenshots: no view switch on Today, and a thic
 Step 3 is built (`bringable` in `app/js/today.js`). Eden asked for the sheet to be centred with the Today clipboard on a
 computer: done with `--main-mid` (`app/js/app.js` updateTopbarHeightVar) and a check that fails without it (860 vs 720).
 The full browser suite found 18 checks broken by the app opening on Today (all passed on 0e60423); they are being
-updated to click to their tab.
+updated to click to their tab. An autosave commits screenshots the checks regenerate; they are put back from 0e60423
+once the helper finishes.
 
 # Today — 2026-11-15
 

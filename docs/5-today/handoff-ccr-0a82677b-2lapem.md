@@ -10,7 +10,7 @@ All three steps (#291, #292, #293) are built: 337 unit tests pass and the Today 
 Finish the 18 browser checks and re-run the whole suite, then build the QA page and swap the four issues' labels to `needs review`.
 
 ## What is unverified
-The full browser suite has not passed yet with the Today change. Removing a row on one device reaching another device is not covered by a test.
+Autosave commits during the check fixes include regenerated old screenshots (for example docs/generated/quick-add); they still have to be put back from commit 0e60423. The full browser suite has not passed yet with the Today change. Removing a row on one device reaching another device is not covered by a test.
 
 ## The issue numbers
 Parent #290 (Today tab: one plain list of today's to-dos); steps #291 (data, ticking, midnight), #292 (the tab), #293 (bring in from projects).

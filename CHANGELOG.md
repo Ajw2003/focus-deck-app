@@ -5,6 +5,7 @@ Started 2026-11-15; earlier changes are in the git history and in `docs/3-state/
 
 ## Unreleased
 
+- Older browser checks click to their own tab first, since the app now opens on Today (#292; scripts/check-*-browser.mjs, in progress).
 - Bring in from projects on Today, centred under the Today clipboard on a computer (#293; `bringable` in `app/js/today.js`).
 - The Today tab: first in the bar, the app opens on it, type to add and tick to finish (#291, #292; `app/js/today-view.js`).
 - Today list: system doc, issues #290 to #293 and build plan page (`docs/4-systems/today-list.md`, `docs/plans/today-list-build.html`).
