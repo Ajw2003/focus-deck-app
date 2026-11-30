@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="house-rules-page" content="qa">
+<title>Today list: ready to test</title>
+<style>
+  :root { --bg:#f6f3ec; --card:#fffdf8; --ink:#2b2a27; --mute:#6d6a63; --line:#d8d2c5; --you:#c2410c; --you-bg:#fff1e8; --ok:#15803d; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1c1b19; --card:#262522; --ink:#ece9e2; --mute:#a3a098; --line:#45423c; --you:#fb923c; --you-bg:#3a2515; --ok:#4ade80; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:16px 16px 150px; }
+  h1 { font-size:1.6rem; margin:.2em 0; } h2 { font-size:1.2rem; margin:1.6em 0 .4em; } h3 { margin:0 0 6px; font-size:1rem; }
+  .eyebrow { color:var(--mute); font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin:10px 0; }
+  .you { border-left:4px solid var(--you); }
+  .key { display:flex; gap:14px; flex-wrap:wrap; font-size:.85rem; color:var(--mute); }
+  .sw { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:4px; }
+  .shots { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; }
+  figure { margin:0; } img { width:100%; height:auto; border:1px solid var(--line); border-radius:8px; display:block; }
+  figcaption { font-size:.8rem; color:var(--mute); margin-top:4px; }
+  ol.steps li { margin:6px 0; } label.opt { display:block; padding:6px 0; }
+  .see { color:var(--mute); font-size:.9rem; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; } td { padding:6px; border-top:1px solid var(--line); vertical-align:top; }
+  td:last-child { white-space:nowrap; text-align:right; color:var(--ok); font-weight:600; }
+  .next { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:2px solid var(--you); padding:10px 16px; }
+  .next div { max-width:760px; margin:0 auto; } .next code { background:var(--you-bg); padding:1px 5px; border-radius:4px; }
+  a { color:var(--you); }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Built and checked · ready for you to test · issues #290 to #293</p>
+  <h1>Today list: ready to test</h1>
+  <p data-basic="summary">The Today tab is built as you approved it, and the Bring in sheet is centred on a computer as you asked. Try it on the test copy, which uses sample data and never touches your real tasks.</p>
+  <div class="key"><span><span class="sw" style="background:var(--ok)"></span>Checked by me</span><span><span class="sw" style="background:var(--you)"></span>You test</span></div>
+
+  <h2>What it looks like</h2>
+  <div class="shots">
+    <figure><img src="IMG:qa-test-copy-phone.png" alt="Today on a phone: a typed task and a ticked, crossed-out project task"><figcaption>Phone: one typed task, one brought-in task ticked.</figcaption></figure>
+    <figure><img src="IMG:qa-test-copy-phone-sheet.png" alt="The Bring in from projects sheet on a phone, overdue and due-today tasks first"><figcaption>Phone: the Bring in sheet.</figcaption></figure>
+    <figure><img src="IMG:built-bring-desk-dark.png" alt="The Bring in sheet on a computer, centred under the Today clipboard, dark mode"><figcaption>Computer, dark: the sheet sits under the clipboard.</figcaption></figure>
+  </div>
+
+  <h2>Test it</h2>
+  <div class="card you">
+    <h3>Open the test copy</h3>
+    <p>Open the page called <b>Focus Deck Test Copy: Today list</b> from the link in my chat message, and press its one button. It loads sample data (19 projects) and opens the app on Today. Pressing the button again resets the sample data.</p>
+  </div>
+  <ol class="steps" data-basic="steps">
+    <li>Type a task in "Add a task for today…" and press Enter. <span class="see">It appears as number 1.</span></li>
+    <li>Tick its box. <span class="see">It stays in place, crossed out.</span> Untick it again.</li>
+    <li>Press <b>＋ Bring in from projects</b>. <span class="see">Overdue and due-today tasks are at the top, each with its project.</span></li>
+    <li>Tap one task, then press Close. <span class="see">It is added at the bottom with its project chip.</span></li>
+    <li>Tick that task, open the Review tab and press <b>Done this week</b>. <span class="see">It is listed, because ticking it on Today finished it in its project.</span></li>
+    <li>On a computer, open the sheet again. <span class="see">It is centred under the Today clipboard.</span></li>
+    <li>Reload the page. <span class="see">The app opens on Today with your list still there.</span></li>
+  </ol>
+  <div class="card" data-basic="checklist">
+    <b>Your part</b>
+    <label class="opt"><input type="checkbox"> Do the seven steps on your phone.</label>
+    <label class="opt"><input type="checkbox"> Do steps 3, 4 and 6 on your computer.</label>
+    <label class="opt"><input type="checkbox"> Type your verdict in the chat.</label>
+  </div>
+
+  <h2>What I checked</h2>
+  <div class="card">
+    <table>
+      <tr><td>Unit tests</td><td>338 pass, 0 fail</td></tr>
+      <tr><td>Today browser check: phone and computer, light and dark, including the centred sheet</td><td>80 of 80</td></tr>
+      <tr><td>Every other browser check in the app</td><td>all pass</td></tr>
+      <tr><td>Steps 1 to 5 and 7 on the test copy, by script, on phone and computer</td><td>no errors</td></tr>
+    </table>
+  </div>
+  <div class="card" data-basic="unverified">
+    <b>Not checked</b>
+    <p>Midnight is tested with a list saved as yesterday, not by waiting for a real midnight. A row removed on one device reaching your other device has no test. No real GitHub issue was closed in any test.</p>
+  </div>
+</main>
+<div class="next" data-basic="next"><div><b>Next:</b> type <code>QA passed: Today</code>, or say what to change.</div></div>
+</body>
+</html>

@@ -94,13 +94,13 @@ for (const [w, h] of [[390, 844], [360, 780], [1440, 900]]) {
   const titles = (k) => page.$$eval('.rm-lane[data-status="' + k + '"] .rm-task-title', (b) => b.map((x) => x.textContent).join('|'));
   const secs = async () => (await proj('p0')).sections.slice().sort((a, b) => a.order - b.order).map((s) => s.id).join();
 
-  // six tabs on the phone bar: every label whole
+  // seven tabs on the phone bar (Today first since #292): every label whole
   const fit = await page.evaluate(() => {
     const items = [...document.querySelectorAll('.rail-item')].filter((i) => i.offsetParent);
     return { n: items.length, clipped: items.filter((i) => i.querySelector('.rail-label').scrollWidth > i.clientWidth).map((i) => i.textContent.trim()).join() };
   });
-  check(fit.n === 6 && fit.clipped === '', tag + 'six tabs (Projects is its own tab since #262), no label clipped', fit.n + ' ' + fit.clipped);
-  check((await page.$$eval('.rail-label', (l) => l.filter((x) => x.offsetParent).map((x) => x.textContent.replace(/\s+/g, ' ').trim()).join())) === 'Sort,Organize,Projects,Roadmap,Focus,Review', tag + 'tab order');
+  check(fit.n === 7 && fit.clipped === '', tag + 'seven tabs (Today first since #292), no label clipped', fit.n + ' ' + fit.clipped);
+  check((await page.$$eval('.rail-label', (l) => l.filter((x) => x.offsetParent).map((x) => x.textContent.replace(/\s+/g, ' ').trim()).join())) === 'Today,Sort,Organize,Projects,Roadmap,Focus,Review', tag + 'tab order');
   if (phone) await page.screenshot({ path: OUT + 'roadmap-' + w + '-tabbar.png', clip: { x: 0, y: h - 90, width: w, height: 90 } });
 
   // Projects tab: a card and a ruler per project; All, then Area
@@ -169,7 +169,7 @@ for (const [w, h] of [[390, 844], [360, 780], [1440, 900]]) {
   await page.click('.sort-drawer [data-action="rm-drawer"][data-drawer="move"]');
   await page.click('.sort-drawer [data-action="rm-move-to"][data-ms="mg2"]');
   check((await task('s1')).milestoneId === 'mg2', tag + 'Other milestone moves the task to Areas');
-  await page.reload(); await page.waitForSelector('.rm-main');
+  await page.reload(); await page.click('[data-action="set-screen"][data-screen="roadmap"]'); await page.waitForSelector('.rm-main');
   check((await task('s1')).milestoneId === 'mg2' && (await page.textContent('.vs-tape')).includes('Focus Deck'), tag + 'a reload keeps the move and the view');
 
   // milestones between sections, section reorder (All milestones)
@@ -250,7 +250,7 @@ for (const [w, h] of [[390, 844], [360, 780], [1440, 900]]) {
   await noScroll('projects after new project'); await shot('all-with-new');
 
   // everything persists
-  await page.reload(); await page.waitForSelector('.pj');
+  await page.reload(); await page.click('[data-action="set-screen"][data-screen="projects"]'); await page.waitForSelector('.pj');
   check((await fileKeys(page, 'projects-tab')).length === 5, tag + 'after a reload: five cards');
   await chooseFile(page, 'projects-tab', 'p0'); await page.waitForSelector('.rm-main');
   await page.click('.rm-all');

@@ -1,8 +1,7 @@
-// scripts/check-tabs-browser.mjs -- the six tabs (#259, then #262) in real Chromium at
+// scripts/check-tabs-browser.mjs -- the seven tabs (#259, then #262) in real Chromium at
 // 360x780, 390x844 and 1440x900: Sort, Organize (Tidy up | Triage), Projects, Roadmap, Focus, Review, in order, no numbers;
 // the header (+ Jot, sync light with its drawer, settings dial);
-// badges only on Sort and Review; the jot box at the top of every tab; J focuses it on desktop (not while typing); a saved
-// 'board' / 'projects' screen opens Projects; every row of the "Where every feature goes" table reachable, one
+// badges only on Sort and Review; the jot box at the top of every tab; J focuses it on desktop (not while typing); the app opens on Today whatever screen was saved; every row of the "Where every feature goes" table reachable, one
 // check per row; Task details from each tab; no page errors; no sideways scroll.
 // Usage: CHROMIUM=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome node scripts/check-tabs-browser.mjs
 // Serves the repo root itself on 127.0.0.1:8140. Screenshots: docs/generated/build-checks/step11/.
@@ -64,9 +63,9 @@ for (const [tag, w, h] of sizes) {
   await page.waitForSelector('.rail');
 
   const tabs = await page.$$eval('.rail > .rail-item', (els) => els.map((e) => e.querySelector('.rail-label').textContent.replace(/\s+/g, ' ').trim()));
-  check(`[${tag}] six tabs in order, no numbers`, JSON.stringify(tabs) === JSON.stringify(['Sort', 'Organize', 'Projects', 'Roadmap', 'Focus', 'Review']), tabs.join(' | '));
+  check(`[${tag}] seven tabs in order, no numbers`, JSON.stringify(tabs) === JSON.stringify(['Today', 'Sort', 'Organize', 'Projects', 'Roadmap', 'Focus', 'Review']), tabs.join(' | '));
   const icons = await page.$$eval('.rail > .rail-item .rail-icon', (els) => els.map((e) => e.textContent));
-  check(`[${tag}] tab icons`, icons.join(' ') === '📥 🧹 📁 🗺 ◎ ✓', icons.join(' '));
+  check(`[${tag}] tab icons`, icons.join(' ') === '☑ 📥 🧹 📁 🗺 ◎ ✓', icons.join(' '));
   const badges = await page.$$eval('.rail-count', (els) => els.map((e) => e.closest('.rail-item').querySelector('.rail-label').textContent.trim()));
   check(`[${tag}] badges only on Sort and Review`, JSON.stringify(badges) === JSON.stringify(['Sort', 'Review']), badges.join(' | '));
   const subs = await page.$$eval('.rail-sub', (els) => els.filter((e) => e.offsetParent).map((e) => e.textContent));
@@ -128,7 +127,7 @@ for (const [tag, w, h] of sizes) {
   check(`[${tag}] row Projects grid sort and your own order: custom order, reordered with a button`, before.join() === 'Home,Report,Repo' && after.join() === 'Report,Home,Repo', before.join() + ' -> ' + after.join());
   await page.click('.dk-btn[data-action="proj-order-done"]');
   await sortBy('A–Z');
-  await page.reload(); await page.waitForSelector(cab('projects-tab'));
+  await page.reload(); await page.click('.rail-item[data-screen="projects"]'); await page.waitForSelector(cab('projects-tab')); // the app opens on Today
   check(`[${tag}] row Projects grid sort: the sort choice is remembered`, (await page.evaluate(() => localStorage.getItem('focusdeck-project-sort'))) === 'name');
   check(`[${tag}] row Projects grid area filter: the view tape is on Projects`, !!(await page.$('.vs-tape')));
   check(`[${tag}] row Projects: + New project is on the Projects tab`, !!(await page.$('#new-panel-toggle')));
@@ -169,7 +168,7 @@ for (const [tag, w, h] of sizes) {
   await go(page, '[data-action="rm-back"]');
   check(`[${tag}] Roadmap project view: no sideways scroll`, await noSideways(page)); await shot('3-roadmap-project');
   await page.evaluate(() => localStorage.setItem('focusdeck-view', JSON.stringify({ mode: 'project', id: 'pGh' })));
-  await page.reload(); await page.waitForSelector('.rm-project');
+  await page.reload(); await page.click('.rail-item[data-screen="roadmap"]'); await page.waitForSelector('.rm-project'); // the app opens on Today
   await go(page, '[data-action="rm-drawer"][data-drawer="menu"]');
   check(`[${tag}] row Projects Sync: Sync now on a GitHub project`, !!(await page.$('.sort-drawer [data-action="sync-github"]:not([disabled])')));
   await go(page, '.sort-drawer .vs-x');
@@ -220,7 +219,7 @@ for (const [tag, w, h] of sizes) {
     await seed(p2, saved, { mode: 'all' });
     await p2.goto(BASE + 'index.html'); await p2.waitForSelector('.rail');
     const on = await p2.$eval('.rail-item.is-on .rail-label', (e) => e.textContent.replace(/\s+/g, ' ').trim());
-    check(`[${tag}] a saved '${saved}' screen opens ${label}`, on === want, on);
+    check(`[${tag}] a saved '${saved}' screen is ignored: the app opens on Today (was ${label})`, on === 'Today', on);
     await c2.close();
   }
 }

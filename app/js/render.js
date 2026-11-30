@@ -41,8 +41,9 @@ export function renderSyncButton(st) {
 // One activity at a time (#135): the screens, and the rail that switches between them (a column
 // on the left on a wide screen, a bar along the bottom on a phone). Adding stays on every screen:
 // it is the jotter in the topbar. See docs/4-systems/styling.md#one-screen-at-a-time
-export const SCREENS = ['sort', 'tidy', 'triage', 'projects', 'roadmap', 'focus', 'review'];
+export const SCREENS = ['today', 'sort', 'tidy', 'triage', 'projects', 'roadmap', 'focus', 'review'];
 const SCREEN_INFO = {
+  today: { label: 'Today', icon: '☑' },
   focus: { label: 'Focus', icon: '◎' },
   sort: { label: 'Sort', icon: '📥' },
   review: { label: 'Review', icon: '✓' },
@@ -62,6 +63,7 @@ export function renderRail(screen, unsortedCount, reviewCount = 0) {
     + '<span class="rail-label">' + label + '</span></button>';
   const sub = (k) => '<button type="button" class="rail-sub' + (screen === k ? ' is-on' : '') + '" data-action="set-screen" data-screen="' + k + '"' + (screen === k ? ' aria-current="page"' : '') + '>' + SCREEN_INFO[k].label + '</button>';
   return '<nav class="rail dk-tabs" aria-label="What to do">'
+    + tab('Today', 'today', screen === 'today', 'data-screen="today"', 0, '')
     + tab('Sort', 'sort', screen === 'sort', 'data-screen="sort"', unsortedCount, 'to sort')
     + tab('Organize', 'tidy', org, 'data-go="tidy"', 0, '')
     + '<div class="rail-subs">' + sub('tidy') + sub('triage') + '</div>'

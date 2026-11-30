@@ -1,3 +1,37 @@
+# Today — 2026-11-30
+
+## Today to-do list (design only, nothing built)
+
+Eden asked for a plain list of today's to-dos: type a task, tick a box, and optionally bring in tasks from projects, never forced.
+No list like it exists yet; the app has six tabs and the only "today" logic is the due-today rule in `app/js/pick-order.js:23`.
+Proposal page: `docs/plans/today-list.html` (a working phone mock, checked in Chromium at 375px in light and dark).
+Waiting on Eden's four answers: where the tab sits, whether ticking an imported task finishes it in its project,
+what happens to unticked tasks at midnight, and where a ticked task goes. No app code has changed.
+
+Approved the same day: "Design approved: Today 1A 2A 3A 4A". Issues #290 (parent) and #291 to #293 (steps) are open;
+`docs/4-systems/today-list.md` says what the build must do. The build plan page `docs/plans/today-list-build.html` is
+waiting on Eden's approval. No app code has changed.
+
+Build plan approved the same day ("Build plan approved: Today"). Step 1 (#291) is built: `state.today`, `app/js/today.js`,
+the Today mutations in `app/js/mutations.js`, merged like the inbox; 336 tests pass. Step 2 (#292) is built: the Today tab is first and the app opens on it (`app/js/today-view.js`);
+`scripts/check-today-browser.mjs` passed 49 of 49 at 390x844 and 1440x900 in light and dark. Step 3 (#293) is being built,
+with two touch-ups found in the screenshots: no view switch on Today, and a thicker strike on ticked rows.
+Step 3 is built (`bringable` in `app/js/today.js`). Eden asked for the sheet to be centred with the Today clipboard on a
+computer: done with `--main-mid` (`app/js/app.js` updateTopbarHeightVar) and a check that fails without it (860 vs 720).
+The full browser suite found 18 checks broken by the app opening on Today (all passed on 0e60423); they are being
+updated to click to their tab. An autosave commits screenshots the checks regenerate; they are put back from 0e60423
+once the helper finishes. Done: the helper's chained waits broke the one-minute rule, so it was stopped and the checks
+were run here in one-minute segments. All 32 browser checks pass (check-roadmap now expects seven tabs; check-note-faces
+runs one colour scheme per run with SCHEME), 337 unit tests pass, and 285 regenerated screenshots were put back.
+Bring in from projects now puts due-today and overdue tasks before in-progress and review ones, as the design said. The
+test copy (sample data, one button) is published; QA page `docs/plans/today-list-qa.html`; #290 to #293 say `needs review`.
+Eden asked how unfinished tasks are handled (they carry to the top of the next day) and for a way to remove a task:
+a remove proposal (× per row, off Today only, Undo for 5 seconds) was drafted and reviewed, then kept out of the
+pull request at Eden's request; it is at commit 7f55565 (`docs/plans/today-remove.html`), waiting on approval.
+Eden asked for a pull request into main with the Today list only, to use it before approving the remove design: pull request #294.
+Whole-feature acceptance round 1 (`docs/qa/today-list/round-1.md`): 8 of 9 pass; C6 fails for want of a test with an overdue
+task. The test-only fix is blocked by the QA-stage edit lock; see `docs/qa/today-list/blocked.md`.
+
 # Today — 2026-11-15
 
 ## Design audit of phone and computer (design only, nothing built)

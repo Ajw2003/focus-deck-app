@@ -5,6 +5,13 @@ Started 2026-11-15; earlier changes are in the git history and in `docs/3-state/
 
 ## Unreleased
 
+- Bring in from projects: tasks due today or overdue now come before in-progress and review tasks, as the design said (`bringable`, `app/js/today.js`).
+- Browser checks: every one passes with Today first; `SCHEME=dark|light` runs half of check-note-faces so each run fits a minute (`scripts/check-note-faces-browser.mjs`).
+- Older browser checks click to their own tab first, since the app now opens on Today (#292; scripts/check-*-browser.mjs, in progress).
+- Bring in from projects on Today, centred under the Today clipboard on a computer (#293; `bringable` in `app/js/today.js`).
+- The Today tab: first in the bar, the app opens on it, type to add and tick to finish (#291, #292; `app/js/today-view.js`).
+- Today list: system doc, issues #290 to #293 and build plan page (`docs/4-systems/today-list.md`, `docs/plans/today-list-build.html`).
+- Proposal for a Today to-do list tab, waiting on approval; no app code changed (`docs/plans/today-list.html`).
 - Focus opens on one task, with the next step of every area (phone) or project (computer) beside it; "Choose…" opens the two questions (#283, `app/js/focus-view.js`, `app/js/app.js`).
 - Roadmap shows four columns on a computer and the next step as a yellow note; a list shows 8 tasks and a "Show more" button (#284, `app/js/roadmap-view.js`).
 - On Sort, Review and Triage the slip fills the clipboard with the pile behind it, one stamp and plain buttons; "After this one" is listed beside it on a computer (#285).

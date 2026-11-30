@@ -18,6 +18,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
   await page.addInitScript((s) => { if (localStorage.getItem('focusdeck-state-v1')) return; localStorage.setItem('focusdeck-state-v1', s); localStorage.setItem('focusdeck-onboarding', JSON.stringify({ done: true })); localStorage.setItem('focusdeck-screen', 'sort'); }, seed);
   await page.goto('http://127.0.0.1:' + PORT + '/app/');
+  await page.click('[data-action="set-screen"][data-screen="sort"]');
   await page.waitForTimeout(800);
   const slip = async () => (await page.textContent('.jot-slip .slip-text')).trim();
   const first = await slip();
@@ -25,6 +26,7 @@ try {
   await page.waitForTimeout(300);
   const second = await slip();
   await page.reload();
+  await page.click('[data-action="set-screen"][data-screen="sort"]');
   await page.waitForTimeout(800);
   const afterReload = await slip();
   const checks = {

@@ -55,6 +55,7 @@ async function open(size, screen) {
   const page = await ctx.newPage();
   page.on('pageerror', (e) => check(`[${size}] no page error: ` + e.message, false));
   await page.goto(BASE);
+  await page.click('[data-action="set-screen"][data-screen="' + screen + '"]'); // the app opens on Today
   return { ctx, page };
 }
 

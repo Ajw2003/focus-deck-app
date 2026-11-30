@@ -65,6 +65,7 @@ for (const size of ['phone', 'desktop']) {
     const page = await ctx.newPage();
     page.on('pageerror', (e) => check(`${tag} no page error: ` + e.message, false));
     await page.goto(BASE);
+    await page.click('[data-action="set-screen"][data-screen="roadmap"]');
     const FIELD = '[data-rm-field="title"]', NEWTASK = '[data-action="rm-screen"][data-screen="task"]';
     await page.click(NEWTASK); // "+ Add a task" opens the New task page (#268); the one-line add row is gone
     await page.waitForSelector(FIELD);
@@ -117,6 +118,7 @@ for (const size of ['phone', 'desktop']) {
     await page.keyboard.type('Half-typed thought');
     const other = await ctx.newPage();
     await other.goto(BASE);
+    await other.click('[data-action="set-screen"][data-screen="roadmap"]');
     await other.click(NEWTASK);
     await other.waitForSelector(FIELD);
     await other.fill(FIELD, 'From the other tab');

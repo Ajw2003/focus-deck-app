@@ -25,6 +25,7 @@ try {
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
   await page.addInitScript((s) => { if (localStorage.getItem('focusdeck-state-v1')) return; localStorage.setItem('focusdeck-state-v1', s); localStorage.setItem('focusdeck-onboarding', JSON.stringify({ done: true })); localStorage.setItem('focusdeck-screen', 'focus'); }, seed);
   await page.goto('http://127.0.0.1:' + PORT + '/app/');
+  await page.click('[data-action="set-screen"][data-screen="focus"]');
   await page.waitForSelector('.focus-active'); await page.click('[data-action="focus-choose"]'); // #283: Focus opens on a task; Choose… leads to the questions
   await page.waitForSelector('.cab[data-wallet="projects"]');
   await page.waitForTimeout(400);
@@ -81,7 +82,7 @@ try {
   } else checks['Sort: there is a slip to sort'] = false;
 
   // Projects tab
-  await page.evaluate(() => { localStorage.setItem('focusdeck-screen', 'projects'); }); await page.reload(); await page.waitForTimeout(800);
+  await page.evaluate(() => { localStorage.setItem('focusdeck-screen', 'projects'); }); await page.reload(); await page.click('[data-action="set-screen"][data-screen="projects"]'); await page.waitForTimeout(800);
   const pt = await page.locator(cab('projects-tab')).count();
   checks['Projects: the list is a cabinet with progress bars'] = pt === 1 && await page.locator(cab('projects-tab') + ' .cab-bar').count() >= st.projects.length;
   if (pt) {

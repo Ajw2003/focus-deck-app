@@ -64,6 +64,7 @@ for (const [label, width] of [['phone', 420], ['wide', 1440]]) {
   page.on('pageerror', (e) => check(`${tag} no page error: ` + e.message, false));
   await page.addInitScript(([s, key]) => { if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(s)); if (!localStorage.getItem('focusdeck-screen')) localStorage.setItem('focusdeck-screen', 'sort'); }, [seed(), STATE_KEY]);
   await page.goto(BASE);
+  await page.click('[data-action="set-screen"][data-screen="sort"]');
   await page.waitForSelector('.jot-slip');
 
   // ---- Sort several (#265): five screens ----
@@ -204,6 +205,7 @@ for (const [label, width] of [['phone', 420], ['wide', 1440]]) {
   const page = await ctx.newPage();
   await page.addInitScript(([s, key]) => { localStorage.setItem(key, JSON.stringify(s)); localStorage.setItem('focusdeck-screen', 'sort'); }, [many, STATE_KEY]);
   await page.goto(BASE);
+  await page.click('[data-action="set-screen"][data-screen="sort"]');
   await page.waitForSelector('[data-action="bulk-toggle"]');
   await page.click('[data-action="bulk-toggle"]');
   await page.waitForSelector('.many-list');

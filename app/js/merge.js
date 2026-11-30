@@ -8,7 +8,7 @@
 // a record wins, and a deletion is a timestamped tombstone that beats any copy no newer than it.
 // Tasks keep their tombstones in `deletedTaskIds` (older data already has them there); every
 // other kind keeps them in `deletedRecordIds[kind]`.
-export const RECORD_KINDS = ['projects', 'categories', 'projectCategories', 'inbox'];
+export const RECORD_KINDS = ['projects', 'categories', 'projectCategories', 'inbox', 'today'];
 // Whole-list fields with no per-item identity worth tracking: the newest list wins.
 export const SYNCED_LISTS = ['excludedRepos', 'pinnedRepos', 'excludedIssues'];
 
@@ -96,7 +96,7 @@ export function mergeStates(local, remote) {
   // the copy the remote side has wins, like `newer`.
   dedupeMovedTasks(merged.projects, r.projects);
 
-  ['categories', 'projectCategories', 'inbox'].forEach((kind) => {
+  ['categories', 'projectCategories', 'inbox', 'today'].forEach((kind) => {
     merged[kind] = mergeRecordList(l[kind], r[kind], deletedRecordIds[kind]);
   });
 

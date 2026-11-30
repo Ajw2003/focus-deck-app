@@ -60,6 +60,7 @@ async function open(mode, scheme) {
   page.on('dialog', (d) => d.accept());
   await page.addInitScript(([s, key]) => { if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(s)); if (!localStorage.getItem('focusdeck-screen')) localStorage.setItem('focusdeck-screen', 'sort'); }, [seed(mode), STATE_KEY]);
   await page.goto(BASE);
+  await page.click('[data-action="set-screen"][data-screen="sort"]');
   await page.waitForSelector('.jot-slip');
   await page.waitForTimeout(300);
   return { ctx, page };

@@ -4,6 +4,15 @@ A running, append-mostly log of what was decided, when, why, and what it replace
 at the top. Entries are never rewritten or deleted; the one allowed edit is flipping a `Status`
 line to `Superseded` when a later entry replaces it.
 
+## 2026-11-30 — Design approved: Today list
+
+**Decision.** Eden: "Design approved: Today 1A 2A 3A 4A". Design: `docs/plans/today-list.html`; how it works:
+`docs/4-systems/today-list.md`; parent issue #290, steps #291 to #293. Two readings were decided while planning
+(`docs/qa/today-list/ledger.md`, K1 and K2): the app opens on Today at every launch, and the list syncs between devices
+like the Sort inbox. The second replaces the proposal's "on this device", because every other list in the app syncs.
+
+**Status.** Current. Build plan `docs/plans/today-list-build.html` waits on Eden's approval.
+
 ## 2026-11-12 — Build plan approved: tabs that follow the flow
 
 **Decision.** Eden, 01:50 UTC: "Build plan approved: tabs that follow the flow". The plan is

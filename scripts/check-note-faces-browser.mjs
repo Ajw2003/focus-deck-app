@@ -42,6 +42,8 @@ const FIRST = { hand: 'Kalam', print: 'Atkinson Hyperlegible', dyslexic: 'OpenDy
 
 const results = [];
 const check = (name, ok, extra = '') => { results.push([ok, name]); console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  [' + extra + ']' : '')); };
+// SCHEME=dark or SCHEME=light runs one half, so each run fits the 60-second limit; unset runs both.
+const SCHEMES = process.env.SCHEME ? [process.env.SCHEME] : ['dark', 'light'];
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, args: ['--no-sandbox'] });
 
 async function open(face, scheme, { sw = false, url = BASE } = {}) {
@@ -59,12 +61,13 @@ async function open(face, scheme, { sw = false, url = BASE } = {}) {
 const fam = (page, sel) => page.$eval(sel, (e) => getComputedStyle(e).fontFamily);
 const size = (page, sel) => page.$eval(sel, (e) => parseFloat(getComputedStyle(e).fontSize));
 async function draw(page) {
+  await page.click('[data-action="set-screen"][data-screen="focus"]'); // the app opens on Today
   await page.waitForSelector('.focus-active'); // #283: Focus opens on a task by itself
   await page.waitForTimeout(300);
 }
 
 const sizes = {};
-for (const scheme of ['dark', 'light']) {
+for (const scheme of SCHEMES) {
   for (const face of ['hand', 'print', 'dyslexic']) {
     const tag = `[${face}/${scheme}]`;
     const { ctx, page } = await open(face, scheme);
@@ -99,13 +102,13 @@ for (const scheme of ['dark', 'light']) {
     // stored and applied after reload (no flash: attribute is set by the head script before CSS paints)
     const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')).noteFace.face);
     // A drawn task stays in focus across a reload, so the page may come back on the note, not the wallets.
-    await page.reload(); await page.waitForSelector('.cab, .focus-active');
+    await page.reload(); await page.click('[data-action="set-screen"][data-screen="focus"]'); await page.waitForSelector('.cab, .focus-active');
     console.log(`INFO ${tag} after reload showing: ${(await page.$('.focus-active')) ? 'the drawn task' : 'the wallets'}`);
     check(`${tag} stored (${stored}) and applied after reload`, stored === face && (await page.evaluate(() => document.documentElement.dataset.noteFace)) === face);
     await ctx.close();
   }
 }
-for (const scheme of ['dark', 'light']) {
+for (const scheme of SCHEMES) {
   const h = sizes['hand' + scheme].lines, d = sizes['dyslexic' + scheme].lines, p = sizes['print' + scheme].lines;
   check(`[${scheme}] title lines: hand ${h}, print ${p}, dyslexic ${d} (dyslexic not more than hand + 2: Eden kept the wider letters, 2026-11-13)`, d <= h + 2);
 }
@@ -121,7 +124,7 @@ for (const scheme of ['dark', 'light']) {
 }
 
 // Settings page: change via the radios, preview in each face, persists and syncs shape
-for (const scheme of ['dark', 'light']) {
+for (const scheme of SCHEMES) {
   const { ctx, page } = await open(null, scheme, { url: BASE + 'settings.html' });
   await page.click('[aria-controls="fold-note-face"]');
   await page.waitForSelector('.note-face-sample', { state: 'visible' });
@@ -143,6 +146,7 @@ const CACHE_VERSION = readFileSync(join(ROOT, 'app/service-worker.js'), 'utf8').
 // OpenDyslexic OFFLINE: let the service worker install, go offline, reload, the font comes from cache.
 {
   const { ctx, page } = await open('dyslexic', 'dark', { sw: true });
+  await page.click('[data-action="set-screen"][data-screen="focus"]');
   await page.waitForSelector('.focus-active'); // #283
   const swState = await page.evaluate(async () => { const r = await navigator.serviceWorker.ready; return r.active && r.active.state; });
   check('service worker installed and active', swState === 'activated' || swState === 'activating', swState);

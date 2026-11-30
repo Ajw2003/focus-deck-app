@@ -1,0 +1,87 @@
+command: node scripts/check-today-browser.mjs
+exit code: 0
+--- stdout ---
+PASS [phone-light] fresh load opens on Today
+PASS [phone-light] Today is the first tab
+PASS [phone-light] empty state shown
+PASS [phone-light] three tasks added with Enter
+PASS [phone-light] focus stays in the add box
+PASS [phone-light] tick box at least 24px  [28]
+PASS [phone-light] ticked row stays in place, crossed out
+PASS [phone-light] unticked again
+PASS [phone-light] reload opens on Today with the 3 rows
+PASS [phone-light] no sideways scroll
+PASS [phone-light] no view switch on Today
+PASS [phone-light] sheet: due-today first, done not listed  [due now,no date,another]
+PASS [phone-light] sheet: due-today note
+PASS [phone-light] sheet centred under the Today clipboard  [195 vs 195]
+PASS [phone-light] picked task is on the list with its chip, no longer offered
+PASS [phone-light] Escape closes the sheet
+PASS [phone-light] ticking marks the project task done
+PASS [phone-light] bring: no sideways scroll
+PASS [phone-light] yesterday: ticked row gone, unticked first  [carried]
+PASS [phone-light] yesterday: no sideways scroll
+PASS [phone-dark] fresh load opens on Today
+PASS [phone-dark] Today is the first tab
+PASS [phone-dark] empty state shown
+PASS [phone-dark] three tasks added with Enter
+PASS [phone-dark] focus stays in the add box
+PASS [phone-dark] tick box at least 24px  [28]
+PASS [phone-dark] ticked row stays in place, crossed out
+PASS [phone-dark] unticked again
+PASS [phone-dark] reload opens on Today with the 3 rows
+PASS [phone-dark] no sideways scroll
+PASS [phone-dark] no view switch on Today
+PASS [phone-dark] sheet: due-today first, done not listed  [due now,no date,another]
+PASS [phone-dark] sheet: due-today note
+PASS [phone-dark] sheet centred under the Today clipboard  [195 vs 195]
+PASS [phone-dark] picked task is on the list with its chip, no longer offered
+PASS [phone-dark] Escape closes the sheet
+PASS [phone-dark] ticking marks the project task done
+PASS [phone-dark] bring: no sideways scroll
+PASS [phone-dark] yesterday: ticked row gone, unticked first  [carried]
+PASS [phone-dark] yesterday: no sideways scroll
+PASS [desk-light] fresh load opens on Today
+PASS [desk-light] Today is the first tab
+PASS [desk-light] empty state shown
+PASS [desk-light] three tasks added with Enter
+PASS [desk-light] focus stays in the add box
+PASS [desk-light] tick box at least 24px  [28]
+PASS [desk-light] ticked row stays in place, crossed out
+PASS [desk-light] unticked again
+PASS [desk-light] reload opens on Today with the 3 rows
+PASS [desk-light] no sideways scroll
+PASS [desk-light] no view switch on Today
+PASS [desk-light] sheet: due-today first, done not listed  [due now,no date,another]
+PASS [desk-light] sheet: due-today note
+PASS [desk-light] sheet centred under the Today clipboard  [860 vs 860]
+PASS [desk-light] picked task is on the list with its chip, no longer offered
+PASS [desk-light] Escape closes the sheet
+PASS [desk-light] ticking marks the project task done
+PASS [desk-light] bring: no sideways scroll
+PASS [desk-light] yesterday: ticked row gone, unticked first  [carried]
+PASS [desk-light] yesterday: no sideways scroll
+PASS [desk-dark] fresh load opens on Today
+PASS [desk-dark] Today is the first tab
+PASS [desk-dark] empty state shown
+PASS [desk-dark] three tasks added with Enter
+PASS [desk-dark] focus stays in the add box
+PASS [desk-dark] tick box at least 24px  [28]
+PASS [desk-dark] ticked row stays in place, crossed out
+PASS [desk-dark] unticked again
+PASS [desk-dark] reload opens on Today with the 3 rows
+PASS [desk-dark] no sideways scroll
+PASS [desk-dark] no view switch on Today
+PASS [desk-dark] sheet: due-today first, done not listed  [due now,no date,another]
+PASS [desk-dark] sheet: due-today note
+PASS [desk-dark] sheet centred under the Today clipboard  [860 vs 860]
+PASS [desk-dark] picked task is on the list with its chip, no longer offered
+PASS [desk-dark] Escape closes the sheet
+PASS [desk-dark] ticking marks the project task done
+PASS [desk-dark] bring: no sideways scroll
+PASS [desk-dark] yesterday: ticked row gone, unticked first  [carried]
+PASS [desk-dark] yesterday: no sideways scroll
+ALL PASS
+
+--- stderr ---
+

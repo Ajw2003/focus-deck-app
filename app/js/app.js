@@ -25,6 +25,7 @@ import { ONBOARDING_KEY, shouldShowOnboarding, nextStep } from './onboarding.js'
 import { renderOnboarding } from './onboarding-view.js';
 import { pickState, dueDates, parseDue } from './pick-bits.js';
 import { renderReview } from './review-view.js';
+import { renderToday } from './today-view.js';
 import { renderTidy, TIDY_STEPS } from './tidy-view.js';
 import { tidyGroups, confirmIds, GROUPS } from './tidy.js';
 import { renderTriage } from './triage-view.js';
@@ -123,8 +124,7 @@ function focusLater(selector) {
 // Which screen shows (#135), remembered on this device like the minimised projects.
 const SCREEN_KEY = 'focusdeck-screen';
 function loadScreen() {
-  try { return R.normalizeScreen(localStorage.getItem(SCREEN_KEY)); }
-  catch (e) { console.error('Could not read the screen:', e); return 'focus'; }
+  return 'today'; // the app opens on Today at every launch; setScreen still remembers the tab
 }
 function setScreen(screen) {
   ui.screen = R.normalizeScreen(screen);
@@ -301,7 +301,7 @@ export function renderApp(st) {
     ui.view = normalizeView(loadWideView(), st);
   }
   st._ui = ui;
-  const sw = renderViewSwitch(st, ui.view, ui.viewOpen, ui.screen === 'roadmap');
+  const sw = ui.screen === 'today' ? '' : renderViewSwitch(st, ui.view, ui.viewOpen, ui.screen === 'roadmap'); // Today ignores the view
   const hasToken = !!getToken();
   // one activity at a time (#135): the rail, then only the chosen screen
   const rail = R.renderRail(ui.screen, R.unsortedQueue(st).length, reviewLists(st, null, Date.now()).waiting.length);
@@ -309,6 +309,7 @@ export function renderApp(st) {
   // Task details (#201) opens from a task on any tab: Review and Roadmap draw it themselves, the others get it here
   const details = ['sort', 'tidy', 'triage', 'focus'].includes(ui.screen) && ui.boardSelected && findTaskWithProject(ui.boardSelected) ? renderTaskDetails(st, ui, ui.boardSelected) : '';
   const screen = (name, body) => rail + '<div class="screen screen-' + name + '">' + sw + body + details + '</div>' + toast;
+  if (ui.screen === 'today') { M.rollToday(dueDates().today); return screen('today', renderToday(st, ui)); } // the midnight rule runs before drawing
   if (ui.screen === 'sort') return screen('sort', renderInTrayCard(st, Object.assign({}, ui, { inboxOpen: true }))); // the tray, always open
   if (ui.screen === 'tidy') return screen('tidy', renderTidy(st, ui));
   if (ui.screen === 'projects') return screen('projects', renderProjects(st, ui, hasToken));
@@ -521,6 +522,7 @@ document.addEventListener('input', (e) => {
   if (blocks) blocks.hidden = !e.target.value.trim();
 });
 document.addEventListener('input', (e) => { if (e.target.matches && e.target.matches(GROWING_BOXES)) autoGrow(e.target); });
+document.addEventListener('input', (e) => { if (e.target.id === 'today-input') ui.todayDraft = e.target.value; }); // a sync repaint keeps the typing
 function growAll() { document.querySelectorAll(GROWING_BOXES).forEach(autoGrow); }
 
 registerPaint(paint);
@@ -725,6 +727,8 @@ function onAppClick(e) {
     window.scrollTo(0, 0);
     return;
   }
+  if (action === 'today-bring') { ui.todayBring = !ui.todayBring; paint(); return; }
+  if (action === 'today-bring-task') { M.addTodayTask(el.getAttribute('data-id')); paint(); return; }
   if (action === 'view-step') { ui.viewOpen = el.getAttribute('data-step'); paint(); focusViewPop(); return; }
   if (action === 'view-open') { ui.viewOpen = ui.viewOpen ? false : 'menu'; paint(); focusViewPop(); return; }
   if (action === 'sync-drawer') { ui.syncOpen = !ui.syncOpen; paint(); return; }
@@ -1112,6 +1116,7 @@ function addDetailSubtask(task, project) {
 }
 
 function onAppChange(e) {
+  if (e.target.matches && e.target.matches('[data-today]')) { M.toggleToday(e.target.getAttribute('data-today')); paintKeepingFocus('[data-today="' + CSS.escape(e.target.getAttribute('data-today')) + '"]'); return; }
   const colorEl = colorInputTarget(e);
   if (colorEl) { onColorChange(colorEl); return; }
   if (e.target.matches && e.target.matches('[data-tidy-tick]')) {
@@ -1598,6 +1603,12 @@ function onOnboardingClick(action, el) {
 }
 
 function onAppSubmit(e) {
+  if (e.target.matches && e.target.matches('[data-action="today-add"]')) {
+    e.preventDefault();
+    M.addToday(new FormData(e.target).get('text')); ui.todayDraft = ''; paint();
+    const box = document.getElementById('today-input'); if (box) box.focus();
+    return;
+  }
   const obForm = e.target.closest('[data-action="ob-folder"], [data-action="ob-task"]');
   if (obForm && ui.onboarding) {
     e.preventDefault();
@@ -1767,6 +1778,9 @@ function manualSyncGithub() {
 function updateTopbarHeightVar() {
   const header = document.querySelector('.topbar');
   if (header) document.documentElement.style.setProperty('--topbar-h', header.offsetHeight + 'px');
+  // The main column's centre, so the Today sheet lines up with the clipboard beside the rail (css/app.css .screen-today).
+  const main = document.getElementById('app');
+  if (main) { const r = main.getBoundingClientRect(); document.documentElement.style.setProperty('--main-mid', Math.round(r.left + r.width / 2) + 'px'); }
 }
 
 function init() {
@@ -1815,6 +1829,7 @@ function init() {
     // J opens the + Jot screen from anywhere on a wide screen (not while typing); Escape closes it (#263)
     if ((e.key === 'j' || e.key === 'J') && !typing && !ui.jotOpen && !e.ctrlKey && !e.metaKey && !e.altKey && isWideScreen()) { e.preventDefault(); openJot(); }
     else if (e.key === 'Escape' && ui.jotOpen) { e.preventDefault(); if (ui.jotPick) { keepJotDraft(); ui.jotPick = false; paintJot(); document.querySelector('.jot-where').focus(); } else closeJot(); }
+    else if (e.key === 'Escape' && ui.todayBring) { e.preventDefault(); ui.todayBring = false; paint(); }
     else if (e.key === 'Escape' && ui.focusMenu) { e.preventDefault(); ui.focusMenu = null; paint(); const b = document.querySelector('.focus-tag'); if (b) b.focus(); }
     else if (e.key === 'Escape' && ui.unsorted.menu) { e.preventDefault(); ui.unsorted.menu = false; paint(); const b = document.querySelector('.slip-more'); if (b) b.focus(); }
     else if (e.key === 'Escape' && ui.screen === 'roadmap' && !ui.boardSelected && (ui.rmDrawer || ui.rmScreen)) { e.preventDefault(); if (ui.rmDrawer) { ui.rmDrawer = null; paint(); } else { const b = document.querySelector('.pj .dk-back'); if (b) b.click(); } } // Escape is Back on a Roadmap screen (#268)
