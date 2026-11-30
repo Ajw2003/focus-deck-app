@@ -1,0 +1,68 @@
+{
+ "title": "Storage-full fix: waiting on you",
+ "eyebrow": "Bug fix \u00b7 not applied yet \u00b7 waiting on 'skip design'",
+ "pageType": "qa",
+ "short": {
+  "lead": "Your phone's storage filled up because the app keeps five full backup copies beside your real data. The fix drops old backups first so your real save always lands. It is written, and a test fails on the current code, but it is not applied until you type 'skip design'.",
+  "hint": "Tap a step to see what to do and what you should see.",
+  "key": [
+   [
+    "Checked by me",
+    ""
+   ],
+   [
+    "Your test",
+    "you"
+   ]
+  ],
+  "items": [
+   [
+    "flask",
+    "Checked",
+    "Regression test",
+    "",
+    "A new test fills a size-limited storage with backups, then saves. On the current code the save fails (19 of 20 tests pass).",
+    "Nothing from you."
+   ],
+   [
+    "hand",
+    "Step 1",
+    "Keep the tab open",
+    "you",
+    "Do not reload or close the Focus Deck tab on your phone until the fix is live.",
+    "Expect your three Today tasks to stay on screen."
+   ],
+   [
+    "hand",
+    "Step 2",
+    "Type skip design",
+    "you",
+    "Type 'skip design' in this chat.",
+    "Expect me to apply the fix, run every test and commit it."
+   ]
+  ]
+ },
+ "changes": [
+  [
+   "fix",
+   "Saving when storage is full",
+   "Old backups are dropped, oldest first, until your real data fits.",
+   null,
+   "An error only shows if the save still fails with every backup gone.",
+   null,
+   null
+  ]
+ ],
+ "qa": {
+  "feature": "Storage-full fix",
+  "base": "origin/main",
+  "unverified": [
+   "The fix is not applied yet; the edit lock refused it",
+   "The size of your real saved data is unknown"
+  ],
+  "files": {}
+ },
+ "wrapup": {
+  "summary": "The storage-full fix is diagnosed and its test written; applying it waits on 'skip design'."
+ }
+}

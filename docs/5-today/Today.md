@@ -695,3 +695,10 @@ Eden asked that nothing in the prototype be a plain button or plain text, and th
 
 - Eden passed QA and picked option 1 on all three choices (see docs/6-decisions/Decisions.md). Pull request #273 from AjsAgent/step-by-step into main.
 - The churn guard (scripts/guard-file-churn.mjs) flagged six files the redesign rewrote on purpose: the in-tray view, render.js, task-details.js, their two tests and the add-row check. The commit that logs this carries one File-Rewrite-Ack line per file.
+
+## Storage full on Eden's phone
+
+Eden's phone showed "Couldn't save to this browser's storage (QuotaExceededError)". Cause: up to five full backup copies
+share the ~5 MB browser storage with the live save (`app/js/state.js:104`), so the live save is what fails (`state.js:264`).
+A regression test in `app/js/storage-safety.test.mjs` fails on the current code (19 of 20 pass). The fix (drop old backups
+oldest-first until the live save fits) is written but blocked by the QA-stage edit lock until Eden types "skip design".
