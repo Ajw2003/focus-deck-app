@@ -110,6 +110,7 @@ for (const scheme of ['dark', 'light']) {
   await page.screenshot({ path: OUT + scheme + '-5-sync.png' });
   await page.click('[data-action="ob-finish"]');
   await page.waitForTimeout(200);
+  await page.click('.rail [data-screen="focus"]'); await page.waitForTimeout(200); // the app opens on Today
   check(`${tag}: Not now lands on the Focus screen with the pick`, !(await onboardingShown(page)) && !!(await page.$('.screen-focus .focus-active')));
   await page.screenshot({ path: OUT + scheme + '-6-app.png' });
   await page.click('.rail [data-screen="projects"]');
@@ -127,6 +128,7 @@ for (const scheme of ['dark', 'light']) {
   const { ctx, page } = await open('dark');
   await page.click('[data-action="ob-skip"]');
   await page.waitForTimeout(200);
+  await page.click('.rail [data-screen="focus"]'); await page.waitForTimeout(200); // the app opens on Today
   check('skip: the app shows its Focus screen, pointing to the Roadmap', !(await onboardingShown(page)) && ((await page.$eval('.focusflow', (e) => e.textContent)) || '').includes('Your desk is clear'));
   await page.click('.focusflow [data-screen="roadmap"]');
   await page.waitForTimeout(200);

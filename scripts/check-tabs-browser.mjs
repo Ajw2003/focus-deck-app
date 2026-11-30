@@ -128,7 +128,7 @@ for (const [tag, w, h] of sizes) {
   check(`[${tag}] row Projects grid sort and your own order: custom order, reordered with a button`, before.join() === 'Home,Report,Repo' && after.join() === 'Report,Home,Repo', before.join() + ' -> ' + after.join());
   await page.click('.dk-btn[data-action="proj-order-done"]');
   await sortBy('A–Z');
-  await page.reload(); await page.waitForSelector(cab('projects-tab'));
+  await page.reload(); await page.click('.rail-item[data-screen="projects"]'); await page.waitForSelector(cab('projects-tab')); // the app opens on Today
   check(`[${tag}] row Projects grid sort: the sort choice is remembered`, (await page.evaluate(() => localStorage.getItem('focusdeck-project-sort'))) === 'name');
   check(`[${tag}] row Projects grid area filter: the view tape is on Projects`, !!(await page.$('.vs-tape')));
   check(`[${tag}] row Projects: + New project is on the Projects tab`, !!(await page.$('#new-panel-toggle')));
@@ -169,7 +169,7 @@ for (const [tag, w, h] of sizes) {
   await go(page, '[data-action="rm-back"]');
   check(`[${tag}] Roadmap project view: no sideways scroll`, await noSideways(page)); await shot('3-roadmap-project');
   await page.evaluate(() => localStorage.setItem('focusdeck-view', JSON.stringify({ mode: 'project', id: 'pGh' })));
-  await page.reload(); await page.waitForSelector('.rm-project');
+  await page.reload(); await page.click('.rail-item[data-screen="roadmap"]'); await page.waitForSelector('.rm-project'); // the app opens on Today
   await go(page, '[data-action="rm-drawer"][data-drawer="menu"]');
   check(`[${tag}] row Projects Sync: Sync now on a GitHub project`, !!(await page.$('.sort-drawer [data-action="sync-github"]:not([disabled])')));
   await go(page, '.sort-drawer .vs-x');
