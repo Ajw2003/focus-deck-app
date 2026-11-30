@@ -25,6 +25,7 @@ import { ONBOARDING_KEY, shouldShowOnboarding, nextStep } from './onboarding.js'
 import { renderOnboarding } from './onboarding-view.js';
 import { pickState, dueDates, parseDue } from './pick-bits.js';
 import { renderReview } from './review-view.js';
+import { renderToday } from './today-view.js';
 import { renderTidy, TIDY_STEPS } from './tidy-view.js';
 import { tidyGroups, confirmIds, GROUPS } from './tidy.js';
 import { renderTriage } from './triage-view.js';
@@ -123,8 +124,7 @@ function focusLater(selector) {
 // Which screen shows (#135), remembered on this device like the minimised projects.
 const SCREEN_KEY = 'focusdeck-screen';
 function loadScreen() {
-  try { return R.normalizeScreen(localStorage.getItem(SCREEN_KEY)); }
-  catch (e) { console.error('Could not read the screen:', e); return 'focus'; }
+  return 'today'; // the app opens on Today at every launch; setScreen still remembers the tab
 }
 function setScreen(screen) {
   ui.screen = R.normalizeScreen(screen);
@@ -309,6 +309,7 @@ export function renderApp(st) {
   // Task details (#201) opens from a task on any tab: Review and Roadmap draw it themselves, the others get it here
   const details = ['sort', 'tidy', 'triage', 'focus'].includes(ui.screen) && ui.boardSelected && findTaskWithProject(ui.boardSelected) ? renderTaskDetails(st, ui, ui.boardSelected) : '';
   const screen = (name, body) => rail + '<div class="screen screen-' + name + '">' + sw + body + details + '</div>' + toast;
+  if (ui.screen === 'today') { M.rollToday(dueDates().today); return screen('today', renderToday(st, ui)); } // the midnight rule runs before drawing
   if (ui.screen === 'sort') return screen('sort', renderInTrayCard(st, Object.assign({}, ui, { inboxOpen: true }))); // the tray, always open
   if (ui.screen === 'tidy') return screen('tidy', renderTidy(st, ui));
   if (ui.screen === 'projects') return screen('projects', renderProjects(st, ui, hasToken));
@@ -1112,6 +1113,7 @@ function addDetailSubtask(task, project) {
 }
 
 function onAppChange(e) {
+  if (e.target.matches && e.target.matches('[data-today]')) { M.toggleToday(e.target.getAttribute('data-today')); paintKeepingFocus('[data-today="' + CSS.escape(e.target.getAttribute('data-today')) + '"]'); return; }
   const colorEl = colorInputTarget(e);
   if (colorEl) { onColorChange(colorEl); return; }
   if (e.target.matches && e.target.matches('[data-tidy-tick]')) {
@@ -1598,6 +1600,12 @@ function onOnboardingClick(action, el) {
 }
 
 function onAppSubmit(e) {
+  if (e.target.matches && e.target.matches('[data-action="today-add"]')) {
+    e.preventDefault();
+    M.addToday(new FormData(e.target).get('text')); ui.todayDraft = ''; paint();
+    const box = document.getElementById('today-input'); if (box) box.focus();
+    return;
+  }
   const obForm = e.target.closest('[data-action="ob-folder"], [data-action="ob-task"]');
   if (obForm && ui.onboarding) {
     e.preventDefault();
