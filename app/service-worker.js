@@ -23,6 +23,7 @@ const SHELL_ASSETS = [
   './js/board.js',
   './js/review-view.js',
   './js/tidy.js',
+  './js/today.js',
   './js/tidy-view.js',
   './js/triage.js',
   './js/triage-view.js',
