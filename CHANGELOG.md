@@ -5,6 +5,7 @@ Started 2026-11-15; earlier changes are in the git history and in `docs/3-state/
 
 ## Unreleased
 
+- The Today tab: first in the bar, the app opens on it, type to add and tick to finish (#291, #292; `app/js/today-view.js`).
 - Today list: system doc, issues #290 to #293 and build plan page (`docs/4-systems/today-list.md`, `docs/plans/today-list-build.html`).
 - Proposal for a Today to-do list tab, waiting on approval; no app code changed (`docs/plans/today-list.html`).
 - Focus opens on one task, with the next step of every area (phone) or project (computer) beside it; "Choose…" opens the two questions (#283, `app/js/focus-view.js`, `app/js/app.js`).

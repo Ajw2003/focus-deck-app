@@ -1,6 +1,9 @@
-# The six tabs and the header (#262, step 11 of "step by step"; before that #259, five tabs)
+# The seven tabs and the header (#292 added Today; #262, step 11 of "step by step"; before that #259, five tabs)
 
 Approval: Eden typed "Design approved: step by step 11 2*". Design: `docs/generated/friction-steps/prototype.html`.
+
+**2026-11-30 (#292):** a **☑ Today** tab now comes first, and the app opens on it at every launch; see
+[today-list.md](./today-list.md). Where this file says six tabs or "first screen is Focus", that is history.
 
 The app has six tabs, no numbers, in the order of the flow: **📥 Sort**, **🧹 Organize** (Tidy up and Triage inside), **📁 Projects**,
 **🗺 Roadmap**, **◎ Focus**, **✓ Review**. They are ring-binder divider tabs (`.dk-tabs`, the desk-object kit at the end of

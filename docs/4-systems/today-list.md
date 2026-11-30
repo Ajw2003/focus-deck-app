@@ -10,7 +10,9 @@ Nothing needs setting up. **＋ Bring in from projects** is optional and adds an
 
 ## Status
 
-Planned, not built. Parent issue and step issues are listed in `docs/5-today/Today.md`.
+Step 1 (#291, data) and step 2 (#292, the tab) are built; step 3 (#293, the sheet) is in progress. Code: `app/js/today.js`,
+`app/js/today-view.js`, the Today mutations in `app/js/mutations.js`. Check: `scripts/check-today-browser.mjs`;
+screenshots `docs/generated/today-list/`.
 
 ## How it will work
 
