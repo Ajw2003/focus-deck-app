@@ -5,7 +5,6 @@ Started 2026-11-15; earlier changes are in the git history and in `docs/3-state/
 
 ## Unreleased
 
-- Proposal for removing a task from Today, waiting on approval (`docs/plans/today-remove.html`).
 - Bring in from projects: tasks due today or overdue now come before in-progress and review tasks, as the design said (`bringable`, `app/js/today.js`).
 - Browser checks: every one passes with Today first; `SCHEME=dark|light` runs half of check-note-faces so each run fits a minute (`scripts/check-note-faces-browser.mjs`).
 - Older browser checks click to their own tab first, since the app now opens on Today (#292; scripts/check-*-browser.mjs, in progress).
