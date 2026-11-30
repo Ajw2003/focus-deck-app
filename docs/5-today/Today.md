@@ -27,6 +27,8 @@ Bring in from projects now puts due-today and overdue tasks before in-progress a
 test copy (sample data, one button) is published; QA page `docs/plans/today-list-qa.html`; #290 to #293 say `needs review`.
 Eden asked how unfinished tasks are handled (they carry to the top of the next day) and for a way to remove a task:
 proposal `docs/plans/today-remove.html` (× per row, off Today only, Undo for 5 seconds), waiting on approval.
+Whole-feature acceptance round 1 (`docs/qa/today-list/round-1.md`): 8 of 9 pass; C6 fails for want of a test with an overdue
+task. The test-only fix is blocked by the QA-stage edit lock; see `docs/qa/today-list/blocked.md`.
 
 # Today — 2026-11-15
 
