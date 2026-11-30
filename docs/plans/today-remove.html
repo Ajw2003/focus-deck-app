@@ -37,7 +37,7 @@
   table { width:100%; border-collapse:collapse; font-size:.9rem; } td { padding:6px; border-top:1px solid var(--line); vertical-align:top; }
   td:first-child { font-weight:600; width:30%; }
   .tag { font-size:.75rem; padding:1px 7px; border-radius:99px; border:1px solid currentColor; white-space:nowrap; }
-  .reuse { color:var(--ok); } .newt { color:var(--you); }
+  .reuse { color:var(--ok); } .newt { color:var(--mute); }
   .next { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:2px solid var(--you); padding:10px 16px; }
   .next div { max-width:720px; margin:0 auto; } .next code { background:var(--you-bg); padding:1px 5px; border-radius:4px; }
 </style>
@@ -47,7 +47,7 @@
   <p class="eyebrow">Design for approval · a change to the Today list · nothing built yet</p>
   <h1>Remove a task from Today</h1>
   <p data-basic="summary">Each row on Today gets a red × button. Pressing it takes the task off today's list, and an Undo note shows for 5 seconds in case it was a mistake (my suggestion; see choice 3).</p>
-  <div class="key"><span><span class="sw" style="background:var(--you)"></span>You decide, or new in this change</span><span><span class="sw" style="background:var(--ok)"></span>Already in the app</span><span><span class="sw" style="background:var(--del)"></span>The remove button</span><span><span class="sw" style="background:var(--proj)"></span>Came from a project</span></div>
+  <div class="key"><span><span class="sw" style="background:var(--you)"></span>You decide</span><span><span class="sw" style="background:var(--ok)"></span>Already in the app</span><span><span class="sw" style="background:var(--mute)"></span>New in this change</span><span><span class="sw" style="background:var(--del)"></span>The remove button</span><span><span class="sw" style="background:var(--proj)"></span>Came from a project</span></div>
 
   <h2>Try it</h2>
   <p>This is a working mock with my suggestions. Press × on a row, then press Undo.</p>
@@ -86,7 +86,7 @@
       <rect class="box" x="232" y="10" width="106" height="28" rx="6"/><text x="240" y="29">B: deleted too</text>
     </svg>
     <span class="opt"><b>A</b>It comes off Today only; the task stays in its project, untouched<span class="sug">my suggestion</span>. Not today is not never.</span>
-    <span class="opt"><b>B</b>It is deleted from its project as well. The app's existing "This can't be undone" question shows first, so Undo does not apply, and a linked GitHub issue is left open.</span>
+    <span class="opt"><b>B</b>It is deleted from its project as well. The app's existing "This can't be undone" question shows first, so Undo does not apply. A linked GitHub issue is closed as "not planned", as it is today when you delete a task.</span>
   </div>
   <div class="card choice">
     <h3>3. Undo</h3>
