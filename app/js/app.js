@@ -522,6 +522,7 @@ document.addEventListener('input', (e) => {
   if (blocks) blocks.hidden = !e.target.value.trim();
 });
 document.addEventListener('input', (e) => { if (e.target.matches && e.target.matches(GROWING_BOXES)) autoGrow(e.target); });
+document.addEventListener('input', (e) => { if (e.target.id === 'today-input') ui.todayDraft = e.target.value; }); // a sync repaint keeps the typing
 function growAll() { document.querySelectorAll(GROWING_BOXES).forEach(autoGrow); }
 
 registerPaint(paint);

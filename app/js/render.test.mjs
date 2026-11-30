@@ -345,7 +345,7 @@ assert.ok(renderTaskRow({ id: 't9', title: 'Short', status: 'next', categoryIds:
 {
   const { renderRail, normalizeScreen } = await import('./render.js');
   const rail = renderRail('sort', 2, 3);
-  assert.deepStrictEqual([...rail.matchAll(/rail-icon" aria-hidden="true">(\S+)<\/span>(?:<b[^>]*>\d<\/b>)?<span class="rail-label">([A-Za-z ]+)</g)].map((m) => m[1] + m[2]), ['📥Sort', '🧹Organize', '📁Projects', '🗺Roadmap', '◎Focus', '✓Review'], 'six tabs, icons, in order');
+  assert.deepStrictEqual([...rail.matchAll(/rail-icon" aria-hidden="true">(\S+)<\/span>(?:<b[^>]*>\d<\/b>)?<span class="rail-label">([A-Za-z ]+)</g)].map((m) => m[1] + m[2]), ['☑Today', '📥Sort', '🧹Organize', '📁Projects', '🗺Roadmap', '◎Focus', '✓Review'], 'seven tabs, icons, in order');
   assert.ok(!rail.includes('rail-num') && rail.includes('dk-tabs'), 'no numbers; drawn as binder dividers');
   assert.ok(/data-screen="sort" aria-current="page"/.test(rail), 'the current screen is marked');
   assert.strictEqual((rail.match(/rail-count/g) || []).length, 2, 'badges on Sort and Review only');
