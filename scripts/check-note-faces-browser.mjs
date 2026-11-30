@@ -42,6 +42,8 @@ const FIRST = { hand: 'Kalam', print: 'Atkinson Hyperlegible', dyslexic: 'OpenDy
 
 const results = [];
 const check = (name, ok, extra = '') => { results.push([ok, name]); console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  [' + extra + ']' : '')); };
+// SCHEME=dark or SCHEME=light runs one half, so each run fits the 60-second limit; unset runs both.
+const SCHEMES = process.env.SCHEME ? [process.env.SCHEME] : ['dark', 'light'];
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, args: ['--no-sandbox'] });
 
 async function open(face, scheme, { sw = false, url = BASE } = {}) {
@@ -65,7 +67,7 @@ async function draw(page) {
 }
 
 const sizes = {};
-for (const scheme of ['dark', 'light']) {
+for (const scheme of SCHEMES) {
   for (const face of ['hand', 'print', 'dyslexic']) {
     const tag = `[${face}/${scheme}]`;
     const { ctx, page } = await open(face, scheme);
@@ -106,7 +108,7 @@ for (const scheme of ['dark', 'light']) {
     await ctx.close();
   }
 }
-for (const scheme of ['dark', 'light']) {
+for (const scheme of SCHEMES) {
   const h = sizes['hand' + scheme].lines, d = sizes['dyslexic' + scheme].lines, p = sizes['print' + scheme].lines;
   check(`[${scheme}] title lines: hand ${h}, print ${p}, dyslexic ${d} (dyslexic not more than hand + 2: Eden kept the wider letters, 2026-11-13)`, d <= h + 2);
 }
@@ -122,7 +124,7 @@ for (const scheme of ['dark', 'light']) {
 }
 
 // Settings page: change via the radios, preview in each face, persists and syncs shape
-for (const scheme of ['dark', 'light']) {
+for (const scheme of SCHEMES) {
   const { ctx, page } = await open(null, scheme, { url: BASE + 'settings.html' });
   await page.click('[aria-controls="fold-note-face"]');
   await page.waitForSelector('.note-face-sample', { state: 'visible' });
