@@ -58,7 +58,7 @@ await page.goto(BASE);
 await page.waitForSelector('.jot-slip');
 await page.waitForTimeout(400);
 
-const stored = () => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STATE_KEY);
+const stored = () => page.evaluate((key) => window.focusDeckSaved(), STATE_KEY);
 const click = async (sel) => { await page.click(sel); await page.waitForTimeout(250); };
 // measure the screen: no vertical scroll of the page, no sideways scroll, no visible text under 13px
 async function shot(id) {

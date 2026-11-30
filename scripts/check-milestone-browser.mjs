@@ -58,7 +58,7 @@ for (const [w, h] of [[360, 780], [390, 844], [1440, 900]]) {
   await page.goto(BASE);
   await page.waitForSelector('.rail');
   const shot = (n) => page.screenshot({ path: OUT + 'milestone-' + w + '-' + n + '.png' });
-  const st = async () => (await page.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')))).projects[0];
+  const st = async () => (await page.evaluate(() => window.focusDeckSaved())).projects[0];
   const noScroll = async (n) => check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), tag + 'no sideways scroll ' + n);
   const text = async (sel) => ((await page.textContent(sel)) || '').replace(/\s+/g, ' ').trim();
   const openIt = async () => { await page.click('.pj-pull'); await page.click('.sort-drawer [data-action="rm-settings"]'); await page.waitForSelector('.rm-slider'); };

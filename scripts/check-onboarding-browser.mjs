@@ -51,7 +51,7 @@ async function open(scheme, storage = {}, path = '') {
 }
 const onboardingShown = async (page) => !!(await page.$('.onboarding'));
 const step = (page) => page.$eval('.onboarding', (e) => e.dataset.step).catch(() => null);
-const stored = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), STATE_KEY);
+const stored = (page) => page.evaluate(() => window.focusDeckSaved());
 const wide = async (page, tag) => {
   const w = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check(`${tag}: no sideways page scroll`, w <= 0, 'overflow ' + w + 'px');

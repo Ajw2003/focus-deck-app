@@ -72,7 +72,7 @@ await page.goto(BASE);
 await page.waitForSelector('.rm-main');
 await page.waitForTimeout(400);
 
-const stored = async () => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STATE_KEY);
+const stored = async () => page.evaluate((key) => window.focusDeckSaved(), STATE_KEY);
 const task = async (id) => (await stored()).projects.flatMap((p) => p.tasks).find((x) => x.id === id) || {};
 const inProject = async (id) => (await stored()).projects.find((p) => p.tasks.some((x) => x.id === id)).id;
 const click = async (sel) => { await page.click(sel); await page.waitForTimeout(250); };

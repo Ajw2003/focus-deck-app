@@ -193,7 +193,7 @@ for (const [tag, w, h] of sizes) {
 
   // the jot box
   await go(page, '#jot-open'); await page.fill('#jot-input', 'a stray one'); await go(page, '[data-action="jot-save"]');
-  check(`[${tag}] row Jotter: a thought is jotted from any tab`, (await page.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')).inbox.length)) === 1);
+  check(`[${tag}] row Jotter: a thought is jotted from any tab`, (await page.evaluate(() => window.focusDeckSaved().inbox.length)) === 1);
   await page.evaluate(() => document.activeElement && document.activeElement.blur());
   await page.keyboard.press('j');
   if (desk) {

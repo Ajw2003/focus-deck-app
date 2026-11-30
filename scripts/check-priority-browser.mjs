@@ -42,7 +42,7 @@ const results = [];
 const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  [' + extra + ']' : '')); };
 const browser = await chromium.launch();
 const SIZES = { phone: { width: 390, height: 844 }, desktop: { width: 1440, height: 900 } };
-const stored = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), STATE_KEY);
+const stored = (page) => page.evaluate((k) => window.focusDeckSaved(), STATE_KEY);
 
 async function open(size, screen) {
   const ctx = await browser.newContext({ viewport: SIZES[size], serviceWorkers: 'block' });

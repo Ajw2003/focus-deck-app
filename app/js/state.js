@@ -9,6 +9,7 @@ import { defaultComfort, normalizeComfort, getOverdue } from './comfort.js';
 import { normalizeCategoryFilter } from './category-filter.js';
 import { ICON_DUE_RED } from './icons.js';
 import { DEFAULT_AREAS, migrateAreas, kindsOfWork, inView } from './areas.js';
+import LZString from './vendor/lz-string.js';
 
 // Priority, most urgent first. githubLabel is the label Focus Deck writes; color is its GitHub hex.
 export const PRIORITY_ORDER = ['urgent', 'high', 'medium', 'low'];
@@ -25,7 +26,19 @@ export const PRIORITY = {
 export const STORAGE_KEY = 'focusdeck-state-v1';
 export const GIST_ID_KEY = 'focusdeck-gist-id';
 export const BACKUPS_KEY = 'focusdeck-state-backups';
+// A copy of noteFace.face, so the inline script in index.html can set the font before the
+// compressed save is decoded.
+export const NOTE_FACE_KEY = 'focusdeck-note-face';
 const MAX_BACKUPS = 5;
+
+// The live save is lz-string compressed behind this marker. Anything without it is read as plain
+// JSON, which is how every save before 2026-11-30 (and every test seed) is stored.
+const COMPRESSED = 'lz1:';
+const encodeSave = (text) => COMPRESSED + LZString.compressToUTF16(text);
+export function decodeSave(raw) {
+  if (typeof raw !== 'string' || !raw.startsWith(COMPRESSED)) return raw;
+  return LZString.decompressFromUTF16(raw.slice(COMPRESSED.length)) || raw; // undecodable stays as-is, so it is reported and backed up
+}
 
 function defaultState() {
   return {
@@ -83,7 +96,7 @@ function readRaw(key) {
 function parseSaved(raw) {
   if (raw == null) return null;
   try {
-    const parsed = JSON.parse(raw);
+    const parsed = JSON.parse(decodeSave(raw));
     if (parsed && typeof parsed === 'object' && Array.isArray(parsed.projects)) return parsed;
   } catch (e) { /* unreadable — caller decides */ }
   return null;
@@ -95,19 +108,69 @@ function contentSize(st) {
   return (st.projects || []).length + tasks + (st.inbox || []).length + (st.gistId ? 1 : 0);
 }
 
-export function readBackups() {
+// Backups live in IndexedDB, which has far more room than localStorage, so they never crowd out
+// the live save. Without IndexedDB (Node tests, some private modes) they stay in BACKUPS_KEY.
+const hasIndexedDb = typeof indexedDB !== 'undefined';
+
+function readLocalBackups() {
   try { return JSON.parse(readRaw(BACKUPS_KEY)) || []; } catch (e) { return []; }
 }
 
-// Copies a raw saved value aside before anything replaces it. Never throws: a failed backup is
-// logged, and the caller still gets to decide whether to proceed.
+let backupDbPromise = null;
+function backupDb() {
+  backupDbPromise ??= new Promise((resolve, reject) => {
+    const req = indexedDB.open('focusdeck', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('kv');
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  }).then(async (db) => {
+    // One-time move of the old localStorage backups; the key is removed only once IndexedDB has them.
+    const legacy = readLocalBackups();
+    if (legacy.length) {
+      await backupList(db, (list) => [...list, ...legacy].sort((a, b) => b.at - a.at)
+        .filter((b, i, all) => all.findIndex((o) => o.raw === b.raw) === i).slice(0, MAX_BACKUPS));
+      localStorage.removeItem(BACKUPS_KEY);
+    }
+    return db;
+  });
+  return backupDbPromise;
+}
+
+// Reads the backup list, or replaces it with update(list), inside one transaction so two backups
+// started at once can't drop each other.
+function backupList(db, update) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('kv', update ? 'readwrite' : 'readonly');
+    const store = tx.objectStore('kv');
+    let list;
+    const get = store.get('backups');
+    get.onsuccess = () => {
+      list = get.result || [];
+      if (update) { list = update(list); store.put(list, 'backups'); }
+    };
+    tx.oncomplete = () => resolve(list);
+    tx.onerror = tx.onabort = () => reject(tx.error);
+  });
+}
+
+// Newest first. Resolves [] rather than rejecting when the backups can't be read.
+export function readBackups() {
+  if (!hasIndexedDb) return Promise.resolve(readLocalBackups());
+  return backupDb().then((db) => backupList(db)).catch((e) => { console.error('Could not read Focus Deck backups:', e); return []; });
+}
+
+// Copies a raw saved value aside before anything replaces it. Never rejects: a failed backup is
+// logged, and the caller still gets to decide whether to proceed. Without IndexedDB the write is
+// done before this returns.
 export function backupRaw(raw, reason) {
-  if (raw == null || raw === '') return;
-  try {
-    const backups = readBackups().filter((b) => b.raw !== raw);
-    backups.unshift({ at: Date.now(), reason, raw });
-    localStorage.setItem(BACKUPS_KEY, JSON.stringify(backups.slice(0, MAX_BACKUPS)));
-  } catch (e) { console.error('Could not back up Focus Deck data (' + reason + '):', e); }
+  if (raw == null || raw === '') return Promise.resolve();
+  const add = (list) => [{ at: Date.now(), reason, raw }, ...list.filter((b) => b.raw !== raw)].slice(0, MAX_BACKUPS);
+  const failed = (e) => console.error('Could not back up Focus Deck data (' + reason + '):', e);
+  if (!hasIndexedDb) {
+    try { localStorage.setItem(BACKUPS_KEY, JSON.stringify(add(readLocalBackups()))); } catch (e) { failed(e); }
+    return Promise.resolve();
+  }
+  return backupDb().then((db) => backupList(db, add)).then(() => {}, failed);
 }
 
 // Only these two functions ever change the stored Gist ID. Everything else that sees a missing
@@ -200,19 +263,38 @@ function dropEnergyFields(st) {
   (st.projects || []).forEach((p) => (p.tasks || []).forEach((t) => { delete t.energy; delete t.energyAuto; }));
 }
 
+// While an unreadable save is being recovered from the backups, saves are refused so the defaults
+// shown meanwhile can't land on top. `recovery` resolves true when a backup was restored.
+let savesBlocked = false;
+export let recovery = Promise.resolve(false);
+
+async function recoverFromBackups() {
+  const backup = (await readBackups()).find((b) => { const p = parseSaved(b.raw); return p && contentSize(p) > 0; });
+  savesBlocked = false;
+  if (!backup) {
+    storageProblem = 'Your saved data couldn’t be read. It was kept as a backup, not deleted.';
+    return false;
+  }
+  try { writeLiveSave(backup.raw); } catch (e) {
+    storageProblem = 'Your saved data couldn’t be read, and the backup couldn’t be restored (' + (e && e.name) + '). It is still kept as a backup.';
+    console.error(storageProblem, e);
+    return false;
+  }
+  storageProblem = 'Your saved data couldn’t be read, so Focus Deck restored the most recent backup.';
+  reloadStateFromStorage();
+  return true;
+}
+
 // Never returns defaults over data it couldn't read without first copying that data aside and
 // trying the backups — an unreadable save is a problem to report, not an empty deck.
 export function loadState() {
   const raw = readRaw(STORAGE_KEY);
-  let parsed = parseSaved(raw);
+  const parsed = parseSaved(raw);
   if (raw != null && !parsed) {
-    backupRaw(raw, 'unreadable on load');
-    const recovered = readBackups().map((b) => parseSaved(b.raw)).find((b) => b && contentSize(b) > 0);
-    parsed = recovered || null;
-    storageProblem = recovered
-      ? 'Your saved data couldn’t be read, so Focus Deck restored the most recent backup.'
-      : 'Your saved data couldn’t be read. It was kept as a backup, not deleted.';
+    savesBlocked = true;
+    storageProblem = 'Your saved data couldn’t be read. Focus Deck is checking its backups.';
     console.error(storageProblem, 'Raw value starts with:', String(raw).slice(0, 80));
+    recovery = backupRaw(raw, 'unreadable on load').then(recoverFromBackups);
   }
   // One known-good snapshot per page load, so a later corruption always has something local to
   // fall back to even if no shrinking save happened in between.
@@ -235,12 +317,29 @@ export function serializeState(st) {
 
 function newSaveId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 
+// The live save outranks the backups: when storage is full, drop any backups still in
+// localStorage oldest-first until the live copy fits. Only a quota error that survives an empty
+// backup list reaches the caller.
+function writeLiveSave(text) {
+  for (;;) {
+    try { localStorage.setItem(STORAGE_KEY, text); return; } catch (e) {
+      const backups = readLocalBackups();
+      if (e?.name !== 'QuotaExceededError' || !backups.length) throw e;
+      backups.pop();
+      console.warn('Storage full: dropped the oldest Focus Deck backup to make room for the live save.');
+      if (backups.length) localStorage.setItem(BACKUPS_KEY, JSON.stringify(backups));
+      else localStorage.removeItem(BACKUPS_KEY);
+    }
+  }
+}
+
 // Returns true when the write landed. `opts.allowGistDisconnect` is only for disconnectGist().
 export function saveStateLocal(st, opts = {}) {
   if (!st || typeof st !== 'object' || !Array.isArray(st.projects)) {
     // Fail loudly: this is the exact shape of the bug that wrote "undefined" over everything.
     throw new Error('saveStateLocal needs the state object; refusing to overwrite saved data with ' + String(st));
   }
+  if (savesBlocked) return false;
 
   if (!st.gistId && !opts.allowGistDisconnect) {
     const storedGistId = readRaw(GIST_ID_KEY);
@@ -262,10 +361,11 @@ export function saveStateLocal(st, opts = {}) {
 
   st.saveId = newSaveId();
   try {
-    localStorage.setItem(STORAGE_KEY, serializeState(st));
+    writeLiveSave(encodeSave(serializeState(st)));
     lastSaveId = st.saveId;
     lastSaved = snapshot(st);
     if (st.gistId) localStorage.setItem(GIST_ID_KEY, st.gistId);
+    if (st.noteFace) localStorage.setItem(NOTE_FACE_KEY, st.noteFace.face);
     return true;
   } catch (e) {
     storageProblem = 'Couldn’t save to this browser’s storage (' + (e && e.name) + '). Recent changes may not survive a reload.';
@@ -277,6 +377,12 @@ export function saveStateLocal(st, opts = {}) {
 export const state = loadState();
 lastSaveId = state.saveId || null;
 lastSaved = snapshot(state);
+
+// Browser checks run in the page and can't import this module; this hands them the decoded save.
+if (typeof window !== 'undefined') {
+  window.focusDeckSaved = () => parseSaved(readRaw(STORAGE_KEY));
+  window.focusDeckBackups = async () => (await readBackups()).map((b) => ({ ...b, raw: decodeSave(b.raw) }));
+}
 
 // Replaces the in-memory singleton with what's in storage (keeping runtime "_" fields) and tells
 // the page to repaint. Used when another tab saved, or this page came back from the bfcache.

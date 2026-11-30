@@ -97,7 +97,7 @@ for (const [w, h] of [[390, 844], [360, 780], [1440, 900]]) {
   // Focus: opening it picks the first Now task
   await page.click('[data-screen="focus"]');
   await page.waitForSelector('.focus-active'); // Focus opens on a task picked in the Pick for me order (#283)
-  const picked = await page.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')).focus.taskId);
+  const picked = await page.evaluate(() => window.focusDeckSaved().focus.taskId);
   check(picked === 'rev1', tag + 'pick for me opens a first Now task', picked);
   // the pick (#276): Organize -> Triage asks "Do this first?" about the top three, one at a time
   const asked = () => page.getAttribute('[data-action="triage-notnow"]', 'data-task');

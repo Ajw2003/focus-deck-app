@@ -1,0 +1,140 @@
+command: node --test app/js/storage-safety.test.mjs
+exit code: 0
+--- stdout ---
+TAP version 13
+# Your saved data couldn’t be read, so Focus Deck restored the most recent backup. Raw value starts with: undefined
+# Your saved data couldn’t be read, so Focus Deck restored the most recent backup. Raw value starts with: undefined
+# Storage full: dropped the oldest Focus Deck backup to make room for the live save.
+# Subtest: saveStateLocal refuses to write anything that is not the state object
+ok 1 - saveStateLocal refuses to write anything that is not the state object
+  ---
+  duration_ms: 10.35093
+  type: 'test'
+  ...
+# Subtest: unreadable saved data is backed up and recovered, never silently replaced by defaults
+ok 2 - unreadable saved data is backed up and recovered, never silently replaced by defaults
+  ---
+  duration_ms: 7.283527
+  type: 'test'
+  ...
+# Subtest: a corruption right after a normal reload still recovers from the load-time snapshot
+ok 3 - a corruption right after a normal reload still recovers from the load-time snapshot
+  ---
+  duration_ms: 4.830189
+  type: 'test'
+  ...
+# Subtest: the Gist ID survives a save from code that does not know it
+ok 4 - the Gist ID survives a save from code that does not know it
+  ---
+  duration_ms: 2.49066
+  type: 'test'
+  ...
+# Subtest: a wiped main key still reconnects to the Gist on reload
+ok 5 - a wiped main key still reconnects to the Gist on reload
+  ---
+  duration_ms: 4.573479
+  type: 'test'
+  ...
+# Subtest: existing users get the Gist ID copied to its own key on first load
+ok 6 - existing users get the Gist ID copied to its own key on first load
+  ---
+  duration_ms: 2.195378
+  type: 'test'
+  ...
+# Subtest: only disconnectGist() can clear the Gist ID
+ok 7 - only disconnectGist() can clear the Gist ID
+  ---
+  duration_ms: 2.20686
+  type: 'test'
+  ...
+# Subtest: a stale tab saving does not roll back another tab (projects or Gist ID)
+ok 8 - a stale tab saving does not roll back another tab (projects or Gist ID)
+  ---
+  duration_ms: 6.169083
+  type: 'test'
+  ...
+# Subtest: runtime-only "_" fields never reach storage
+ok 9 - runtime-only "_" fields never reach storage
+  ---
+  duration_ms: 2.621886
+  type: 'test'
+  ...
+# Subtest: mergeStates treats a partial remote as nothing to add, not as a deletion
+ok 10 - mergeStates treats a partial remote as nothing to add, not as a deletion
+  ---
+  duration_ms: 0.917077
+  type: 'test'
+  ...
+# Subtest: pushing from a device that never pulled adds to the Gist instead of replacing it
+ok 11 - pushing from a device that never pulled adds to the Gist instead of replacing it
+  ---
+  duration_ms: 3.87631
+  type: 'test'
+  ...
+# Subtest: every mutation marks a Gist push as pending, so a quick reload still syncs it
+ok 12 - every mutation marks a Gist push as pending, so a quick reload still syncs it
+  ---
+  duration_ms: 6.79767
+  type: 'test'
+  ...
+# Subtest: findSyncGist rediscovers the sync Gist from the token alone
+ok 13 - findSyncGist rediscovers the sync Gist from the token alone
+  ---
+  duration_ms: 0.320416
+  type: 'test'
+  ...
+# Subtest: categories created from the UI keep their color and id through a reload
+ok 14 - categories created from the UI keep their color and id through a reload
+  ---
+  duration_ms: 2.621186
+  type: 'test'
+  ...
+# Subtest: stampChanges timestamps edits that code paths forgot to stamp, and tombstones removals
+ok 15 - stampChanges timestamps edits that code paths forgot to stamp, and tombstones removals
+  ---
+  duration_ms: 0.208605
+  type: 'test'
+  ...
+# Subtest: the newer color wins in both directions, and a fresh device adopts the Gist colors
+ok 16 - the newer color wins in both directions, and a fresh device adopts the Gist colors
+  ---
+  duration_ms: 0.192977
+  type: 'test'
+  ...
+# Subtest: a project edit and a task edit on different devices both survive
+ok 17 - a project edit and a task edit on different devices both survive
+  ---
+  duration_ms: 0.15473
+  type: 'test'
+  ...
+# Subtest: discarded Unsorted items, removed projects and unpinned repos stay gone after a sync
+ok 18 - discarded Unsorted items, removed projects and unpinned repos stay gone after a sync
+  ---
+  duration_ms: 0.311854
+  type: 'test'
+  ...
+# Subtest: an issue link made on one device reaches the other through the Gist
+ok 19 - an issue link made on one device reaches the other through the Gist
+  ---
+  duration_ms: 1.401932
+  type: 'test'
+  ...
+# Subtest: a full browser storage gives up old backups before it gives up the live save
+ok 20 - a full browser storage gives up old backups before it gives up the live save
+  ---
+  duration_ms: 2.458796
+  type: 'test'
+  ...
+# sync push failed: No GitHub token saved — add one in Settings.
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3117.812314
+
+--- stderr ---
+

@@ -56,7 +56,7 @@ await page.goto(BASE);
 await page.waitForSelector('.rv-card');
 await page.waitForTimeout(400);
 
-const status = async (id) => (await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STATE_KEY)).projects[0].tasks.find((x) => x.id === id).status;
+const status = async (id) => (await page.evaluate((key) => window.focusDeckSaved(), STATE_KEY)).projects[0].tasks.find((x) => x.id === id).status;
 const click = async (sel) => { await page.click(sel); await page.waitForTimeout(250); };
 const text = async (sel) => ((await page.textContent(sel)) || '').replace(/\s+/g, ' ').trim();
 const title = () => page.$eval('.rv-title', (e) => e.textContent).catch(() => '');

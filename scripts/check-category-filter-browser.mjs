@@ -98,7 +98,7 @@ const kinds = ['kind:reminder', 'kind:build', 'kind:fix'];
   for (let i = 0; i < 5; i++) { await page.click('.sort-foot .dk-skip'); await page.waitForTimeout(100); }
   await page.click('.file-btn[data-action="unsorted-file"]');
   await page.waitForTimeout(300);
-  const st = JSON.parse(await page.evaluate((k) => localStorage.getItem(k), STATE_KEY));
+  const st = await page.evaluate(() => window.focusDeckSaved());
   const filed = st.projects.find((p) => p.id === 'pHome').tasks.find((x) => x.title === 'Plant the bulbs');
   check('a category from the rest can be used: filed with Music', !!filed && filed.categoryIds.includes('c_music'));
   await ctx.close();
@@ -133,7 +133,7 @@ const kinds = ['kind:reminder', 'kind:build', 'kind:fix'];
   await page.$eval('#category-filter-section', (e) => e.scrollIntoView());
   await page.screenshot({ path: OUT + 'settings.png' });
   await page.uncheck('#category-filter-on');
-  const stored = JSON.parse(await page.evaluate((k) => localStorage.getItem(k), STATE_KEY)).categoryFilter;
+  const stored = (await page.evaluate(() => window.focusDeckSaved())).categoryFilter;
   check('Settings: turning it off is stored with a stamp', stored.on === false && stored.updatedAt > 0, JSON.stringify(stored));
   await page.goto(BASE);
   await page.click('[data-action="set-screen"][data-screen="sort"]');

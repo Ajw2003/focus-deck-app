@@ -82,7 +82,7 @@ await page.goto(BASE);
 await page.waitForSelector('.pj');
 await page.waitForTimeout(400);
 
-const stored = () => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STATE_KEY);
+const stored = () => page.evaluate((key) => window.focusDeckSaved(), STATE_KEY);
 const click = async (sel) => { await page.click(sel); await page.waitForTimeout(250); };
 const text = (sel) => page.textContent(sel);
 const names = () => page.$$eval(everyFile('projects-tab') + ' .cab-tab b', (e) => e.map((x) => x.textContent.trim())); // projects are files in the filing cabinet (2026-11-15)

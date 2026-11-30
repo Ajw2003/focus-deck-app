@@ -5,6 +5,8 @@ Started 2026-11-15; earlier changes are in the git history and in `docs/3-state/
 
 ## Unreleased
 
+- Saved data is compressed and backups moved out of the way: the live save is lz-string compressed (about 6 times smaller in the browser check), and the 5 backups live in IndexedDB instead of localStorage (`app/js/state.js`, `app/js/vendor/lz-string.js`, `scripts/check-storage-browser.mjs`).
+- Storage full no longer loses changes: old backups are dropped, oldest first, until the live save fits (`writeLiveSave` in `app/js/state.js`; test in `app/js/storage-safety.test.mjs`).
 - Bring in from projects: tasks due today or overdue now come before in-progress and review tasks, as the design said (`bringable`, `app/js/today.js`).
 - Browser checks: every one passes with Today first; `SCHEME=dark|light` runs half of check-note-faces so each run fits a minute (`scripts/check-note-faces-browser.mjs`).
 - Older browser checks click to their own tab first, since the app now opens on Today (#292; scripts/check-*-browser.mjs, in progress).

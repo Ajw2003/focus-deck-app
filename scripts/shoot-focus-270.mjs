@@ -60,7 +60,7 @@ await page.click('[data-action="focus-choose"]');
 await page.waitForSelector('[data-wallet="projects"]');
 await page.waitForTimeout(400);
 
-const saved = () => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STATE_KEY);
+const saved = () => page.evaluate((key) => window.focusDeckSaved(), STATE_KEY);
 const task = async (id) => (await saved()).projects.flatMap((p) => p.tasks).find((x) => x.id === id);
 const click = async (sel) => { await page.click(sel); await page.waitForTimeout(250); };
 const text = async (sel) => ((await page.textContent(sel)) || '').replace(/\s+/g, ' ').trim();

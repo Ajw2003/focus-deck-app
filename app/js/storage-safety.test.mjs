@@ -19,7 +19,8 @@ const openTab = () => import('./state.js?tab=' + (++tabCounter));
 
 const KEY = 'focusdeck-state-v1';
 const GIST_KEY = 'focusdeck-gist-id';
-const saved = () => JSON.parse(store.get(KEY));
+const { decodeSave } = await import('./state.js');
+const saved = () => JSON.parse(decodeSave(store.get(KEY)));
 
 test('saveStateLocal refuses to write anything that is not the state object', async () => {
   store.clear();
@@ -41,8 +42,9 @@ test('unreadable saved data is backed up and recovered, never silently replaced 
   store.set(KEY, 'undefined'); // exactly what the old persist() bug wrote
 
   const reloaded = await openTab();
+  assert.strictEqual(await reloaded.recovery, true);
   assert.ok(reloaded.storageProblem, 'the user must be told their data could not be read');
-  assert.ok(reloaded.readBackups().some((b) => b.raw === 'undefined'), 'the unreadable value itself is kept, not discarded');
+  assert.ok((await reloaded.readBackups()).some((b) => b.raw === 'undefined'), 'the unreadable value itself is kept, not discarded');
   assert.strictEqual(reloaded.state.projects[0]?.id, 'p1', 'the last backup with content is restored');
 });
 
@@ -52,6 +54,7 @@ test('a corruption right after a normal reload still recovers from the load-time
   await openTab(); // an ordinary page load
   store.set(KEY, 'undefined');
   const reloaded = await openTab();
+  await reloaded.recovery;
   assert.strictEqual(reloaded.state.projects[0]?.id, 'p9');
 });
 
@@ -278,4 +281,25 @@ test('an issue link made on one device reaches the other through the Gist', asyn
   const { mergeStates } = await import('./merge.js');
   const otherDevice = { projects: [{ id: 'p1', name: 'P', updatedAt: 1, tasks: [{ id: 't1', title: 'T', source: 'manual', updatedAt: 1 }] }], inbox: [], categories: [] };
   assert.strictEqual(mergeStates(otherDevice, server.remote).projects.find((p) => p.id === 'p1').tasks[0].issueNumber, 9, 'and wins over the other device\'s unlinked copy');
+});
+
+test('a full browser storage gives up old backups before it gives up the live save', async () => {
+  store.clear();
+  const tab = await openTab();
+  tab.state.projects.push({ id: 'p1', name: 'Big', tasks: [{ id: 't1', title: 'x'.repeat(2000) }] });
+  tab.saveStateLocal(tab.state);
+  for (let i = 0; i < 5; i++) tab.backupRaw('{"projects":[],"pad":"' + i + 'y'.repeat(2000) + '"}', 'filler');
+  const limit = [...store.values()].reduce((n, v) => n + v.length, 0); // storage is now exactly full
+  const realSet = globalThis.localStorage.setItem;
+  globalThis.localStorage.setItem = (k, v) => {
+    const used = [...store].reduce((n, [key, val]) => n + (key === k ? 0 : val.length), 0);
+    if (used + String(v).length > limit) { const e = new Error('full'); e.name = 'QuotaExceededError'; throw e; }
+    store.set(k, String(v));
+  };
+  try {
+    tab.state.today.push({ id: 'd1', title: 'talk to sean about return tomorrow' });
+    assert.strictEqual(tab.saveStateLocal(tab.state), true, 'the save must land once backups are trimmed');
+    assert.strictEqual(saved().today.at(-1).id, 'd1', 'the newest change is what is stored');
+    assert.ok((await tab.readBackups()).length < 5, 'old backups were dropped to make room');
+  } finally { globalThis.localStorage.setItem = realSet; }
 });

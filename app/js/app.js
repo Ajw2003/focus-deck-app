@@ -280,7 +280,8 @@ export function renderApp(st) {
   applyNoteFace(st.noteFace && st.noteFace.face); // also after a sync brings in another device's choice
   applyComfort(st);
   st._ui = ui; // the sync button reads sync UI state off the state object it's already passed
-  if (storageProblem && !ui.syncError && !ui.storageProblemDismissed) ui.syncError = storageProblem;
+  // a storage message still on screen is replaced by a newer one (e.g. "checking backups" → "restored")
+  if (storageProblem && (!ui.syncError || ui.syncError === ui.shownStorageProblem) && !ui.storageProblemDismissed) ui.syncError = ui.shownStorageProblem = storageProblem;
   // a new current Unsorted item (someone filed/sent to the back/completed the last one, or the queue itself
   // changed under us -- a new capture, a task labelled elsewhere) starts with clean scratch
   const currentUnsorted = unsortedCurrent(st, ui.unsorted);

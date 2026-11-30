@@ -130,7 +130,7 @@ const shownDrawers = (page, wallet) => page.$$eval(cab(wallet) + ' .cab-drawer',
   check('Sort: the receipt button reads "Save to Juliet"', label.trim() === 'Save to Juliet', label);
   await page.click('.file-btn');
   await page.waitForTimeout(200);
-  const filed = await page.evaluate(([k]) => { const s = JSON.parse(localStorage.getItem(k)); const p = s.projects.find((x) => x.name === 'Juliet'); return { has: p.tasks.some((t) => t.title === 'Buy paint' && t.priority === 'high'), inbox: s.inbox.length }; }, [STATE_KEY]);
+  const filed = await page.evaluate(([k]) => { const s = window.focusDeckSaved(); const p = s.projects.find((x) => x.name === 'Juliet'); return { has: p.tasks.some((t) => t.title === 'Buy paint' && t.priority === 'high'), inbox: s.inbox.length }; }, [STATE_KEY]);
   check('Sort: the thought is filed into Juliet at High', filed.has && filed.inbox === 0, JSON.stringify(filed));
   await page.close();
 }

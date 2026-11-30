@@ -177,7 +177,7 @@ check('Settings lists the two modes', labels.join('|') === 'Tap|Tap twice', labe
 check('Settings shows Tap twice selected by default', await page.$eval('.choosing-modes input[value="twice"]', (i) => i.checked));
 await page.screenshot({ path: OUT + 'dark-settings.png', fullPage: false });
 await page.check('.choosing-modes input[value="tap"]');
-const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')).choosingMode);
+const stored = await page.evaluate(() => window.focusDeckSaved().choosingMode);
 check('choosing Tap is stored with a stamp', stored.mode === 'tap' && stored.updatedAt > 1, JSON.stringify(stored));
 await page.goto(BASE); await page.click('[data-action="set-screen"][data-screen="focus"]'); await page.waitForSelector('.focus-active'); await page.click('[data-action="focus-choose"]'); await page.waitForSelector('.cab'); await toQ2(page);
 check('the wallets follow the setting', (await page.$eval('[data-wallet="categories"]', (t) => t.dataset.mode)) === 'tap');

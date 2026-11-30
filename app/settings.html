@@ -4,7 +4,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@400;700&display=swap">
-<script>try{var f=JSON.parse(localStorage.getItem('focusdeck-state-v1')).noteFace.face;if(f==='hand'||f==='print'||f==='dyslexic')document.documentElement.setAttribute('data-note-face',f)}catch(e){}</script>
+<script>try{var f=localStorage.getItem('focusdeck-note-face');if(!f)f=JSON.parse(localStorage.getItem('focusdeck-state-v1')).noteFace.face;if(f==='hand'||f==='print'||f==='dyslexic')document.documentElement.setAttribute('data-note-face',f)}catch(e){}</script>
 <link rel="stylesheet" href="css/app.css">
 </head><body>
 <div class="wrap">

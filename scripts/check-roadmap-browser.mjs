@@ -72,7 +72,7 @@ for (const [w, h] of [[390, 844], [360, 780], [1440, 900]]) {
   await page.goto(BASE);
   await page.waitForSelector('.rail');
   const shot = (n) => page.screenshot({ path: OUT + 'roadmap-' + w + '-' + n + '.png', fullPage: true });
-  const st = () => page.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')));
+  const st = () => page.evaluate(() => window.focusDeckSaved());
   const task = async (id) => (await st()).projects.flatMap((p) => p.tasks).find((x) => x.id === id);
   const proj = async (id) => (await st()).projects.find((p) => p.id === id);
   const noScroll = async (n) => check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), tag + 'no sideways scroll ' + n);

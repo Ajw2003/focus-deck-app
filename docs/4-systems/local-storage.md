@@ -9,21 +9,27 @@ the local backups. Lives in `js/state.js` (`loadState`, `saveStateLocal`, `setGi
 ## How it works
 
 <!-- ref:7f3a -->
-Six localStorage keys:
+The localStorage keys:
 
 | Key | Holds | Written by |
 |---|---|---|
-| `focusdeck-state-v1` | the whole app state as JSON | `saveStateLocal` only |
+| `focusdeck-state-v1` | the whole app state: JSON, lz-string compressed behind an `lz1:` marker (plain JSON from older saves still loads) | `saveStateLocal` only |
+| `focusdeck-note-face` | a copy of `noteFace.face`, so the inline script in `index.html` and `settings.html` can set the font before the save is decoded | `saveStateLocal` |
 | `focusdeck-gist-id` | the sync Gist ID, on its own | `setGistId` / `disconnectGist` only |
-| `focusdeck-state-backups` | up to 5 earlier raw copies, newest first | `backupRaw` |
+| `focusdeck-state-backups` | only where IndexedDB is missing (Node tests, some private modes): up to 5 earlier raw copies, newest first. Elsewhere it is moved into IndexedDB on first open and removed | `backupRaw` |
 | `focusdeck-push-pending` | `1` while a local change hasn't reached the Gist | `js/sync.js` |
 | `focusdeck-collapsed-projects` | which projects are minimised, as `{ projectId: true }`; per device, never synced | `saveCollapsedProjects` in `js/app.js` |
 | `focusdeck-project-sort` | the project sort menu's choice (`name`, `open-tasks`, `deadline`, `recent-sync`, `custom`); per device, never synced; a drag sets `custom` | `saveProjectSort` in `js/app.js` |
 | `focusdeck-focus-filter` | the focus pick's chosen project pill, as `{ projectId }` (older saves may also hold an ignored `mode`/`categoryId`); per device, never synced | `saveFocusFilter` in `js/app.js` |
 
-**Loading.** `loadState` parses the main key. If the value is there but unreadable, it is copied
-into the backups (never discarded), the newest backup that has content is used instead, and
-`storageProblem` is set so the app shows a banner. Every successful load also snapshots the
+**Backups.** Up to 5 earlier raw copies, newest first, in IndexedDB (database `focusdeck`, store
+`kv`, key `backups`), so they never take room from the live save. `backupRaw` and `readBackups`
+return promises.
+
+**Loading.** `loadState` decodes and parses the main key. If the value is there but unreadable,
+it is copied into the backups (never discarded), saves are refused while `recovery` restores the
+newest backup that has content (it resolves `true` when one was restored), and `storageProblem`
+is set so the app shows a banner. Every successful load also snapshots the
 copy it read into the backups. Shapes older builds saved by mistake are repaired on load
 (`repairLoaded`).
 
@@ -35,7 +41,9 @@ copy it read into the backups. Shapes older builds saved by mistake are repaired
 3. if storage holds a `saveId` this page didn't write, another tab or a back-forward-cache
    restore saved in between, so it merges that copy in (`mergeStates`) before writing;
 4. backs up the stored copy first if the new one has less content;
-5. drops `_`-prefixed runtime fields (`_ui`) from what it writes.
+5. drops `_`-prefixed runtime fields (`_ui`) from what it writes;
+6. compresses the JSON; on `QuotaExceededError` it drops any backups still in localStorage,
+   oldest first, until the live save fits (`writeLiveSave`).
 
 **Other tabs.** A `storage` event for the main key reloads the in-memory state and repaints; a
 `pageshow` with `persisted` does the same for a page restored from the back-forward cache.
@@ -56,6 +64,10 @@ token is saved or "Create sync Gist" is pressed).
 - The key names above are user data. Renaming one needs a migration that reads the old key.
 
 ## Traps
+
+- **Reading the save directly.** Since 2026-11-30 the main key is compressed, so
+  `JSON.parse(localStorage.getItem('focusdeck-state-v1'))` fails. Browser checks use
+  `window.focusDeckSaved()` and `window.focusDeckBackups()`; Node tests use `decodeSave`.
 
 - **Stale copies.** `settings.html`'s "Connect" handler used to `loadState()` a private copy,
   set the Gist ID on it, and save. The page's shared singleton still had `gistId: null`, so the

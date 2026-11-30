@@ -148,7 +148,7 @@ const wide = async (page, tag) => {
   await go(page, 'Turn on sync');
   await page.waitForFunction(() => /Sync is on/.test(document.querySelector('.setup').textContent));
   check('second device: finds the existing Gist, makes no new one', (await ls(page, 'focusdeck-gist-id')) === 'g9' && !world.created);
-  const st = JSON.parse(await ls(page, 'focusdeck-state-v1'));
+  const st = await page.evaluate(() => window.focusDeckSaved());
   check('second device: the other device’s folders are here', ['Allotment', 'Band'].every((n) => st.projects.some((p) => p.name === n)));
   check('second device: and it says so', ((await page.textContent('.setup')) || '').includes('2 projects'));
   await page.screenshot({ path: OUT + 'dark-8-second-device.png' });
