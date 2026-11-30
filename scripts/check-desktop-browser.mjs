@@ -136,7 +136,7 @@ for (const scheme of ['dark', 'light']) {
   for (let i = 0; i < 5; i++) { await page.click('.sort-foot .dk-skip'); await page.waitForTimeout(100); }
   await page.click('.file-btn[data-action="unsorted-file"]');
   await page.waitForTimeout(300);
-  const st = JSON.parse(await page.evaluate((k) => localStorage.getItem(k), STATE_KEY));
+  const st = await page.evaluate(() => window.focusDeckSaved());
   const filed = st.projects.find((p) => p.id === 'p1').tasks.find((t) => t.title === 'Call the dentist');
   check('in-tray: filed into School with the flag', !!filed && filed.categoryIds.includes('c1'));
   await ctx.close();
