@@ -13,7 +13,9 @@ Approved the same day: "Design approved: Today 1A 2A 3A 4A". Issues #290 (parent
 waiting on Eden's approval. No app code has changed.
 
 Build plan approved the same day ("Build plan approved: Today"). Step 1 (#291) is built: `state.today`, `app/js/today.js`,
-the Today mutations in `app/js/mutations.js`, merged like the inbox; 336 tests pass. Step 2 (#292), the tab, is being built.
+the Today mutations in `app/js/mutations.js`, merged like the inbox; 336 tests pass. Step 2 (#292) is built: the Today tab is first and the app opens on it (`app/js/today-view.js`);
+`scripts/check-today-browser.mjs` passed 49 of 49 at 390x844 and 1440x900 in light and dark. Step 3 (#293) is being built,
+with two touch-ups found in the screenshots: no view switch on Today, and a thicker strike on ticked rows.
 
 # Today — 2026-11-15
 
