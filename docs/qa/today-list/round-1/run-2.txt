@@ -1,0 +1,59 @@
+command: node --test app/js/today.test.mjs app/js/merge.test.mjs app/js/render.test.mjs
+exit code: 0
+--- stdout ---
+TAP version 13
+# RENDER CHIP TESTS PASSED
+# Subtest: app/js/render.test.mjs
+ok 1 - app/js/render.test.mjs
+  ---
+  duration_ms: 72.224363
+  type: 'test'
+  ...
+# Subtest: typed rows: add, empty ignored, tick and untick
+ok 2 - typed rows: add, empty ignored, tick and untick
+  ---
+  duration_ms: 3.451807
+  type: 'test'
+  ...
+# Subtest: brought-in rows tick the project task, and are not added twice
+ok 3 - brought-in rows tick the project task, and are not added twice
+  ---
+  duration_ms: 0.834635
+  type: 'test'
+  ...
+# Subtest: midnight: ticked go, unticked carry to the top in order, finished-elsewhere and deleted go
+ok 4 - midnight: ticked go, unticked carry to the top in order, finished-elsewhere and deleted go
+  ---
+  duration_ms: 5.39373
+  type: 'test'
+  ...
+# Subtest: merge keeps both devices rows, newest edit wins, removal stays
+ok 5 - merge keeps both devices rows, newest edit wins, removal stays
+  ---
+  duration_ms: 0.509839
+  type: 'test'
+  ...
+# Subtest: bringable skips done and already-on-Today tasks, due today first
+ok 6 - bringable skips done and already-on-Today tasks, due today first
+  ---
+  duration_ms: 2.605755
+  type: 'test'
+  ...
+# Subtest: bringable puts due today ahead of in-progress and review tasks
+ok 7 - bringable puts due today ahead of in-progress and review tasks
+  ---
+  duration_ms: 0.252682
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 122.565023
+
+--- stderr ---
+

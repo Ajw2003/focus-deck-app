@@ -1,0 +1,15 @@
+command: bash -c node --test app/js/*.test.mjs 2>&1 | tail -9
+exit code: 0
+--- stdout ---
+1..338
+# tests 338
+# suites 0
+# pass 338
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4339.358933
+
+--- stderr ---
+

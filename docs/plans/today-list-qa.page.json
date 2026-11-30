@@ -1,0 +1,70 @@
+{
+ "title": "Today list: ready to test",
+ "eyebrow": "Built and checked · ready for you to test · issues #290 to #293",
+ "pageType": "qa",
+ "short": {
+  "lead": "The Today tab is built as you approved it (1A 2A 3A 4A), with the Bring in sheet centred on a computer as you asked. Test it on the test copy, which uses sample data and never touches your real tasks.",
+  "hint": "Tap a step to see what to do and what you should see.",
+  "key": [["Checked by me", ""], ["Your test", "you"]],
+  "items": [
+   ["flask", "Checked", "Tests and browser checks", "",
+    "338 unit tests pass. The Today browser check passes 81 of 81 on phone and computer, in light and dark, including the centred sheet. Every other browser check in the app passes.",
+    "Nothing from you.",
+    {"src": "docs/generated/today-list/built-desk-light.png", "alt": "The Today tab on a computer: first in the tab column, a numbered list on the clipboard", "caption": "Today on a computer, as built."}],
+   ["hand", "Step 1", "Open the test copy", "you",
+    "Open the page called 'Focus Deck Test Copy: Today list' from the link in my chat message and press its one button. It loads sample data (19 projects) and opens the app on Today. Pressing the button again resets the sample data.",
+    "Expect the Today tab, with the date and an empty list."],
+   ["list", "Step 2", "Type and tick", "you",
+    "Type a task in 'Add a task for today…' and press Enter. Tick its box, then untick it.",
+    "Expect it to appear as number 1, stay in place crossed out when ticked, and come back when unticked.",
+    {"src": "docs/generated/today-list/qa-test-copy-phone.png", "alt": "Today on a phone: one typed task and one ticked, crossed-out project task", "caption": "A typed task and a ticked project task."}],
+   ["list", "Step 3", "Bring in from projects", "you",
+    "Press '＋ Bring in from projects', tap one task, then press Close.",
+    "Expect overdue and due-today tasks at the top, and the tapped task added at the bottom with its project name.",
+    {"src": "docs/generated/today-list/qa-test-copy-phone-sheet.png", "alt": "The Bring in from projects sheet on a phone, overdue and due-today tasks first", "caption": "The sheet on a phone."}],
+   ["list", "Step 4", "Tick a project task", "you",
+    "Tick the task you brought in, open the Review tab and press 'Done this week'.",
+    "Expect the task listed there, because ticking it on Today finished it in its project."],
+   ["list", "Step 5", "On a computer", "you",
+    "Open the sheet again on a computer.",
+    "Expect it centred under the Today clipboard.",
+    {"src": "docs/generated/today-list/built-bring-desk-dark.png", "alt": "The Bring in sheet on a computer in dark mode, centred under the Today clipboard", "caption": "The sheet on a computer, dark mode."}],
+   ["list", "Step 6", "Reload", "you",
+    "Reload the page.",
+    "Expect the app to open on Today with your list still there."]
+  ]
+ },
+ "changes": [
+  ["new", "Today tab", "First in the tab bar; the app opens on it at every launch.", null,
+   "Type a task and press Enter to add it; tick its box to finish it. A ticked task stays in place, crossed out.", null, null],
+  ["new", "Bring in from projects", "Adds an open project task; overdue and due-today tasks first.", null,
+   "Ticking a brought-in task also marks it done in its project, and closes its GitHub issue if one is linked.", null, null],
+  ["new", "Midnight", "Unticked tasks move to the top of the next day; ticked ones drop off.", null,
+   "A brought-in task finished elsewhere in the app also drops off.", null, null],
+  ["keep", "Focus, Sort, Roadmap, Review", "No change, apart from Today now coming first.", null,
+   "A typed Today task never appears in them.", null, null]
+ ],
+ "qa": {
+  "feature": "Today 1A 2A 3A 4A The mock up felt like exactly what this app is missing",
+  "base": "origin/main",
+  "unverified": [
+   "Midnight is tested with a list saved as yesterday, not by waiting for a real midnight",
+   "A row removed on one device reaching your other device has no test",
+   "No real GitHub issue was closed in any test; GitHub calls in the checks go to a stand-in",
+   "Everything was checked in Chromium at 390 by 844 and 1440 by 900 pixels, not in Safari, Firefox or on a real phone",
+   "I did not open the published test copy itself; I drove the same files, served locally, by script"
+  ],
+  "files": {}
+ },
+ "wrapup": {
+  "summary": "The Today list is built (#291 to #293): a Today tab first in the bar, typing to add, ticking to finish, Bring in from projects, and the midnight carry-over.",
+  "changing": "Changing: a new Today tab, and the app now opens on it. Not changing: your data, Focus, Sort, Roadmap, Review and Settings.",
+  "blocking": "Waiting on your test.",
+  "next": "After 'QA passed: Today', I open a pull request into main. The issues close after the merge.",
+  "todo": [
+   "Do steps 1 to 6 on your phone. Expect what each step says.",
+   "Do steps 3 and 5 on your computer.",
+   "Tap <b>Copy my reply</b> and send it."
+  ]
+ }
+}
