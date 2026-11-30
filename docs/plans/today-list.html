@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="house-rules-page" content="proposal">
+<title>Today list: proposal</title>
+<style>
+  :root { --bg:#f6f3ec; --card:#fffdf8; --ink:#2b2a27; --mute:#6d6a63; --line:#d8d2c5; --you:#c2410c; --you-bg:#fff1e8; --ok:#15803d; --proj:#2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1c1b19; --card:#262522; --ink:#ece9e2; --mute:#a3a098; --line:#45423c; --you:#fb923c; --you-bg:#3a2515; --ok:#4ade80; --proj:#60a5fa; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:16px 16px 140px; }
+  h1 { font-size:1.6rem; margin:.2em 0; } h2 { font-size:1.2rem; margin:1.6em 0 .4em; }
+  .eyebrow { color:var(--mute); font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin:10px 0; }
+  .key { display:flex; gap:14px; flex-wrap:wrap; font-size:.85rem; color:var(--mute); }
+  .sw { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:4px; }
+  .phone { max-width:360px; margin:0 auto; background:var(--card); border:2px solid var(--line); border-radius:22px; padding:14px; }
+  .phone h3 { margin:0 0 8px; font-size:1.1rem; display:flex; justify-content:space-between; }
+  .phone h3 small { color:var(--mute); font-weight:400; }
+  .add { display:flex; gap:6px; }
+  .add input { flex:1; min-width:0; font:inherit; padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); }
+  ul.today { list-style:none; padding:0; margin:10px 0; }
+  ul.today li { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--line); }
+  ul.today input[type=checkbox] { width:24px; height:24px; accent-color:var(--ok); flex:none; }
+  ul.today li.done span.t { text-decoration:line-through; color:var(--mute); }
+  .chip { font-size:.75rem; color:var(--proj); border:1px solid var(--proj); border-radius:99px; padding:0 7px; margin-left:auto; white-space:nowrap; }
+  .num { color:var(--mute); width:1.4em; text-align:right; flex:none; font-variant-numeric:tabular-nums; }
+  button { font:inherit; cursor:pointer; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink); padding:8px 12px; }
+  .bring { width:100%; color:var(--proj); border-style:dashed; border-color:var(--proj); }
+  .sheet { margin-top:8px; border:1px solid var(--proj); border-radius:10px; padding:8px; }
+  .sheet p { margin:0 0 6px; font-size:.85rem; color:var(--mute); }
+  .sheet button { display:flex; gap:8px; width:100%; justify-content:space-between; margin:4px 0; text-align:left; }
+  .tabs { display:flex; gap:3px; margin-top:12px; font-size:.7rem; }
+  .tabs span { flex:1; text-align:center; padding:6px 0; border:1px solid var(--line); border-radius:6px; color:var(--mute); }
+  .tabs span.new { color:var(--ok); border-color:var(--ok); font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; } td { padding:6px; border-top:1px solid var(--line); vertical-align:top; }
+  td:first-child { font-weight:600; width:30%; }
+  .tag { font-size:.75rem; padding:1px 7px; border-radius:99px; border:1px solid currentColor; white-space:nowrap; }
+  .reuse { color:var(--ok); } .untouched { color:var(--mute); } .newt { color:var(--ok); }
+  .choice { border-left:4px solid var(--you); background:var(--you-bg); }
+  .choice h3 { margin:0 0 6px; font-size:1rem; }
+  .opt { display:block; padding:6px 0; } .opt b { margin-right:6px; }
+  .sug { font-size:.75rem; color:var(--you); border:1px solid var(--you); border-radius:99px; padding:0 6px; margin-left:4px; white-space:nowrap; }
+  svg { width:100%; height:auto; display:block; margin:6px 0; }
+  svg text { fill:var(--ink); font:12px system-ui, sans-serif; } svg .m { fill:var(--mute); }
+  svg .box { fill:var(--card); stroke:var(--line); } svg .hi { fill:var(--card); stroke:var(--ok); stroke-width:2; }
+  .next { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:2px solid var(--you); padding:10px 16px; }
+  .next div { max-width:720px; margin:0 auto; } .next code { background:var(--you-bg); padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Design for approval · nothing built yet</p>
+  <h1>Today: one plain to-do list</h1>
+  <p data-basic="summary">A new <b>Today</b> tab holds one numbered list for today. You type a task, press Enter, and tick the box when it is done. There is nothing to set up. Bringing in tasks from your projects is one optional button.</p>
+  <div class="key"><span><span class="sw" style="background:var(--you)"></span>You decide</span><span><span class="sw" style="background:var(--ok)"></span>New in this change</span><span><span class="sw" style="background:var(--proj)"></span>Came from a project</span></div>
+
+  <h2>Try it</h2>
+  <p>This is a working mock. Type a task and press Enter, tick a box, or tap <b>Bring in from projects</b>.</p>
+  <div class="phone" aria-label="Mock of the Today tab">
+    <h3>Today <small id="date"></small></h3>
+    <form class="add" id="add"><input id="txt" placeholder="Add a task for today…" aria-label="Add a task for today" autocomplete="off"><button>Add</button></form>
+    <ul class="today" id="list"></ul>
+    <button class="bring" id="bring" type="button">＋ Bring in from projects</button>
+    <div class="sheet" id="sheet" hidden>
+      <p>Tasks due today come first. Tap one to add it.</p>
+      <div id="pool"></div>
+    </div>
+    <div class="tabs" aria-hidden="true"><span class="new">☑ Today</span><span>📥</span><span>🧹</span><span>📁</span><span>🗺</span><span>◎</span><span>✓</span></div>
+  </div>
+
+  <h2>What already exists, and what this touches</h2>
+  <div class="card" data-basic="exists">
+    <table>
+      <tr><td>Tab bar</td><td><span class="tag reuse">reused</span> Today becomes a seventh tab, drawn by the same code as the other six.</td></tr>
+      <tr><td>Project tasks</td><td><span class="tag reuse">reused</span> The import sheet reads them and puts "due today" first, using the existing order rule in <code>app/js/pick-order.js</code>. Nothing is copied.</td></tr>
+      <tr><td>Today list</td><td><span class="tag newt">new</span> Typed tasks live in their own small list on this device, so they never need a project, a label or a GitHub issue.</td></tr>
+      <tr><td>+ Jot</td><td><span class="tag untouched">untouched</span> Jot stays the place for stray thoughts you sort later. Today is only for things you mean to do today.</td></tr>
+      <tr><td>Focus, Sort, Roadmap</td><td><span class="tag untouched">untouched</span> They work as they do now. A typed Today task never appears in them.</td></tr>
+    </table>
+  </div>
+
+  <h2>Four choices for you</h2>
+  <div class="card choice" data-basic="suggested">
+    <h3>1. Where does the Today tab sit?</h3>
+    <svg viewBox="0 0 340 92" role="img" aria-label="Option A puts Today first; option B puts it last">
+      <text x="0" y="14">A</text>
+      <rect class="hi" x="16" y="2" width="60" height="20" rx="4"/><text x="22" y="16">☑ Today</text>
+      <g class="m"><rect class="box" x="80" y="2" width="36" height="20" rx="4"/><rect class="box" x="120" y="2" width="36" height="20" rx="4"/><rect class="box" x="160" y="2" width="36" height="20" rx="4"/><rect class="box" x="200" y="2" width="36" height="20" rx="4"/></g>
+      <text class="m" x="16" y="38">the app opens on Today</text>
+      <text x="0" y="66">B</text>
+      <g><rect class="box" x="16" y="54" width="36" height="20" rx="4"/><rect class="box" x="56" y="54" width="36" height="20" rx="4"/><rect class="box" x="96" y="54" width="36" height="20" rx="4"/><rect class="box" x="136" y="54" width="36" height="20" rx="4"/></g>
+      <rect class="hi" x="176" y="54" width="60" height="20" rx="4"/><text x="182" y="68">☑ Today</text>
+      <text class="m" x="16" y="90">the app still opens on Focus</text>
+    </svg>
+    <span class="opt"><b>A</b>First tab, and the app opens on it<span class="sug">my suggestion</span>. Open the app and your day is already there.</span>
+    <span class="opt"><b>B</b>Last tab; the app still opens on Focus. This keeps "one task at a time" as the front door.</span>
+  </div>
+  <div class="card choice">
+    <h3>2. You tick a task you brought in from a project</h3>
+    <svg viewBox="0 0 340 50" role="img" aria-label="One tick on Today can also finish the task in its project">
+      <rect class="hi" x="0" y="10" width="100" height="28" rx="6"/><text x="10" y="29">☑ Today</text>
+      <text x="108" y="29">→</text>
+      <rect class="box" x="124" y="10" width="100" height="28" rx="6"/><text x="132" y="29">A: project ✓</text>
+      <rect class="box" x="232" y="10" width="106" height="28" rx="6"/><text x="240" y="29">B: still open</text>
+    </svg>
+    <span class="opt"><b>A</b>It is also marked done in its project, and its GitHub issue closes if one is linked<span class="sug">my suggestion</span>. One tick finishes it everywhere.</span>
+    <span class="opt"><b>B</b>It is only ticked on Today. The project task stays open until you finish it there.</span>
+  </div>
+  <div class="card choice">
+    <h3>3. Unticked tasks at midnight</h3>
+    <svg viewBox="0 0 340 78" role="img" aria-label="Option A carries unticked tasks to tomorrow; option B starts empty">
+      <rect class="box" x="0" y="4" width="100" height="70" rx="6"/><text x="8" y="22">Monday</text><text x="8" y="44">☑ Buy milk</text><text x="8" y="64">☐ Call dentist</text>
+      <text x="106" y="44">→</text>
+      <rect class="hi" x="122" y="4" width="104" height="70" rx="6"/><text x="130" y="22">A: Tuesday</text><text x="130" y="44">☐ Call dentist</text>
+      <rect class="box" x="234" y="4" width="104" height="70" rx="6"/><text x="242" y="22">B: Tuesday</text><text class="m" x="242" y="44">(empty)</text>
+    </svg>
+    <span class="opt"><b>A</b>They carry over to tomorrow, at the top, in the same order<span class="sug">my suggestion</span>. Nothing is lost, and ticked tasks drop off.</span>
+    <span class="opt"><b>B</b>Every day starts empty. It is a clean slate, but a forgotten task disappears.</span>
+  </div>
+  <div class="card choice">
+    <h3>4. Where does a ticked task go?</h3>
+    <span class="opt"><b>A</b>It stays where it is, crossed out<span class="sug">my suggestion</span>. The list never jumps under your finger, and you can see what you finished.</span>
+    <span class="opt"><b>B</b>It sinks to the bottom, so the next open task is always at the top.</span>
+  </div>
+  <p>Left out on purpose: times, priorities, labels, reminders and reordering. If you want reordering, say so; it is the one I would add first.</p>
+
+  <h2>What happens after you approve</h2>
+  <ol data-basic="steps">
+    <li>I build the Today tab and its list, with tests.</li>
+    <li>I build the "Bring in from projects" sheet.</li>
+    <li>I hand it over with a checking page that shows phone and computer screenshots.</li>
+  </ol>
+  <div class="card" data-basic="checklist">
+    <b>Your part</b>
+    <label class="opt"><input type="checkbox"> Try the mock above.</label>
+    <label class="opt"><input type="checkbox"> Pick A or B for each of the four choices.</label>
+    <label class="opt"><input type="checkbox"> Type your approval in the chat.</label>
+  </div>
+</main>
+<div class="next" data-basic="next"><div><b>Next:</b> type <code>Today approved 1A 2A 3A 4A</code> (swap any letter), or say what to change.</div></div>
+<script>
+  const d = new Date(); document.getElementById('date').textContent = d.toLocaleDateString(undefined, { weekday:'long', day:'numeric', month:'short' });
+  const items = [{ t:'Reply to Sam', done:false }, { t:'Fix save bug', done:true, p:'Focus Deck' }, { t:'Buy milk', done:false }];
+  const pool = [{ t:'Learn lines, scene 3', p:'Audition', due:true }, { t:'Export sprites', p:'Game jam' }, { t:'Write release notes', p:'Focus Deck' }];
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  function draw() {
+    document.getElementById('list').innerHTML = items.map((it, i) => '<li class="' + (it.done ? 'done' : '') + '"><span class="num">' + (i + 1) + '.</span><input type="checkbox" data-i="' + i + '"' + (it.done ? ' checked' : '') + ' aria-label="' + esc(it.t) + '"><span class="t">' + esc(it.t) + '</span>' + (it.p ? '<span class="chip">' + esc(it.p) + '</span>' : '') + '</li>').join('');
+    document.getElementById('pool').innerHTML = pool.length ? pool.map((it, i) => '<button type="button" data-p="' + i + '"><span>' + esc(it.t) + (it.due ? ' · due today' : '') + '</span><span class="chip">' + esc(it.p) + '</span></button>').join('') : '<p>Everything is already on Today.</p>';
+  }
+  document.getElementById('add').onsubmit = (e) => { e.preventDefault(); const v = document.getElementById('txt').value.trim(); if (v) { items.push({ t:v, done:false }); document.getElementById('txt').value = ''; draw(); } };
+  document.getElementById('list').onchange = (e) => { const i = e.target.dataset.i; if (i != null) { items[i].done = e.target.checked; draw(); } };
+  document.getElementById('bring').onclick = () => { const s = document.getElementById('sheet'); s.hidden = !s.hidden; };
+  document.getElementById('pool').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const [it] = pool.splice(+b.dataset.p, 1); items.push({ t:it.t, done:false, p:it.p }); draw(); };
+  draw();
+</script>
+</body>
+</html>
