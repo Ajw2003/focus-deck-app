@@ -59,6 +59,7 @@ async function open(face, scheme, { sw = false, url = BASE } = {}) {
 const fam = (page, sel) => page.$eval(sel, (e) => getComputedStyle(e).fontFamily);
 const size = (page, sel) => page.$eval(sel, (e) => parseFloat(getComputedStyle(e).fontSize));
 async function draw(page) {
+  await page.click('[data-action="set-screen"][data-screen="focus"]'); // the app opens on Today
   await page.waitForSelector('.focus-active'); // #283: Focus opens on a task by itself
   await page.waitForTimeout(300);
 }
@@ -99,7 +100,7 @@ for (const scheme of ['dark', 'light']) {
     // stored and applied after reload (no flash: attribute is set by the head script before CSS paints)
     const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')).noteFace.face);
     // A drawn task stays in focus across a reload, so the page may come back on the note, not the wallets.
-    await page.reload(); await page.waitForSelector('.cab, .focus-active');
+    await page.reload(); await page.click('[data-action="set-screen"][data-screen="focus"]'); await page.waitForSelector('.cab, .focus-active');
     console.log(`INFO ${tag} after reload showing: ${(await page.$('.focus-active')) ? 'the drawn task' : 'the wallets'}`);
     check(`${tag} stored (${stored}) and applied after reload`, stored === face && (await page.evaluate(() => document.documentElement.dataset.noteFace)) === face);
     await ctx.close();
@@ -143,6 +144,7 @@ const CACHE_VERSION = readFileSync(join(ROOT, 'app/service-worker.js'), 'utf8').
 // OpenDyslexic OFFLINE: let the service worker install, go offline, reload, the font comes from cache.
 {
   const { ctx, page } = await open('dyslexic', 'dark', { sw: true });
+  await page.click('[data-action="set-screen"][data-screen="focus"]');
   await page.waitForSelector('.focus-active'); // #283
   const swState = await page.evaluate(async () => { const r = await navigator.serviceWorker.ready; return r.active && r.active.state; });
   check('service worker installed and active', swState === 'activated' || swState === 'activating', swState);

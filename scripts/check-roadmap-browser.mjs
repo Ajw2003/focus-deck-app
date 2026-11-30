@@ -169,7 +169,7 @@ for (const [w, h] of [[390, 844], [360, 780], [1440, 900]]) {
   await page.click('.sort-drawer [data-action="rm-drawer"][data-drawer="move"]');
   await page.click('.sort-drawer [data-action="rm-move-to"][data-ms="mg2"]');
   check((await task('s1')).milestoneId === 'mg2', tag + 'Other milestone moves the task to Areas');
-  await page.reload(); await page.waitForSelector('.rm-main');
+  await page.reload(); await page.click('[data-action="set-screen"][data-screen="roadmap"]'); await page.waitForSelector('.rm-main');
   check((await task('s1')).milestoneId === 'mg2' && (await page.textContent('.vs-tape')).includes('Focus Deck'), tag + 'a reload keeps the move and the view');
 
   // milestones between sections, section reorder (All milestones)
@@ -250,7 +250,7 @@ for (const [w, h] of [[390, 844], [360, 780], [1440, 900]]) {
   await noScroll('projects after new project'); await shot('all-with-new');
 
   // everything persists
-  await page.reload(); await page.waitForSelector('.pj');
+  await page.reload(); await page.click('[data-action="set-screen"][data-screen="projects"]'); await page.waitForSelector('.pj');
   check((await fileKeys(page, 'projects-tab')).length === 5, tag + 'after a reload: five cards');
   await chooseFile(page, 'projects-tab', 'p0'); await page.waitForSelector('.rm-main');
   await page.click('.rm-all');

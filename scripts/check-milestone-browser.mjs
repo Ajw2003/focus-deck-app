@@ -127,7 +127,7 @@ for (const [w, h] of [[360, 780], [390, 844], [1440, 900]]) {
   const p1 = await st();
   const total = p1.milestones.reduce((a, m) => a + m.weight, 0) + p1.unplannedWeight;
   check(total === 100 && p1.milestones.find((m) => m.id === 'a').weight === 40 && p1.milestones.every((m) => m.updatedAt > 1), tag + 'stored shares add up to 100 and are stamped', JSON.stringify(p1.milestones.map((m) => m.weight)) + ' +' + p1.unplannedWeight);
-  await page.reload(); await page.waitForSelector('.rm-main');
+  await page.reload(); await page.click('[data-action="set-screen"][data-screen="roadmap"]'); await page.waitForSelector('.rm-main');
   check((await ruler()) === '33% done', tag + 'after a reload the same', await ruler());
   await openIt(); check((await slider()) === 40, tag + 'reopened: 40%'); await next(); await page.click('.dk-choice[data-value="checklist"]');
   check((await page.$$('.rm-item')).length === 3 && (await page.$$('.rm-tick:checked')).length === 1, tag + 'reopened: the checklist and its tick'); for (let i = 0; i < 3; i++) await page.keyboard.press('Escape'); // checklist, step 2, step 1

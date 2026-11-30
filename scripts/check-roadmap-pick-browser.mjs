@@ -24,6 +24,7 @@ try {
     localStorage.setItem('focusdeck-last-project', 'p3');
   }, JSON.stringify(seed));
   await page.goto('http://127.0.0.1:' + PORT + '/app/');
+  await page.click('[data-action="set-screen"][data-screen="roadmap"]');
   await page.waitForTimeout(600);
   const roadmapTape = (await page.textContent('.vs-pick-name')).trim();
   await page.locator('[data-screen="focus"]:visible').first().click();

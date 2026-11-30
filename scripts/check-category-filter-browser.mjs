@@ -53,6 +53,7 @@ async function open(storage = {}, path = '') {
   page.on('pageerror', (e) => check('no page error: ' + e.message, false));
   await page.addInitScript((entries) => { for (const [k, v] of entries) if (localStorage.getItem(k) === null) localStorage.setItem(k, v); }, Object.entries({ 'focusdeck-onboarding': 'done', 'focusdeck-screen': 'sort', [STATE_KEY]: JSON.stringify(seed), ...storage }));
   await page.goto(BASE + path);
+  if (!path) await page.click('[data-action="set-screen"][data-screen="sort"]'); // the app opens on Today
   await page.waitForTimeout(400);
   return { ctx, page };
 }
@@ -135,6 +136,7 @@ const kinds = ['kind:reminder', 'kind:build', 'kind:fix'];
   const stored = JSON.parse(await page.evaluate((k) => localStorage.getItem(k), STATE_KEY)).categoryFilter;
   check('Settings: turning it off is stored with a stamp', stored.on === false && stored.updatedAt > 0, JSON.stringify(stored));
   await page.goto(BASE);
+  await page.click('[data-action="set-screen"][data-screen="sort"]');
   await startSort(page);
   await chooseFolder(page, 'pHome');
   await toLabels(page);

@@ -47,6 +47,7 @@ for (const phone of [true, false]) {
     localStorage.setItem('focusdeck-state-v1', JSON.stringify(s));
   }, seed);
   await page.goto(BASE);
+  await page.click('[data-action="set-screen"][data-screen="roadmap"]');
   await page.waitForSelector('.rm-main');
   const stateTask = async (id) => (await page.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')))).projects[0].tasks.find((x) => x.id === id);
   const click = async (sel) => { await page.click(sel); await page.waitForTimeout(250); };
@@ -76,6 +77,7 @@ for (const phone of [true, false]) {
   check(await where('next'), tag + 'Doing > Up next (Task details menu): task is in the Up next tab');
   await shot('board-next');
   await page.reload();
+  await page.click('[data-action="set-screen"][data-screen="roadmap"]');
   await page.waitForSelector('.rm-main');
   // the Review tab (#271) shows what waits: r1 from the seed, on the clipboard
   await page.click('[data-action="set-screen"][data-screen="review"]');

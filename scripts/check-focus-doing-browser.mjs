@@ -44,6 +44,7 @@ for (const [tag, vp] of [['1440', { width: 1440, height: 900 }], ['390', { width
     localStorage.setItem('focusdeck-state-v1', JSON.stringify(s));
   }, seed);
   await page.goto(BASE);
+  await page.click('[data-action="set-screen"][data-screen="focus"]');
   await page.waitForSelector('.focus-active');
   check(await page.locator('[data-action="focus-doing"]').count() === 0, tag + ': the note itself has no Start it, only the drawer does');
   await page.click('[data-action="focus-menu"]');
