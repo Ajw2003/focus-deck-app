@@ -301,7 +301,7 @@ export function renderApp(st) {
     ui.view = normalizeView(loadWideView(), st);
   }
   st._ui = ui;
-  const sw = renderViewSwitch(st, ui.view, ui.viewOpen, ui.screen === 'roadmap');
+  const sw = ui.screen === 'today' ? '' : renderViewSwitch(st, ui.view, ui.viewOpen, ui.screen === 'roadmap'); // Today ignores the view
   const hasToken = !!getToken();
   // one activity at a time (#135): the rail, then only the chosen screen
   const rail = R.renderRail(ui.screen, R.unsortedQueue(st).length, reviewLists(st, null, Date.now()).waiting.length);
@@ -727,6 +727,8 @@ function onAppClick(e) {
     window.scrollTo(0, 0);
     return;
   }
+  if (action === 'today-bring') { ui.todayBring = !ui.todayBring; paint(); return; }
+  if (action === 'today-bring-task') { M.addTodayTask(el.getAttribute('data-id')); paint(); return; }
   if (action === 'view-step') { ui.viewOpen = el.getAttribute('data-step'); paint(); focusViewPop(); return; }
   if (action === 'view-open') { ui.viewOpen = ui.viewOpen ? false : 'menu'; paint(); focusViewPop(); return; }
   if (action === 'sync-drawer') { ui.syncOpen = !ui.syncOpen; paint(); return; }
@@ -1824,6 +1826,7 @@ function init() {
     // J opens the + Jot screen from anywhere on a wide screen (not while typing); Escape closes it (#263)
     if ((e.key === 'j' || e.key === 'J') && !typing && !ui.jotOpen && !e.ctrlKey && !e.metaKey && !e.altKey && isWideScreen()) { e.preventDefault(); openJot(); }
     else if (e.key === 'Escape' && ui.jotOpen) { e.preventDefault(); if (ui.jotPick) { keepJotDraft(); ui.jotPick = false; paintJot(); document.querySelector('.jot-where').focus(); } else closeJot(); }
+    else if (e.key === 'Escape' && ui.todayBring) { e.preventDefault(); ui.todayBring = false; paint(); }
     else if (e.key === 'Escape' && ui.focusMenu) { e.preventDefault(); ui.focusMenu = null; paint(); const b = document.querySelector('.focus-tag'); if (b) b.focus(); }
     else if (e.key === 'Escape' && ui.unsorted.menu) { e.preventDefault(); ui.unsorted.menu = false; paint(); const b = document.querySelector('.slip-more'); if (b) b.focus(); }
     else if (e.key === 'Escape' && ui.screen === 'roadmap' && !ui.boardSelected && (ui.rmDrawer || ui.rmScreen)) { e.preventDefault(); if (ui.rmDrawer) { ui.rmDrawer = null; paint(); } else { const b = document.querySelector('.pj .dk-back'); if (b) b.click(); } } // Escape is Back on a Roadmap screen (#268)

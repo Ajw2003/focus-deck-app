@@ -67,6 +67,29 @@ for (const size of Object.keys(SIZES)) for (const scheme of ['light', 'dark']) {
   check(`[${tag}] no sideways scroll`, await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   await ctx.close();
 
+  // Bring in from projects (#293): the sheet, due-today first, add, tick
+  const ctx3 = await browser.newContext({ viewport: SIZES[size], colorScheme: scheme, serviceWorkers: 'block' });
+  const p3 = await ctx3.newPage();
+  const sb = baseState(); const tdy = localDay(new Date());
+  sb.projects[0].tasks = [{ id: 'k1', title: 'no date', status: 'todo' }, { id: 'k2', title: 'due now', status: 'todo', deadline: tdy }, { id: 'k3', title: 'another', status: 'todo' }, { id: 'k4', title: 'finished one', status: 'done' }];
+  await seed(p3, sb);
+  await p3.goto(BASE + 'index.html'); await p3.waitForSelector('.screen-today');
+  check(`[${tag}] no view switch on Today`, !(await p3.$('.vs-tape')));
+  await p3.click('.td-bring'); await p3.waitForSelector('.td-offer');
+  const offered = await p3.$$eval('.td-offer .vs-name', (els) => els.map((e) => e.textContent));
+  check(`[${tag}] sheet: due-today first, done not listed`, offered[0] === 'due now' && offered.length === 3 && !offered.includes('finished one'), offered.join());
+  check(`[${tag}] sheet: due-today note`, (await p3.$eval('.td-offer .td-due', (e) => e.textContent)) === 'due today');
+  await p3.screenshot({ path: OUT + `built-bring-${size}-${scheme}.png` });
+  await p3.click('.td-offer'); await p3.waitForTimeout(150);
+  check(`[${tag}] picked task is on the list with its chip, no longer offered`, (await titles(p3)).join() === 'due now' && (await p3.$$eval('.td-row .td-chip', (e) => e.map((x) => x.textContent))).join() === 'Home'
+    && (await p3.$$eval('.td-offer .vs-name', (els) => els.map((e) => e.textContent))).join() === 'no date,another');
+  await p3.keyboard.press('Escape');
+  check(`[${tag}] Escape closes the sheet`, !(await p3.$('.td-offer')));
+  await p3.click('.td-tick'); await p3.waitForTimeout(150);
+  check(`[${tag}] ticking marks the project task done`, await p3.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')).projects[0].tasks.find((t) => t.id === 'k2').status === 'done'));
+  check(`[${tag}] bring: no sideways scroll`, await p3.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await ctx3.close();
+
   // the midnight rule: yesterday's ticked row goes, the unticked one is first
   const ctx2 = await browser.newContext({ viewport: SIZES[size], colorScheme: scheme, serviceWorkers: 'block' });
   const p2 = await ctx2.newPage();

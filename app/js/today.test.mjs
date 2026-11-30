@@ -72,3 +72,11 @@ test('merge keeps both devices rows, newest edit wins, removal stays', () => {
   assert.deepStrictEqual(m.today.map((r) => r.id).sort(), ['r1', 'r2']);
   assert.strictEqual(m.today.find((r) => r.id === 'r1').done, true);
 });
+
+test('bringable skips done and already-on-Today tasks, due today first', async () => {
+  const { bringable } = await import('./today.js');
+  const t = (id, extra) => Object.assign({ id, title: id, status: 'todo' }, extra);
+  const st = { categories: [], projectCategories: [], today: [{ id: 'r', taskId: 'on', day: TODAY }],
+    projects: [{ id: 'p', name: 'P', tasks: [t('none'), t('due', { deadline: TODAY }), t('on'), t('fin', { status: 'done' })] }] };
+  assert.deepStrictEqual(bringable(st, TODAY).map((e) => e.t.id), ['due', 'none']);
+});

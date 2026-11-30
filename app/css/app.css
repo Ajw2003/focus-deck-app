@@ -1916,6 +1916,10 @@ a.dk-choice{text-decoration:none;}
 .td-n{width:1.5em; text-align:right; font:700 15px var(--font-ui); color:var(--dk-ink);}
 .td-tick{width:28px; height:28px; flex:none; margin:0; accent-color:var(--dk-green); cursor:pointer;}
 .td-title{flex:1; min-width:0; font:700 19px/1.25 var(--dk-hand); color:var(--dk-pen); overflow-wrap:anywhere;}
-.td-row.is-done .td-title{text-decoration:line-through; opacity:.6;}
+.td-row.is-done .td-title{text-decoration:line-through; text-decoration-thickness:2px; opacity:.6;}
+.td-bring{display:block; width:100%; margin-top:12px; min-height:48px; background:none; border:2px dashed var(--dk-rule); border-radius:4px; font:700 16px var(--font-ui); color:var(--dk-ink); cursor:pointer;}
+.td-offer{gap:8px; text-align:left;}
+.td-offer .td-chip{background:var(--dk-paper); max-width:35%;}
+.td-due{flex:none; font:700 12px var(--font-ui); text-transform:uppercase; color:var(--dk-red,#B3261E);}
 .td-chip{flex:none; max-width:40%; padding:2px 8px; border-left:4px solid var(--proj-color); font:600 13px var(--font-ui); color:var(--dk-ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .td-none{margin:12px 2px; font:700 20px var(--dk-hand); color:var(--dk-ink);}
