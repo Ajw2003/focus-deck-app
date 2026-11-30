@@ -49,7 +49,7 @@ for (const phone of [true, false]) {
   await page.goto(BASE);
   await page.click('[data-action="set-screen"][data-screen="roadmap"]');
   await page.waitForSelector('.rm-main');
-  const stateTask = async (id) => (await page.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')))).projects[0].tasks.find((x) => x.id === id);
+  const stateTask = async (id) => (await page.evaluate(() => window.focusDeckSaved())).projects[0].tasks.find((x) => x.id === id);
   const click = async (sel) => { await page.click(sel); await page.waitForTimeout(250); };
   // a task is in a folder tab when that tab lists it
   const tab = (k) => phone ? click('.rm-tab[data-col="' + k + '"]') : null; // a computer shows all four lists at once (#284)

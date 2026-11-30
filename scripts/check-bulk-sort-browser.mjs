@@ -20,7 +20,6 @@ const OUT = join(ROOT, 'docs/generated/bulk-sort/');
 mkdirSync(OUT, { recursive: true });
 const BASE = 'http://127.0.0.1:8131/app/';
 const STATE_KEY = 'focusdeck-state-v1';
-const BACKUPS_KEY = 'focusdeck-state-backups';
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const server = createServer((req, res) => {
@@ -54,7 +53,7 @@ const seed = () => ({
 const results = [];
 const check = (name, ok, extra = '') => { results.push(ok); console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  [' + extra + ']' : '')); };
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, args: ['--no-sandbox'] });
-const stored = (page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STATE_KEY);
+const stored = (page) => page.evaluate((key) => window.focusDeckSaved(), STATE_KEY);
 const all = (st) => st.projects.flatMap((p) => p.tasks.map((t) => ({ ...t, projectId: p.id })));
 
 for (const [label, width] of [['phone', 420], ['wide', 1440]]) {
@@ -120,7 +119,7 @@ for (const [label, width] of [['phone', 420], ['wide', 1440]]) {
   await page.waitForTimeout(300);
 
   let st = await stored(page);
-  const backups = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) || '[]'), BACKUPS_KEY);
+  const backups = await page.evaluate(() => window.focusDeckBackups());
   const copy = backups.find((b) => b.reason === 'before sorting many at once');
   check(`${tag} a backup copy of the data as it was is saved first`, !!copy && JSON.parse(copy.raw).inbox.length === 3 && JSON.stringify(JSON.parse(copy.raw).inbox) === JSON.stringify(JSON.parse(before).inbox));
   const errand = st.categories.find((c) => c.name === 'Errand');

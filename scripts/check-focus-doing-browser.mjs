@@ -58,7 +58,7 @@ for (const [tag, vp] of [['1440', { width: 1440, height: 900 }], ['390', { width
   await page.click('.sort-drawer .vs-x');
   check((await page.locator('.focus-title').innerText()).includes('Mop the kitchen'), tag + ': task still in focus');
   check((await page.locator('.toast').allInnerTexts()).join(' ').includes('Moved to In progress'), tag + ': toast shown');
-  const order = await page.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')).projects[0].tasks.filter((x) => x.status === 'doing').sort((a, b) => a.sortOrder - b.sortOrder).map((x) => x.id));
+  const order = await page.evaluate(() => window.focusDeckSaved().projects[0].tasks.filter((x) => x.status === 'doing').sort((a, b) => a.sortOrder - b.sortOrder).map((x) => x.id));
   check(order.join() === 'd1,n2', tag + ': lands at end of In progress (' + order + ')');
   await page.screenshot({ path: OUT + 'focus-doing-' + tag + '-marked.png' });
   await page.click('[data-screen="projects"]:visible');

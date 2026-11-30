@@ -65,7 +65,7 @@ async function open(mode, scheme) {
   await page.waitForTimeout(300);
   return { ctx, page };
 }
-const stored = (page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STATE_KEY);
+const stored = (page) => page.evaluate((key) => window.focusDeckSaved(), STATE_KEY);
 const slipText = (page) => page.$eval('.jot-slip .slip-text', (e) => e.textContent);
 const trayCount = (page) => page.$eval('.tray-count', (e) => e.textContent.trim());
 const flagsOnSlip = (page) => page.$$eval('.slip-flags .slip-flag', (els) => els.map((e) => e.textContent));

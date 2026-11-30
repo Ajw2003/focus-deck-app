@@ -70,7 +70,7 @@ await page.goto(BASE);
 await page.waitForSelector('.rm-main');
 await page.waitForTimeout(400);
 
-const proj = async (id = 'p0') => (await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STATE_KEY)).projects.find((p) => p.id === id);
+const proj = async (id = 'p0') => (await page.evaluate((key) => window.focusDeckSaved(), STATE_KEY)).projects.find((p) => p.id === id);
 const task = async (id) => ((await proj()).tasks.find((x) => x.id === id) || {});
 const ms = async (id) => ((await proj()).milestones.find((m) => m.id === id) || {});
 const click = async (sel) => { await page.click(sel); await page.waitForTimeout(250); };

@@ -66,7 +66,7 @@ for (const phone of [true, false]) {
   const obj = (m) => page.click('.dk-obj[data-mark="' + m + '"]');
   const noScroll = async (n) => check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), tag + 'no sideways scroll ' + n);
   const pickArea = async (id) => { await page.click('.vs-tape'); await page.click('[data-action="view-step"][data-step="area"]'); await page.click('[data-action="view-pick"][data-id="' + id + '"]'); };
-  const doneIds = () => page.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')).projects.flatMap((p) => p.tasks).filter((x) => x.status === 'done').map((x) => x.id).sort().join());
+  const doneIds = () => page.evaluate(() => window.focusDeckSaved().projects.flatMap((p) => p.tasks).filter((x) => x.status === 'done').map((x) => x.id).sort().join());
   const openTidy = async () => { await page.click('.rail-item[data-go="tidy"]'); await page.waitForSelector('.org'); await page.click('.dk-btn[data-action="tidy-step"]'); };
   await openTidy();
   check((await page.textContent('.sort-q')) === 'Finished?' && await rows() === 'h1,w1', tag + 'Finished? lists the two review tasks', await rows());

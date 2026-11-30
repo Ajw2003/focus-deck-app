@@ -88,7 +88,7 @@ for (const size of Object.keys(SIZES)) for (const scheme of ['light', 'dark']) {
   await p3.keyboard.press('Escape');
   check(`[${tag}] Escape closes the sheet`, !(await p3.$('.td-offer')));
   await p3.click('.td-tick'); await p3.waitForTimeout(150);
-  check(`[${tag}] ticking marks the project task done`, await p3.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')).projects[0].tasks.find((t) => t.id === 'k2').status === 'done'));
+  check(`[${tag}] ticking marks the project task done`, await p3.evaluate(() => window.focusDeckSaved().projects[0].tasks.find((t) => t.id === 'k2').status === 'done'));
   check(`[${tag}] bring: no sideways scroll`, await p3.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   await ctx3.close();
 

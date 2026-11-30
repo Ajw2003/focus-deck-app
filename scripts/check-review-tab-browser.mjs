@@ -54,7 +54,7 @@ for (const phone of [true, false]) {
   await page.waitForSelector('.rail');
   const text = async (sel) => ((await page.textContent(sel)) || '').replace(/\s+/g, ' ').trim();
   const badge = () => page.$eval('[data-screen="review"] .rail-count', (b) => b.textContent).catch(() => '0');
-  const state = () => page.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')));
+  const state = () => page.evaluate(() => window.focusDeckSaved());
   const status = async (id) => (await state()).projects.flatMap((p) => p.tasks).find((x) => x.id === id).status;
   const titleNow = () => page.$eval('.rv-title', (e) => e.textContent).catch(() => '');
   const shot = (n) => page.screenshot({ path: OUT + 'review-' + (phone ? '390' : '1440') + '-' + n + '.png' });

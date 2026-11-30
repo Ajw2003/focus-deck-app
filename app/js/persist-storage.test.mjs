@@ -43,7 +43,7 @@ globalThis.localStorage = {
   removeItem: (k) => { store.delete(k); },
 };
 
-const { loadState } = await import('./state.js');
+const { loadState, decodeSave } = await import('./state.js');
 const { addProject } = await import('./mutations.js');
 
 const project = addProject('Ship the thing', null);
@@ -59,7 +59,7 @@ assert.notStrictEqual(
 );
 
 let parsed;
-assert.doesNotThrow(() => { parsed = JSON.parse(rawStored); }, 'localStorage value is not valid JSON after a mutation');
+assert.doesNotThrow(() => { parsed = JSON.parse(decodeSave(rawStored)); }, 'localStorage value is not valid JSON after a mutation');
 assert.ok(
   parsed.projects.some((p) => p.id === project.id),
   'the project just added is missing from what was actually persisted to localStorage'

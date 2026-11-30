@@ -100,7 +100,7 @@ for (const scheme of SCHEMES) {
     check(`${tag} no sideways page scroll`, (await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0);
     await page.screenshot({ path: OUT + `${scheme}-${face}.png` });
     // stored and applied after reload (no flash: attribute is set by the head script before CSS paints)
-    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')).noteFace.face);
+    const stored = await page.evaluate(() => window.focusDeckSaved().noteFace.face);
     // A drawn task stays in focus across a reload, so the page may come back on the note, not the wallets.
     await page.reload(); await page.click('[data-action="set-screen"][data-screen="focus"]'); await page.waitForSelector('.cab, .focus-active');
     console.log(`INFO ${tag} after reload showing: ${(await page.$('.focus-active')) ? 'the drawn task' : 'the wallets'}`);
@@ -133,7 +133,7 @@ for (const scheme of SCHEMES) {
   check(`[settings/${scheme}] default is Handwriting`, await page.$eval('input[value="hand"]', (i) => i.checked));
   await page.check('input[value="dyslexic"]');
   await page.waitForTimeout(200);
-  const st = await page.evaluate(() => ({ s: JSON.parse(localStorage.getItem('focusdeck-state-v1')).noteFace, a: document.documentElement.dataset.noteFace }));
+  const st = await page.evaluate(() => ({ s: window.focusDeckSaved().noteFace, a: document.documentElement.dataset.noteFace }));
   check(`[settings/${scheme}] choosing OpenDyslexic stores and applies it`, st.s.face === 'dyslexic' && st.s.updatedAt > 1 && st.a === 'dyslexic', JSON.stringify(st));
   await page.screenshot({ path: OUT + `${scheme}-settings.png`, fullPage: true });
   await page.reload(); await page.click('[aria-controls="fold-note-face"]'); await page.waitForSelector('.note-face-sample', { state: 'visible' });

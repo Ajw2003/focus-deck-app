@@ -50,7 +50,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, ar
 const SIZES = { phone: { width: 390, height: 844 }, desktop: { width: 1440, height: 900 } };
 const ROW = '.add-row[data-project="pHome"]';
 const TITLE = ROW + ' input[name="title"]';
-const homeTasks = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)).projects.find((p) => p.id === 'pHome').tasks, STATE_KEY);
+const homeTasks = (page) => page.evaluate((k) => window.focusDeckSaved().projects.find((p) => p.id === 'pHome').tasks, STATE_KEY);
 
 for (const size of ['phone', 'desktop']) {
   for (const scheme of ['light', 'dark']) {
@@ -125,7 +125,7 @@ for (const size of ['phone', 'desktop']) {
     await other.press(FIELD, 'Enter');
     await other.waitForTimeout(300);
     await page.bringToFront();
-    await page.waitForFunction((k) => JSON.parse(localStorage.getItem(k)).projects[0].tasks.some((t) => t.title === 'From the other tab'), STATE_KEY, { timeout: 4000 }).catch(() => {});
+    await page.waitForFunction((k) => window.focusDeckSaved().projects[0].tasks.some((t) => t.title === 'From the other tab'), STATE_KEY, { timeout: 4000 }).catch(() => {});
     await page.waitForTimeout(400);
     check(`${tag} the half-typed title survived the repaint`, (await page.inputValue(FIELD)) === 'Half-typed thought');
     await page.click('[data-action="rm-back"]');
@@ -147,7 +147,7 @@ for (const size of ['phone', 'desktop']) {
     await page.keyboard.type('Print the reading list');
     await page.keyboard.press('Enter');
     await page.waitForTimeout(200);
-    const school = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).projects.find((p) => p.id === 'pSchool').tasks, STATE_KEY);
+    const school = await page.evaluate((k) => window.focusDeckSaved().projects.find((p) => p.id === 'pSchool').tasks, STATE_KEY);
     check(`${tag} Enter on the Roadmap adds to School's Up next`, school.some((t) => t.title === 'Print the reading list' && t.status === 'next'));
     check(`${tag} the new task shows on the Roadmap`, (await page.textContent('.rm-project')).includes('Print the reading list'));
     await page.click(NEWTASK);
@@ -161,7 +161,7 @@ for (const size of ['phone', 'desktop']) {
     // The + Jot screen and its destination card (#242 stamp, #263 screen)
     const JOT = '#jot-input', WHERE = '.jot-where';
     const dest = () => page.textContent(WHERE);
-    const stored = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), STATE_KEY);
+    const stored = () => page.evaluate((k) => window.focusDeckSaved(), STATE_KEY);
     const closed = async () => !(await page.$('.jot-screen'));
     await page.click('#jot-open');
     check(`${tag} Roadmap with School chosen: + Jot opens its screen, destination reads School`, !!(await page.$('.jot-screen')) && (await dest()).includes('School'));

@@ -73,7 +73,7 @@ async function open(size, scheme, storage = {}, path = 'settings.html') {
 // Rows are folded (#203): open the row holding a control before clicking it; opening one closes the others.
 const openRow = async (page, sel) => { const row = page.locator('.set', { has: page.locator(sel) }); if (!(await row.evaluate((e) => e.classList.contains('open')))) await row.locator('.set-head').click(); };
 const items = (page) => page.$$eval('#checklist-items li', (els) => els.map((e) => ({ id: e.dataset.item, done: e.classList.contains('is-done'), href: (e.querySelector('a') || {}).getAttribute ? e.querySelector('a').getAttribute('href') : null })));
-const stored = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), STATE_KEY);
+const stored = (page) => page.evaluate((k) => window.focusDeckSaved(), STATE_KEY);
 
 // 1. A fresh device: groups, and a checklist with nothing done
 for (const size of ['phone', 'desktop']) for (const scheme of ['dark', 'light']) {

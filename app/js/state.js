@@ -35,7 +35,7 @@ const MAX_BACKUPS = 5;
 // JSON, which is how every save before 2026-11-30 (and every test seed) is stored.
 const COMPRESSED = 'lz1:';
 const encodeSave = (text) => COMPRESSED + LZString.compressToUTF16(text);
-function decodeSave(raw) {
+export function decodeSave(raw) {
   if (typeof raw !== 'string' || !raw.startsWith(COMPRESSED)) return raw;
   return LZString.decompressFromUTF16(raw.slice(COMPRESSED.length)) || raw; // undecodable stays as-is, so it is reported and backed up
 }
@@ -379,7 +379,10 @@ lastSaveId = state.saveId || null;
 lastSaved = snapshot(state);
 
 // Browser checks run in the page and can't import this module; this hands them the decoded save.
-if (typeof window !== 'undefined') window.focusDeckSaved = () => parseSaved(readRaw(STORAGE_KEY));
+if (typeof window !== 'undefined') {
+  window.focusDeckSaved = () => parseSaved(readRaw(STORAGE_KEY));
+  window.focusDeckBackups = async () => (await readBackups()).map((b) => ({ ...b, raw: decodeSave(b.raw) }));
+}
 
 // Replaces the in-memory singleton with what's in storage (keeping runtime "_" fields) and tells
 // the page to repaint. Used when another tab saved, or this page came back from the bfcache.

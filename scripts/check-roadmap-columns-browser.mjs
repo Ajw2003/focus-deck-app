@@ -66,7 +66,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     const g = await (await page.$('.rm-task[data-task-id="next1"] .rm-grip')).boundingBox(), r = await (await page.$('.rm-lane[data-status="doing"] .rm-lane-h')).boundingBox();
     await page.mouse.move(g.x + g.width / 2, g.y + g.height / 2); await page.mouse.down();
     await page.mouse.move(g.x + 12, g.y + 12, { steps: 4 }); await page.mouse.move(r.x + 40, r.y + r.height / 2, { steps: 10 }); await page.mouse.up();
-    const t = await page.evaluate(() => JSON.parse(localStorage.getItem('focusdeck-state-v1')).projects[0].tasks.find((x) => x.id === 'next1').status);
+    const t = await page.evaluate(() => window.focusDeckSaved().projects[0].tasks.find((x) => x.id === 'next1').status);
     check(t === 'doing', tag + 'dragging the second Up next task onto Doing saves status doing', t);
   } else {
     check(await vis('.rm-tabs'), tag + 'the tab strip is visible');

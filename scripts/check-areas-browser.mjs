@@ -41,7 +41,7 @@ const existing = {
   categories: [{ id: 'c_chore', name: 'Chore', color: '#3E8E5E' }, { id: 'c_bug', name: 'Bug', color: '#B3402F' }, { id: 'c_asap', name: 'Asap', color: '#C2731E' }, { id: 'c_wip', name: 'wip', color: '#888888' }],
   projectCategories: [{ id: 'pcat_work', name: 'Work', color: '#4D6FB8' }, { id: 'pcat_personal', name: 'Personal', color: '#3E8E5E' }, { id: 'pcat_learning', name: 'Learning', color: '#C2731E' }],
 };
-const stored = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), STATE_KEY);
+const stored = (page) => page.evaluate((k) => window.focusDeckSaved(), STATE_KEY);
 const openRow = async (page, sel) => { const row = page.locator('.set', { has: page.locator(sel) }); if (!(await row.evaluate((e) => e.classList.contains('open')))) await row.locator('.set-head').click(); };
 async function session(size, storage) {
   const ctx = await browser.newContext({ viewport: size === 'phone' ? { width: 390, height: 844 } : { width: 1440, height: 900 }, serviceWorkers: 'block' });
