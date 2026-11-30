@@ -8,6 +8,10 @@ Proposal page: `docs/plans/today-list.html` (a working phone mock, checked in Ch
 Waiting on Eden's four answers: where the tab sits, whether ticking an imported task finishes it in its project,
 what happens to unticked tasks at midnight, and where a ticked task goes. No app code has changed.
 
+Approved the same day: "Design approved: Today 1A 2A 3A 4A". Issues #290 (parent) and #291 to #293 (steps) are open;
+`docs/4-systems/today-list.md` says what the build must do. The build plan page `docs/plans/today-list-build.html` is
+waiting on Eden's approval. No app code has changed.
+
 # Today — 2026-11-15
 
 ## Design audit of phone and computer (design only, nothing built)
