@@ -23,6 +23,10 @@ updated to click to their tab. An autosave commits screenshots the checks regene
 once the helper finishes. Done: the helper's chained waits broke the one-minute rule, so it was stopped and the checks
 were run here in one-minute segments. All 32 browser checks pass (check-roadmap now expects seven tabs; check-note-faces
 runs one colour scheme per run with SCHEME), 337 unit tests pass, and 285 regenerated screenshots were put back.
+Bring in from projects now puts due-today and overdue tasks before in-progress and review ones, as the design said. The
+test copy (sample data, one button) is published; QA page `docs/plans/today-list-qa.html`; #290 to #293 say `needs review`.
+Eden asked how unfinished tasks are handled (they carry to the top of the next day) and for a way to remove a task:
+proposal `docs/plans/today-remove.html` (× per row, off Today only, Undo for 5 seconds), waiting on approval.
 
 # Today — 2026-11-15
 
