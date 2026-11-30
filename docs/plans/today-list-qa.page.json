@@ -8,7 +8,7 @@
   "key": [["Checked by me", ""], ["Your test", "you"]],
   "items": [
    ["flask", "Checked", "Tests and browser checks", "",
-    "338 unit tests pass. The Today browser check passes 81 of 81 on phone and computer, in light and dark, including the centred sheet. Every other browser check in the app passes.",
+    "338 unit tests pass. The Today browser check passes 80 of 80 on phone and computer, in light and dark, including the centred sheet. Every other browser check in the app passes.",
     "Nothing from you.",
     {"src": "docs/generated/today-list/built-desk-light.png", "alt": "The Today tab on a computer: first in the tab column, a numbered list on the clipboard", "caption": "Today on a computer, as built."}],
    ["hand", "Step 1", "Open the test copy", "you",
