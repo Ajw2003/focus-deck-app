@@ -235,6 +235,21 @@ export function serializeState(st) {
 
 function newSaveId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 
+// The live save outranks the backups: when storage is full, drop backups oldest-first until the
+// live copy fits. Only a quota error that survives an empty backup list reaches the caller.
+function writeLiveSave(text) {
+  for (;;) {
+    try { localStorage.setItem(STORAGE_KEY, text); return; } catch (e) {
+      const backups = readBackups();
+      if (e?.name !== 'QuotaExceededError' || !backups.length) throw e;
+      backups.pop();
+      console.warn('Storage full: dropped the oldest Focus Deck backup to make room for the live save.');
+      if (backups.length) localStorage.setItem(BACKUPS_KEY, JSON.stringify(backups));
+      else localStorage.removeItem(BACKUPS_KEY);
+    }
+  }
+}
+
 // Returns true when the write landed. `opts.allowGistDisconnect` is only for disconnectGist().
 export function saveStateLocal(st, opts = {}) {
   if (!st || typeof st !== 'object' || !Array.isArray(st.projects)) {
@@ -262,7 +277,7 @@ export function saveStateLocal(st, opts = {}) {
 
   st.saveId = newSaveId();
   try {
-    localStorage.setItem(STORAGE_KEY, serializeState(st));
+    writeLiveSave(serializeState(st));
     lastSaveId = st.saveId;
     lastSaved = snapshot(st);
     if (st.gistId) localStorage.setItem(GIST_ID_KEY, st.gistId);
