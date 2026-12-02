@@ -1,6 +1,12 @@
 // Landing page behaviour: install button and per-device instructions.
 // Background: docs/4-systems/pwa-shell.md#the-root-page
 (function () {
+  // The Lemon Squeezy checkout link for Pro. Empty until the store exists; Buy then says the shop opens soon.
+  const CHECKOUT_URL = '';
+  const buy = document.getElementById('buy-btn');
+  if (buy && CHECKOUT_URL) buy.href = CHECKOUT_URL;
+  else if (buy) buy.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('buy-note').textContent = 'The shop opens soon. Everything in Free works now, so start there.'; });
+
   const btn = document.getElementById('install-btn');
   const note = document.getElementById('install-note');
   const tabs = Array.from(document.querySelectorAll('#install-tabs [role=tab]'));

@@ -22,7 +22,7 @@
     <p class="muted small" id="plan-status"></p>
     <div id="plan-buy">
       <p class="muted small">Free includes Today, Sort and Focus, for as long as you like. Pro is one payment, yours to keep, on all your devices. It adds Organize, Projects, Roadmap, Review and sync between devices.</p>
-      <p class="setup-callout"><a class="btn primary" id="plan-buy-link" href="../#pricing">Get Pro</a></p>
+      <p class="setup-callout"><a class="btn primary" id="plan-buy-link" href="../?about#pricing">Get Pro</a></p>
       <label for="licence-input" class="small">Already bought it? Paste the licence key from your receipt email:</label>
       <div class="add-project-form">
         <input type="text" id="licence-input" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX">
@@ -244,9 +244,8 @@
 </script>
 <script type="module">
   // Settings > Your plan: the Pro licence and the Simple / All tools tabs. See docs/4-systems/pro.md
-  import { isPro, toolsMode, setToolsMode, activateLicence, CHECKOUT_URL, FOUNDER_KEY } from './js/pro.js';
+  import { isPro, toolsMode, setToolsMode, activateLicence, FOUNDER_KEY } from './js/pro.js';
   const $ = (id) => document.getElementById(id);
-  if (CHECKOUT_URL) $('plan-buy-link').href = CHECKOUT_URL;
   function paint() {
     const pro = isPro(localStorage), founder = !!localStorage.getItem(FOUNDER_KEY);
     $('val-plan').textContent = pro ? 'Pro' : 'Free';

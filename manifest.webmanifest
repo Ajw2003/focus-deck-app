@@ -1,7 +1,7 @@
 {
   "name": "Focus Deck",
   "short_name": "Focus Deck",
-  "description": "ADHD-friendly project dashboard with focus picker and GitHub sync",
+  "description": "A calm to-do app that hands you one task at a time.",
   "id": "./",
   "start_url": "app/",
   "scope": "./",

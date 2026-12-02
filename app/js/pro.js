@@ -2,9 +2,8 @@
 // every tool (Organize, Projects, Roadmap, Review) and GitHub sync. People who already had data when
 // this arrived keep everything as founders. See docs/4-systems/pro.md
 
-// The shop. Fill both in once the Lemon Squeezy store exists; until then Buy says the shop isn't open.
-// The landing page's Buy buttons (../index.html) carry the same checkout link.
-export const CHECKOUT_URL = '';
+// The shop: fill this in once the Lemon Squeezy store exists; until then keys are refused plainly. The
+// checkout link itself lives only in ../site.js (CHECKOUT_URL); Settings' Get Pro opens the pricing section.
 export const PRODUCT_ID = null; // the Lemon Squeezy product id, so a key for another product is refused
 const VALIDATE_URL = 'https://api.lemonsqueezy.com/v1/licenses/validate';
 

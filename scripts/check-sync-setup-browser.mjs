@@ -63,7 +63,8 @@ async function open(scheme, world, storage = {}) {
   });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => check('no page error: ' + e.message, false));
-  await page.addInitScript((entries) => { for (const [k, v] of entries) if (localStorage.getItem(k) === null) localStorage.setItem(k, v); }, Object.entries(storage));
+  // sync is Pro (docs/4-systems/pro.md): every device here has a licence; check-pro-browser.mjs covers Free
+  await page.addInitScript((entries) => { for (const [k, v] of entries) if (localStorage.getItem(k) === null) localStorage.setItem(k, v); }, Object.entries(Object.assign({ 'focusdeck-licence': JSON.stringify({ key: 'k', status: 'active' }) }, storage)));
   await page.goto(BASE + 'setup.html');
   await page.waitForSelector('.setup');
   return { ctx, page, seen };
@@ -176,7 +177,7 @@ const wide = async (page, tag) => {
 {
   const { ctx, page } = await open('dark', { user: { status: 200, body: {} } });
   await page.goto(BASE + 'settings.html');
-  check('settings: links to the guided setup', (await page.$eval('.setup-callout a', (a) => a.getAttribute('href'))) === 'setup.html');
+  check('settings: links to the guided setup', (await page.$eval('#sync-section .setup-callout a', (a) => a.getAttribute('href'))) === 'setup.html');
   await ctx.close();
 }
 

@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Focus Deck: too many tasks? Start with one.</title>
-  <meta name="description" content="Focus Deck puts a single task on your desk, picked for you. Free, works offline, on iPhone, Android and desktop.">
+  <meta name="description" content="Focus Deck is a calm to-do app for busy, scattered brains. It keeps your list out of sight and puts one task in front of you. Free to start, works offline, on iPhone, Android and computers.">
+  <meta property="og:title" content="Focus Deck: too many tasks? Start with one.">
+  <meta property="og:description" content="A calm to-do app that hands you one task at a time. Free to start, works offline.">
+  <meta property="og:image" content="img/today-phone.png">
   <meta name="theme-color" content="#111829" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#E4E8EF" media="(prefers-color-scheme: light)">
   <link rel="manifest" href="manifest.webmanifest">
@@ -18,6 +21,7 @@
   <a class="skip" href="#main">Skip to the page</a>
   <header class="site-top">
     <span class="brand"><span class="dot" aria-hidden="true"></span>Focus Deck</span>
+    <nav class="site-nav" aria-label="On this page"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a class="btn main small-btn" href="app/">Try it free</a></nav>
   </header>
 
   <main id="main">
@@ -26,10 +30,10 @@
         <h1 id="hero-title">Too many tasks? Start with one.</h1>
         <p>Focus Deck keeps your list out of sight and puts a single task on the desk in front of you, picked for you. Fewer choices, less noise, an easier start.</p>
         <div class="cta">
-          <button type="button" class="btn main" id="install-btn">Install Focus Deck</button>
-          <a class="btn ghost" href="app/">Open in your browser</a>
+          <a class="btn main" href="app/">Try it free</a>
+          <button type="button" class="btn ghost" id="install-btn">Install Focus Deck</button>
         </div>
-        <p class="small">Free · Works offline · iPhone, Android, desktop</p>
+        <p class="small">Free to start · No sign-up · Works offline · iPhone, Android, computer</p>
       </div>
       <div class="hero-desk" aria-hidden="true">
         <div class="mini-folder" style="--c:#4D6FB8"><span>School</span></div>
@@ -58,6 +62,27 @@
           <p>It lands on the desk as a sticky note. Tick it off, or slip it back for later.</p>
         </li>
       </ol>
+    </section>
+
+    <section class="band" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">Made for brains that stall at a long list</h2>
+      <p class="lead">Most to-do apps show you everything at once and hope you choose well. Focus Deck does the choosing, so starting is the only thing left.</p>
+      <div class="shots">
+        <figure><img src="img/today-phone.png" width="390" height="760" alt="The Today list: four tasks on a clipboard, the first ticked off and crossed out." loading="lazy">
+          <figcaption><b>Today</b> One short list for today. Type a task, tick it off. Anything unfinished moves to the top of tomorrow, so nothing gets lost.</figcaption></figure>
+        <figure><img src="img/focus-phone.png" width="390" height="760" alt="Focus: a single sticky note reading Sort the recycling, with Done, Not now and Choose buttons." loading="lazy">
+          <figcaption><b>Focus</b> One task on a sticky note, picked for you. Done, or Not now for another. Choose the kind of work if you'd rather pick.</figcaption></figure>
+        <figure><img src="img/sort-phone.png" width="390" height="760" alt="Sort: a jotted thought, Birthday present for Mum, waiting to be filed, with a Sort this one button." loading="lazy">
+          <figcaption><b>Jot and sort</b> Catch a thought in two taps with Jot. It waits in Sort until you have the energy to file it, one question at a time.</figcaption></figure>
+      </div>
+      <figure class="shot-wide"><img src="img/roadmap-desktop.png" width="1280" height="760" alt="Pro on a computer: the Roadmap for one project, with Up next, Doing, Review and Done columns." loading="lazy">
+        <figcaption><b>Pro: every tool</b> Projects in a filing cabinet, a roadmap per project, a weekly review, a tidy-up helper, and sync between your phone and computer.</figcaption></figure>
+      <ul class="perks">
+        <li><b>Private by design.</b> Your tasks stay on your device. There's no account, and we never see your list.</li>
+        <li><b>Works offline.</b> On a train, on a plane, anywhere.</li>
+        <li><b>Gentle on the eyes and brain.</b> Dark and light modes, less movement, a dyslexia-friendly font and larger text are all in Settings.</li>
+        <li><b>Installs like an app.</b> Home screen on a phone, its own window on a computer. No app store needed.</li>
+      </ul>
     </section>
 
     <section class="band" id="install" aria-labelledby="install-title">
@@ -99,29 +124,81 @@
       <p class="small" id="install-note" role="status"></p>
     </section>
 
+    <section class="band" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">Pricing</h2>
+      <p class="lead">Start free and stay free as long as you like. Pro is a single payment with no subscription.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <p class="price">$0</p>
+          <ul>
+            <li>Today list</li>
+            <li>Focus: one task, picked for you</li>
+            <li>Jot and Sort</li>
+            <li>Due dates and priorities</li>
+            <li>Back up to a file and bring it back on a new device</li>
+          </ul>
+          <a class="btn ghost" href="app/">Start free</a>
+        </div>
+        <div class="plan pro">
+          <h3>Pro</h3>
+          <p class="price">$12 <span>once, yours to keep</span></p>
+          <ul>
+            <li>Everything in Free</li>
+            <li>Projects, filed in a cabinet</li>
+            <li>A roadmap for each project</li>
+            <li>Weekly Review and Tidy up</li>
+            <li>Sync between your phone and computer</li>
+            <li>Link tasks to GitHub issues (for coders)</li>
+            <li>Every future update</li>
+          </ul>
+          <a class="btn main" id="buy-btn" href="#pricing">Buy Pro</a>
+          <p class="small" id="buy-note">After you pay, your licence key arrives by email. Paste it in Focus Deck under Settings, Your plan.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="band" id="github" aria-labelledby="github-title">
-      <h2 id="github-title">Do I need GitHub?</h2>
+      <h2 id="github-title">Moving between devices</h2>
       <div class="answers">
         <div>
           <h3>To use it on one device: no</h3>
           <p>Everything stays in this browser. There is nothing to sign up for.</p>
         </div>
         <div>
-          <h3>To sync between devices: yes</h3>
-          <p>Focus Deck uses your own free GitHub account to store a private copy of your tasks. The app walks you through it in about five minutes.</p>
+          <h3>Moving to a new device: a file</h3>
+          <p>On Free, save a copy of your data to a file in Settings and bring it back on the new device. iCloud Drive, Google Drive, Dropbox or email all work for carrying it across.</p>
+        </div>
+        <div>
+          <h3>Syncing all the time: Pro</h3>
+          <p>Pro keeps your devices in step through a free GitHub account of your own. Your tasks are stored in your account, not on our servers. The app walks you through the setup in about five minutes.</p>
           <p>Your access key (GitHub calls it a token) stays in your browser. It is only ever sent to GitHub.</p>
         </div>
         <div>
           <h3>If you write code: an extra</h3>
-          <p>You can link tasks to GitHub issues, so the task you are putting off lives in one place.</p>
+          <p>Pro can link tasks to GitHub issues, so the task you're putting off lives in one place.</p>
         </div>
       </div>
+    </section>
+
+    <section class="band" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details><summary>Is it really free?</summary><p>Yes. Today, Focus, Jot and Sort are free for good, with no limits on tasks and no adverts. Pro adds more tools and sync, for one payment.</p></details>
+      <details><summary>Is it made for ADHD?</summary><p>It was built by someone with ADHD, for the moment a long list makes starting impossible. It isn't a medical product. It's a tool that takes the choosing away.</p></details>
+      <details><summary>Where are my tasks stored?</summary><p>In your browser, on your device. We don't run a server that holds your tasks. If you turn on Pro sync, a private copy is kept in your own GitHub account. See the <a href="privacy.html">privacy policy</a>.</p></details>
+      <details><summary>Do I need an app store?</summary><p>No. Focus Deck is a web app: open it in your browser, then add it to your home screen or install it from the address bar. See <a href="#install">Install it</a>.</p></details>
+      <details><summary>How do I get Pro on my other devices?</summary><p>Paste the same licence key in Settings, Your plan, on each of your own devices.</p></details>
+      <details><summary>Can I get a refund?</summary><p>Yes. Within 30 days of buying, reply to your receipt email and you'll get your money back. No questions asked.</p></details>
+      <details><summary>What happens if I clear my browser data?</summary><p>Clearing site data deletes your tasks on that device. Save a copy now and then in Settings, or use Pro sync, so you always have one to bring back.</p></details>
     </section>
   </main>
 
   <footer class="site-foot">
-    <a href="https://github.com/Ajw2003/focus-deck-app">Source on GitHub</a>
     <a href="app/">Open the app</a>
+    <a href="#pricing">Pricing</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="https://github.com/Ajw2003/focus-deck-app">Source on GitHub</a>
   </footer>
   <script src="site.js"></script>
 </body>
