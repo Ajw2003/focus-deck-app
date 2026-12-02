@@ -4,6 +4,18 @@ A running, append-mostly log of what was decided, when, why, and what it replace
 at the top. Entries are never rewritten or deleted; the one allowed edit is flipping a `Status`
 line to `Superseded` when a later entry replaces it.
 
+## 2026-12-02 — Sell Focus Deck as Free plus a one-time Pro licence
+
+**Decision.** The user, answering four questions: free core with a paid Pro licence; keep GitHub
+sync and add file backup and restore for consumers; new people start on simple tabs; the sales site
+gets pricing with a Buy button, features with screenshots, an FAQ, and privacy and terms pages.
+Decided by the agent and logged here: Pro is $12 once, sold through Lemon Squeezy (it handles tax and
+refunds as seller of record); Pro holds Organize, Projects, Roadmap, Review and GitHub sync; anyone with
+data on a device when this version first loads is a founder with Pro on that device. How it works:
+`docs/4-systems/pro.md`.
+
+**Status.** Current. The store does not exist yet; opening it needs the owner (pro.md, "Opening the shop").
+
 ## 2026-11-30 — Design approved: Today list
 
 **Decision.** Eden: "Design approved: Today 1A 2A 3A 4A". Design: `docs/plans/today-list.html`; how it works:

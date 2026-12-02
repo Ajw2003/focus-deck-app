@@ -93,7 +93,7 @@ a { color: var(--moon); }
 [role=tabpanel] p:last-child { margin-bottom: 0; }
 #install-note { min-height: 1.4em; margin-top: 12px; }
 
-.answers { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.answers { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; }
 @media (max-width: 800px) { .answers { grid-template-columns: minmax(0, 1fr); } }
 .answers > div { background: var(--night); border: 1px solid var(--card-edge); border-radius: 22px; padding: 6px 20px 14px; }
 .answers p { color: var(--mist); }

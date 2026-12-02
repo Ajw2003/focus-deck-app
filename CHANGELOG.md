@@ -5,6 +5,7 @@ Started 2026-11-15; earlier changes are in the git history and in `docs/3-state/
 
 ## Unreleased
 
+- Ready to sell: Free (Today, Sort, Focus, More tools) and a one-time Pro licence for the other tabs and sync; existing users keep everything; Settings > Bring back a saved copy; the root page has features, screenshots, pricing and questions, plus privacy and terms pages (`app/js/pro.js`, `index.html`, `privacy.html`, `terms.html`, `docs/4-systems/pro.md`).
 - Saved data is compressed and backups moved out of the way: the live save is lz-string compressed (about 6 times smaller in the browser check), and the 5 backups live in IndexedDB instead of localStorage (`app/js/state.js`, `app/js/vendor/lz-string.js`, `scripts/check-storage-browser.mjs`).
 - Storage full no longer loses changes: old backups are dropped, oldest first, until the live save fits (`writeLiveSave` in `app/js/state.js`; test in `app/js/storage-safety.test.mjs`).
 - Bring in from projects: tasks due today or overdue now come before in-progress and review tasks, as the design said (`bringable`, `app/js/today.js`).

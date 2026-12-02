@@ -2,6 +2,8 @@
 
 Tier-4 documents: what each system owns, how it works, its invariants, and its traps.
 
+- [pro.md](./pro.md) — Free and Pro, the simple tabs, the licence key, file restore and the
+  sales site (`app/js/pro.js`, `index.html`).
 - [github-sync.md](./github-sync.md) — syncing local tasks/projects with GitHub issues
   (`js/github-sync.js`).
 - [pwa-shell.md](./pwa-shell.md) — the installable PWA shell and offline caching
