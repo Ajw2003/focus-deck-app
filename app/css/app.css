@@ -1525,6 +1525,9 @@ html{--dk-paper:#FFFEFA;--dk-note:#FFE27A;--dk-folder:#F1E6CC;--dk-red:#B42318;-
 .rail .rail-item{position:relative; min-width:0; gap:0; padding:4px 0 3px; border-radius:8px 8px 2px 2px; background:#C9D2E0; color:#3B4252; font:600 13px/1.2 var(--font-ui); letter-spacing:-.04em;}
 .rail .rail-item:nth-of-type(1){background:#F3D98B;} .rail .rail-item:nth-of-type(2){background:#BFDCC4;} .rail .rail-item:nth-of-type(3){background:#EBD49E;}
 .rail .rail-item:nth-of-type(4){background:#C7D6F0;} .rail .rail-item:nth-of-type(5){background:#F2C7B8;} .rail .rail-item:nth-of-type(6){background:#DCCDEB;}
+/* Simple tabs (docs/4-systems/pro.md): three tabs and More tools, which is a link so it needs its own colour */
+.rail.dk-tabs.is-simple{grid-template-columns:repeat(4,minmax(0,1fr));}
+.rail .rail-more{background:#DCCDEB; text-decoration:none;}
 .rail .rail-item.is-on{transform:translateY(-5px); box-shadow:0 -2px 4px rgba(0,0,0,.35); color:#000;}
 .rail .rail-icon{width:auto; height:auto; font-size:18px; line-height:1.2;}
 .rail .rail-count{top:-8px; left:auto; right:2px; min-width:18px; font-size:13px; line-height:18px; background:var(--dk-red); color:#fff; box-shadow:0 1px 2px rgba(0,0,0,.4);}

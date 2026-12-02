@@ -56,12 +56,21 @@ const SCREEN_INFO = {
 export function normalizeScreen(value) { return SCREENS.includes(value) ? value : value === 'board' ? 'projects' : 'focus'; }
 // The six tabs, drawn as ring-binder dividers (.dk-tabs), in the order of the flow. Organize holds Tidy up and Triage.
 // Only Sort and Review carry a count. See docs/4-systems/tabs.md
-export function renderRail(screen, unsortedCount, reviewCount = 0) {
+// simple (docs/4-systems/pro.md): only Today, Sort and Focus, and a More tools tab that opens Settings.
+export function renderRail(screen, unsortedCount, reviewCount = 0, simple = false) {
   const org = screen === 'tidy' || screen === 'triage';
   const tab = (label, key, on, attrs, count, countLabel) => '<button type="button" class="rail-item dk-tab' + (on ? ' is-on on' : '') + '" data-action="set-screen" ' + attrs + (on ? ' aria-current="page"' : '') + '>'
     + '<span class="rail-icon" aria-hidden="true">' + SCREEN_INFO[key].icon + '</span>' + (count ? '<b class="rail-count" aria-label="' + count + ' ' + countLabel + '">' + count + '</b>' : '')
     + '<span class="rail-label">' + label + '</span></button>';
   const sub = (k) => '<button type="button" class="rail-sub' + (screen === k ? ' is-on' : '') + '" data-action="set-screen" data-screen="' + k + '"' + (screen === k ? ' aria-current="page"' : '') + '>' + SCREEN_INFO[k].label + '</button>';
+  if (simple) {
+    return '<nav class="rail dk-tabs is-simple" aria-label="What to do">'
+      + tab('Today', 'today', screen === 'today', 'data-screen="today"', 0, '')
+      + tab('Sort', 'sort', screen === 'sort', 'data-screen="sort"', unsortedCount, 'to sort')
+      + tab('Focus', 'focus', screen === 'focus', 'data-screen="focus"', 0, '')
+      + '<a class="rail-item dk-tab rail-more" href="settings.html#tools-section"><span class="rail-icon" aria-hidden="true">＋</span><span class="rail-label">More tools</span></a>'
+      + '</nav>';
+  }
   return '<nav class="rail dk-tabs" aria-label="What to do">'
     + tab('Today', 'today', screen === 'today', 'data-screen="today"', 0, '')
     + tab('Sort', 'sort', screen === 'sort', 'data-screen="sort"', unsortedCount, 'to sort')

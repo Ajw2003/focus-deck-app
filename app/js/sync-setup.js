@@ -8,6 +8,7 @@ import { esc, state, setGistId } from './state.js';
 import { getToken, setToken } from './github.js';
 import { findSyncGist, pullFromGist, createSyncGist } from './sync.js';
 import { checkKey } from './key-check.js';
+import { isPro } from './pro.js';
 
 export const STEPS = ['why', 'account', 'key', 'paste', 'check', 'on'];
 
@@ -107,6 +108,12 @@ function screen() {
 }
 
 function render() {
+  if (!isPro(localStorage) && !getToken()) { // sync is part of Pro (docs/4-systems/pro.md); a device already syncing keeps it
+    root.innerHTML = '<section class="onboarding setup"><h2 class="ob-title" tabindex="-1">Sync comes with Pro</h2>'
+      + '<p>Free keeps everything on this device. To move to a new device without Pro, use <b>Save a copy of my data</b> and <b>Bring back a saved copy</b> in Settings.</p>'
+      + '<p><a class="file-btn" href="settings.html#plan-section">Get Pro or paste your key</a></p></section>';
+    return;
+  }
   root.innerHTML = '<section class="onboarding setup" data-step="' + flow.step + '">' + progress() + screen() + '</section>';
   const focusable = root.querySelector('#key-input') || root.querySelector('.ob-title');
   if (focusable && focusable.id === 'key-input') focusable.focus();

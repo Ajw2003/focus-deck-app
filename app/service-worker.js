@@ -2,7 +2,7 @@
 // The prefix is this worker's own: the origin is shared (and the retired root worker used
 // 'focus-deck-shell-'), so activate may only delete caches that start with it.
 const CACHE_PREFIX = 'focus-deck-app-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v34';
+const CACHE_NAME = CACHE_PREFIX + 'v35';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -61,6 +61,7 @@ const SHELL_ASSETS = [
   './js/desk-objects.js',
   './js/pick-bits.js',
   './js/onboarding.js',
+  './js/pro.js',
   './js/onboarding-view.js',
   './js/key-check.js',
   './js/sync-setup.js',

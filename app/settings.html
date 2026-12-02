@@ -15,6 +15,33 @@
       <ul class="checklist" id="checklist-items"></ul>
     </div>
   </section>
+  <h2 class="settings-group" id="plan">Your plan</h2>
+  <section class="set" id="plan-section">
+    <button type="button" class="set-head" aria-expanded="false" aria-controls="fold-plan"><span class="set-title">Focus Deck Pro</span><span class="set-value" id="val-plan"></span><span class="set-arrow" aria-hidden="true">&#8964;</span></button>
+    <div class="set-body" id="fold-plan">
+    <p class="muted small" id="plan-status"></p>
+    <div id="plan-buy">
+      <p class="muted small">Free includes Today, Sort and Focus, for as long as you like. Pro is one payment, yours to keep, on all your devices. It adds Organize, Projects, Roadmap, Review and sync between devices.</p>
+      <p class="setup-callout"><a class="btn primary" id="plan-buy-link" href="../#pricing">Get Pro</a></p>
+      <label for="licence-input" class="small">Already bought it? Paste the licence key from your receipt email:</label>
+      <div class="add-project-form">
+        <input type="text" id="licence-input" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX">
+        <button type="button" id="licence-save">Unlock</button>
+      </div>
+    </div>
+    <p class="muted small" id="licence-msg" role="status"></p>
+    </div>
+  </section>
+  <section class="set" id="tools-section">
+    <button type="button" class="set-head" aria-expanded="false" aria-controls="fold-tools"><span class="set-title">Tabs</span><span class="set-value" id="val-tools"></span><span class="set-arrow" aria-hidden="true">&#8964;</span></button>
+    <div class="set-body" id="fold-tools">
+      <fieldset class="comfort-choice" id="tools-choice"><legend class="sr-only">Tabs</legend>
+        <label><input type="radio" name="tools" value="simple"> Simple: Today, Sort and Focus</label>
+        <label><input type="radio" name="tools" value="all"> All tools: adds Organize, Projects, Roadmap and Review (Pro)</label>
+      </fieldset>
+      <p class="muted small" id="tools-msg" role="status"></p>
+    </div>
+  </section>
   <h2 class="settings-group" id="looks">How it looks</h2>
   <p class="muted small settings-group-note">Light or dark follows your device&rsquo;s own setting.</p>
   <section class="set" id="note-face-section">
@@ -166,6 +193,15 @@
     <p class="muted small" id="data-copy-status" role="status"></p>
     </div>
   </section>
+  <section class="set" id="restore-section">
+    <button type="button" class="set-head" aria-expanded="false" aria-controls="fold-restore"><span class="set-title">Bring back a saved copy</span><span class="set-value"></span><span class="set-arrow" aria-hidden="true">&#8964;</span></button>
+    <div class="set-body" id="fold-restore">
+    <p class="muted small">Moving to a new phone or computer? Save a copy on the old one, keep it somewhere both can reach (iCloud Drive, Google Drive, Dropbox or email), then choose it here. It is added to what is already here, so nothing on this device is lost.</p>
+    <button type="button" class="btn" id="restore-choose">Choose the copy…</button>
+    <input type="file" id="restore-file" accept=".json,application/json" hidden>
+    <p class="muted small" id="restore-status" role="status"></p>
+    </div>
+  </section>
   <div id="toast-root"></div>
 </div>
 <script type="module">
@@ -183,6 +219,59 @@
     const tasks = (copy.projects || []).reduce((n, p) => n + (p.tasks || []).length, 0);
     document.getElementById('data-copy-status').textContent = 'Saved ' + name + ': ' + (copy.projects || []).length + ' projects, ' + tasks + ' tasks.';
   });
+</script>
+<script type="module">
+  // Settings > Bring back a saved copy: merges a "Save a copy" file into this device's data (the same
+  // merge as sync, so nothing here is lost). See docs/4-systems/pro.md#moving-devices-without-sync
+  import { state, saveStateLocal, reloadStateFromStorage } from './js/state.js';
+  import { mergeStates } from './js/merge.js';
+  const status = document.getElementById('restore-status');
+  document.getElementById('restore-choose').addEventListener('click', () => document.getElementById('restore-file').click());
+  document.getElementById('restore-file').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    let copy;
+    try { copy = JSON.parse(await file.text()); } catch (err) { console.error('Restore: not JSON', err); }
+    if (!copy || !Array.isArray(copy.projects)) { status.textContent = 'That file isn’t a Focus Deck copy. Choose the file whose name starts “focus-deck-copy”. Nothing was changed.'; return; }
+    delete copy.gistId; delete copy.saveId;
+    const merged = mergeStates(state, copy);
+    Object.keys(merged).forEach((k) => { if (!k.startsWith('_')) state[k] = merged[k]; });
+    if (!saveStateLocal(state)) { status.textContent = 'Couldn’t save into this browser’s storage, so nothing was changed. Free some space and try again.'; reloadStateFromStorage(); return; }
+    const tasks = state.projects.reduce((n, p) => n + (p.tasks || []).length, 0);
+    status.textContent = 'Brought back ' + file.name + '. You now have ' + state.projects.length + ' projects and ' + tasks + ' tasks.';
+  });
+</script>
+<script type="module">
+  // Settings > Your plan: the Pro licence and the Simple / All tools tabs. See docs/4-systems/pro.md
+  import { isPro, toolsMode, setToolsMode, activateLicence, CHECKOUT_URL, FOUNDER_KEY } from './js/pro.js';
+  const $ = (id) => document.getElementById(id);
+  if (CHECKOUT_URL) $('plan-buy-link').href = CHECKOUT_URL;
+  function paint() {
+    const pro = isPro(localStorage), founder = !!localStorage.getItem(FOUNDER_KEY);
+    $('val-plan').textContent = pro ? 'Pro' : 'Free';
+    $('plan-status').textContent = founder ? 'You were here before Pro existed, so every tool is yours on this device. Thank you.' : pro ? 'Pro is unlocked on this device. Thank you for buying Focus Deck.' : '';
+    $('plan-buy').hidden = pro;
+    const mode = toolsMode(localStorage);
+    $('val-tools').textContent = mode === 'all' ? 'All tools' : 'Simple';
+    document.querySelectorAll('input[name=tools]').forEach((i) => { i.checked = i.value === mode; });
+  }
+  document.querySelectorAll('input[name=tools]').forEach((i) => i.addEventListener('change', () => {
+    const ok = setToolsMode(localStorage, i.value);
+    $('tools-msg').textContent = ok ? 'Saved. Go back to see your tabs.' : 'All tools come with Pro. Open Focus Deck Pro above to get it or to paste your key.';
+    paint();
+  }));
+  $('licence-save').addEventListener('click', async () => {
+    $('licence-msg').textContent = 'Checking the key…';
+    const r = await activateLicence($('licence-input').value, { store: localStorage });
+    if (r.ok) { setToolsMode(localStorage, 'all'); $('licence-msg').textContent = 'Pro is unlocked, and all the tabs are on. Go back to see them.'; }
+    else $('licence-msg').textContent = r.message;
+    paint();
+  });
+  paint();
+  // settings.html#tools-section (the More tools tab) opens that row
+  const target = location.hash && document.querySelector(location.hash + '.set .set-head');
+  if (target) document.addEventListener('DOMContentLoaded', () => { target.click(); target.scrollIntoView({ block: 'center' }); }); // after the fold script below is listening
 </script>
 <script type="module">
   // Settings > Category choices (#133). See docs/4-systems/in-tray.md#category-choices

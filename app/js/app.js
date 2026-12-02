@@ -23,6 +23,7 @@ import { navigate, shiftMonth, warnPlan } from './sort-flow.js';
 import { sendToBack, toggleToken, toggleFolder, fileSlip, saveTaskEdit, MORE_FLAGS_KEY, orderTray, pickedSlips, bulkBlocker, bulkSort } from './in-tray.js';
 import { ONBOARDING_KEY, shouldShowOnboarding, nextStep } from './onboarding.js';
 import { renderOnboarding } from './onboarding-view.js';
+import { initPlan, toolsMode } from './pro.js';
 import { pickState, dueDates, parseDue } from './pick-bits.js';
 import { renderReview } from './review-view.js';
 import { renderToday } from './today-view.js';
@@ -162,6 +163,9 @@ function lastProjectId() {
   try { id = localStorage.getItem(LAST_PROJECT_KEY); } catch (e) { console.error('Could not read the last project:', e); }
   return state.projects.some((p) => p.id === id) ? id : (state.projects[0] || {}).id;
 }
+
+// Free or founder, decided once per device before the first paint (docs/4-systems/pro.md)
+initPlan(localStorage, state.projects.length > 0 || state.inbox.length > 0 || !!getToken() || !!state.gistId);
 
 export const ui = {
   screen: loadScreen(),
@@ -305,7 +309,7 @@ export function renderApp(st) {
   const sw = ui.screen === 'today' ? '' : renderViewSwitch(st, ui.view, ui.viewOpen, ui.screen === 'roadmap'); // Today ignores the view
   const hasToken = !!getToken();
   // one activity at a time (#135): the rail, then only the chosen screen
-  const rail = R.renderRail(ui.screen, R.unsortedQueue(st).length, reviewLists(st, null, Date.now()).waiting.length);
+  const rail = R.renderRail(ui.screen, R.unsortedQueue(st).length, reviewLists(st, null, Date.now()).waiting.length, toolsMode(localStorage) === 'simple');
   const toast = R.renderToast(ui.syncError || ui.notice, ui.syncError ? 'error' : 'info', noticeAction());
   // Task details (#201) opens from a task on any tab: Review and Roadmap draw it themselves, the others get it here
   const details = ['sort', 'tidy', 'triage', 'focus'].includes(ui.screen) && ui.boardSelected && findTaskWithProject(ui.boardSelected) ? renderTaskDetails(st, ui, ui.boardSelected) : '';
