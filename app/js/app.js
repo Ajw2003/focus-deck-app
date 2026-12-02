@@ -23,7 +23,7 @@ import { navigate, shiftMonth, warnPlan } from './sort-flow.js';
 import { sendToBack, toggleToken, toggleFolder, fileSlip, saveTaskEdit, MORE_FLAGS_KEY, orderTray, pickedSlips, bulkBlocker, bulkSort } from './in-tray.js';
 import { ONBOARDING_KEY, shouldShowOnboarding, nextStep } from './onboarding.js';
 import { renderOnboarding } from './onboarding-view.js';
-import { initPlan, toolsMode } from './pro.js';
+import { initPlan, toolsMode, isPro } from './pro.js';
 import { pickState, dueDates, parseDue } from './pick-bits.js';
 import { renderReview } from './review-view.js';
 import { renderToday } from './today-view.js';
@@ -296,7 +296,7 @@ export function renderApp(st) {
   if (ui.onboarding && ui.onboarding.step === 'welcome' && !ui.onboarding.forced && st.projects.length) ui.onboarding = null;
   if (ui.onboarding) {
     return '<div class="main-col onboarding-col">'
-      + renderOnboarding(st, ui.onboarding, () => renderFocus(st, findTaskWithProject, ui))
+      + renderOnboarding(st, ui.onboarding, () => renderFocus(st, findTaskWithProject, ui), isPro(localStorage))
       + '</div>' + R.renderToast(ui.syncError || ui.notice, ui.syncError ? 'error' : 'info', noticeAction());
   }
   ui.view = normalizeView(ui.view, st); // a gone area or project is All

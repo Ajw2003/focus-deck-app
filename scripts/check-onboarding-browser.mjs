@@ -106,16 +106,15 @@ for (const scheme of ['dark', 'light']) {
   await page.screenshot({ path: OUT + scheme + '-4-pick.png' });
 
   await page.click('[data-action="ob-next"]');
-  check(`${tag}: then the sync offer`, (await step(page)) === 'sync');
+  check(`${tag}: then the last screen, which on Free says what the three tabs are for`, (await step(page)) === 'sync' && (await page.textContent('.onboarding')).includes('Pro adds sync'));
   await page.screenshot({ path: OUT + scheme + '-5-sync.png' });
   await page.click('[data-action="ob-finish"]');
   await page.waitForTimeout(200);
   await page.click('.rail [data-screen="focus"]'); await page.waitForTimeout(200); // the app opens on Today
   check(`${tag}: Not now lands on the Focus screen with the pick`, !(await onboardingShown(page)) && !!(await page.$('.screen-focus .focus-active')));
   await page.screenshot({ path: OUT + scheme + '-6-app.png' });
-  await page.click('.rail [data-screen="projects"]');
-  await page.waitForTimeout(200);
-  check(`${tag}: and the new folder is on the Projects tab`, !!(await page.$(everyFile('projects-tab', school.id))));
+  // a new person is on the simple tabs (docs/4-systems/pro.md), so the folder is checked in the save, not the Projects tab
+  check(`${tag}: the simple tabs, and the new folder is saved`, !(await page.$('.rail [data-screen="projects"]')) && await page.evaluate((id) => window.focusDeckSaved().projects.some((p) => p.id === id), school.id));
   await page.click('.rail [data-screen="focus"]');
   await page.reload();
   await page.waitForTimeout(300);
@@ -136,7 +135,7 @@ for (const scheme of ['dark', 'light']) {
   await page.screenshot({ path: OUT + 'dark-7-skipped-empty.png' });
   await page.reload();
   await page.waitForTimeout(300);
-  await page.click('.rail [data-screen="roadmap"]'); // the app opens on Today
+  await page.click('.rail [data-screen="focus"]'); await page.click('.focusflow [data-screen="roadmap"]'); // on Free there is no Roadmap tab, so through Focus's link
   await page.click('#new-panel-toggle');
   await page.waitForTimeout(300);
   check('skip: + New project opens New project, name field focused', !!(await page.$('.pj-flow')) && (await page.evaluate(() => document.activeElement && document.activeElement.hasAttribute('data-np-name'))));
@@ -193,9 +192,9 @@ for (const [name, storage] of [
   await ctx.close();
 }
 
-// 6. "Set up sync" opens the guided setup (#125)
+// 6. "Set up sync" opens the guided setup (#125); sync is Pro (docs/4-systems/pro.md), so this device has a licence
 {
-  const { ctx, page } = await open('dark', {}, '?welcome');
+  const { ctx, page } = await open('dark', { 'focusdeck-licence': JSON.stringify({ key: 'k', status: 'active' }) }, '?welcome');
   for (const s of ['welcome', 'folder']) { if (s === 'folder') { await page.fill('#ob-folder-name', 'Home'); await page.keyboard.press('Enter'); } else await page.click('[data-action="ob-next"]'); await page.waitForTimeout(150); }
   await page.fill('#ob-task-title', 'Bins out');
   await page.keyboard.press('Enter');

@@ -80,14 +80,14 @@ for (const size of ['phone', 'desktop']) for (const scheme of ['dark', 'light'])
   const tag = `[${size}/${scheme}]`;
   const { ctx, page } = await open(size, scheme);
   const groups = await page.$$eval('.settings-group', (els) => els.map((e) => e.textContent));
-  check(`${tag} groups in order`, groups.join('|') === 'How it looks|Comfort|How it works|Sync and GitHub|Help', groups.join('|'));
+  check(`${tag} groups in order`, groups.join('|') === 'Your plan|How it looks|Comfort|How it works|Sync and GitHub|Help', groups.join('|'));
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check(`${tag} no sideways page scroll`, wide <= 0, 'overflow ' + wide + 'px');
   if (size === 'phone' && scheme === 'dark') {
     const list = await items(page);
     check('fresh: the checklist row says 0 of 3 done', (await page.textContent('#checklist-title')) === '0 of 3 done');
     const heads = await page.$$eval('.set-head', (els) => els.length);
-    check('fresh: every setting is one folded row, all closed', heads === 15 && // 15th: Save a copy of my data (2026-11-13)
+    check('fresh: every setting is one folded row, all closed', heads === 18 && // 15th: Save a copy of my data (2026-11-13); 16-18: Focus Deck Pro, Tabs, Bring back a saved copy (docs/4-systems/pro.md)
       (await page.$$('.set.open')).length === 0 && !(await page.isVisible('#due-yellow-pct')), 'rows ' + heads);
     await openRow(page, '#due-yellow-pct'); await openRow(page, '.choosing-modes input');
     check('fresh: opening a row closes the other', (await page.$$('.set.open')).length === 1 && !(await page.isVisible('#due-yellow-pct')) && (await page.isVisible('#choosing-section input')));

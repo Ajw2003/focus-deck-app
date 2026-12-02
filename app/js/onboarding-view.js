@@ -66,7 +66,13 @@ function pick(st, ob, renderFocus) {
     + '<div class="ob-acts"><button type="button" class="file-btn" data-action="ob-next">Next</button>' + skip + '</div>';
 }
 
-function sync() {
+// Free (docs/4-systems/pro.md): sync is Pro, so the last screen says what free has and where Pro is.
+function sync(pro) {
+  if (!pro) return '<h2 class="ob-title">You’re ready</h2>'
+    + '<p>Use <b>Today</b> for what you’ll do today, <b>Sort</b> to file the thoughts you jot down, and <b>Focus</b> when you want one task picked for you.</p>'
+    + '<p class="muted small">Everything stays on this device. Pro adds sync between your phone and laptop, plus project and roadmap tools. You can look at it any time in Settings.</p>'
+    + '<div class="ob-acts"><button type="button" class="file-btn" data-action="ob-finish">Start</button>'
+    + '<a class="btn-text" href="settings.html#plan-section">About Pro</a></div>';
   return '<h2 class="ob-title">Want this on your phone and laptop too?</h2>'
     + '<p>Focus Deck syncs through your own free GitHub account, and nothing goes anywhere else. It takes about five minutes, and you can do it later from Settings.</p>'
     + '<div class="ob-acts"><button type="button" class="file-btn" data-action="ob-sync">Set up sync</button>'
@@ -74,12 +80,12 @@ function sync() {
 }
 
 // `ob` is ui.onboarding: { step, projectId, category }. `renderFocus` draws the real focus card.
-export function renderOnboarding(st, ob, renderFocus) {
+export function renderOnboarding(st, ob, renderFocus, pro = true) {
   const body = ob.step === 'welcome' ? welcome()
     : ob.step === 'folder' ? folder()
     : ob.step === 'tasks' ? tasks(st, ob)
     : ob.step === 'pick' ? pick(st, ob, renderFocus)
-    : sync();
+    : sync(pro);
   return '<section class="onboarding" aria-labelledby="ob-heading" data-step="' + ob.step + '">'
     + progress(ob.step) + body.replace('class="ob-title"', 'class="ob-title" id="ob-heading"') + '</section>';
 }
